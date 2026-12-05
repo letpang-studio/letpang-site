@@ -9,6 +9,11 @@ import { wakppopDescriptions, wakppopFaq, wakppopNames, wakppopPaths, wakppopStr
 import WakppopToyCatalog from "./WakppopToyCatalog";
 import WakppopCommunity from "./WakppopCommunity";
 import styles from "./WakppopPage.module.css";
+import versionData from "@/app/version.json/data.json";
+
+// 스토어 버전은 앱 버전 게이트(app/version.json/data.json)에서 읽어 와 항상 최신으로 표시합니다.
+const wakppopVersion = versionData.apps.wakppop;
+const versionLabel = (upper = false) => `iOS ${wakppopVersion.ios.latestVersion} · ${upper ? "ANDROID" : "Android"} ${wakppopVersion.android.latestVersion}`;
 
 const media = "/screens/wakppop/";
 const game = SITE.games.wakppop;
@@ -20,7 +25,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     const language = code as WakppopLocale;
     return <Link key={language} href={wakppopPaths[language]} hrefLang={language} lang={language} aria-current={language === locale ? "page" : undefined} className="text-link">{label}</Link>;
   })}</div>;
-  const miniGames = en ? ["Wakppop Merge", "Wakppop Bubble", "Keycap Rhythm", "Wakppop Run", "Wakppop Fly", "Wakppop Sky", "Squishy Drag Merge", "Squishy Order Shop"] : ["왁뿌 머지", "왁뿌 버블", "키캡 리듬", "왁뿌 런", "왁뿌 플라이", "왁뿌 스카이", "말랑 드래그 머지", "말랑 주문소"];
+  const miniGames = en ? ["Wakppop Merge", "Wakppop Bubble", "Keycap Rhythm", "Wakppop Run", "Wakppop Fly", "Wakppop Sky", "Squishy Drag Merge", "Squishy Order Shop", "Pixel Drop", "Color Sort"] : ["왁뿌 머지", "왁뿌 버블", "키캡 리듬", "왁뿌 런", "왁뿌 플라이", "왁뿌 스카이", "말랑 드래그 머지", "말랑 주문소", "왁뿌 픽셀 드롭", "왁뿌 컬러 소트"];
   const downloadButtons = <div className={styles.actions}>
     <a href={en ? "https://apps.apple.com/us/app/id6755481318" : game.appStoreUrl} className="button button-dark" target="_blank" rel="noopener noreferrer" aria-label={en ? "Download Wakppop on the App Store" : "왁뿌팝 App Store에서 다운로드"}><FaApple className={styles.storeIcon} aria-hidden="true" />App Store<span className="button-arrow"><ArrowIcon diagonal /></span></a>
     <a href={game.playStoreUrl} className={`button ${styles.lightButton}`} target="_blank" rel="noopener noreferrer" aria-label={en ? "Get Wakppop on Google Play" : "왁뿌팝 Google Play에서 다운로드"}><FaGooglePlay className={styles.storeIcon} aria-hidden="true" />Google Play<span className="button-arrow"><ArrowIcon diagonal /></span></a>
@@ -41,7 +46,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <nav className={styles.breadcrumb} aria-label="パンくずリスト"><Link href="/ja">Letpang Studio</Link><span aria-hidden="true">/</span><span>{wakppopNames.ja}</span></nav>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
-        <p className="eyebrow"><span className="status-dot" />iOS 2.6.10 · Android 2.6.10</p>
+        <p className="eyebrow"><span className="status-dot" />{versionLabel()}</p>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>ワップポップ<span>BY LETPANG STUDIO</span></p></div>
         <h1>スクイーズゲーム、<br /><span>ワップポップ</span></h1>
         <p className={styles.lead}>{wakppopDescriptions.ja}</p>
@@ -75,7 +80,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
     <section className={styles.hero} aria-labelledby="wakppop-title">
       <div className={styles.heroCopy}>
-        <p className="eyebrow"><span className="status-dot" /> {en ? "iOS 2.6.10 · ANDROID 2.6.10" : "iOS 2.6.10 · Android 2.6.10"}</p>
+        <p className="eyebrow"><span className="status-dot" /> {versionLabel(en)}</p>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>{en ? "Wakppop" : "왁뿌팝"}<span>BY LETPANG STUDIO</span></p></div>
         <h1 id="wakppop-title">{en ? <>Wax ball ASMR.<br /><span>Squish, stretch &amp; play.</span></> : <>왁뿌볼 게임, 왁뿌팝.<br /><span>깨고, 누르고,<br />소리로 즐겨요.</span></>}</h1>
         <p className={styles.lead}>{en ? "Crack wax balls, squeeze squishies, stretch slime, and tap keycaps. A little touch, a sound you love." : "바삭한 왁뿌볼, 말랑한 장난감, 쭉 늘어나는 슬라임. 마음에 드는 모양과 소리부터 골라보세요."}</p>
@@ -85,7 +90,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
       <figure className={styles.heroArt}>
         <span className={styles.heroWord} aria-hidden="true">squish!</span>
         <div className={styles.screenPair}><Image className={styles.phoneLeft} src={`${media}collection-260-${locale}.webp`} alt={en ? "The expanded toy collection in Wakppop" : "왁뿌팝에서 장난감을 고르는 도감 화면"} width={480} height={853} priority sizes="(max-width: 600px) 35vw, 220px" /><Image className={styles.phoneRight} src={`${media}orders-260-${locale}.webp`} alt={en ? "Matching squishies to fill orders in the Squishy Order Shop" : "말랑이를 합쳐 손님 주문을 완성하는 말랑 주문소 화면"} width={480} height={853} priority sizes="(max-width: 600px) 35vw, 220px" /></div>
-        <figcaption><span className="status-dot" />{en ? "VERSION 2.6.0 · TOY COLLECTION & ORDER SHOP" : "2.6.0 업데이트 화면 · 장난감 도감과 말랑 주문소"}</figcaption>
+        <figcaption><span className="status-dot" />{en ? "IN THE APP · TOY COLLECTION & ORDER SHOP" : "앱 화면 · 장난감 도감과 말랑 주문소"}</figcaption>
       </figure>
     </section>
 
@@ -100,7 +105,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <section className={styles.watch} aria-labelledby="watch-heading"><div><p className="eyebrow">02 / WATCH FIRST</p><h2 id="watch-heading">{en ? "See how it feels." : "어떤 느낌인지, 먼저 보세요."}</h2><p>{en ? "Choose a quick gameplay clip or settle in for app sounds without background music." : "짧은 플레이부터, 배경음악 없이 앱 소리만 담은 긴 영상까지."}</p></div><div className={styles.videoLinks}><a href="https://naver.me/GxrGiX9P" target="_blank" rel="noopener noreferrer"><span>NAVER CLIP · 20s</span><strong>{en ? "Ice, slime & pudding" : "얼음 말랑이·슬라임·푸딩"}</strong><ArrowIcon diagonal /></a><a href="https://youtu.be/FUXaZHbbfpU" target="_blank" rel="noopener noreferrer"><span>YOUTUBE · 12min ASMR</span><strong>{en ? "Just the sounds of play" : "말없이, 앱 소리만"}</strong><ArrowIcon diagonal /></a></div></section>
 
     <WakppopCommunity locale={locale} />
-    <section className={styles.faq} aria-labelledby="faq-heading"><div><p className="eyebrow">BEFORE YOU PLAY</p><h2 id="faq-heading">{en ? <>A few things <br />you might wonder.</> : <>궁금한 점을 <br />먼저 확인하세요.</>}</h2><p>{en ? "Clear answers from Letpang Studio." : "렛팡이 직접 안내해 드려요."}</p></div><div className="support-faq">{wakppopFaq[locale].map(({q,a}) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+    <section className={styles.faq} aria-labelledby="faq-heading"><div><p className="eyebrow">BEFORE YOU PLAY</p><h2 id="faq-heading">{en ? <>A few things <br />you might wonder.</> : <>궁금한 점을 <br />먼저 확인하세요.</>}</h2><p>{en ? "Clear answers from Letpang Studio." : "렛팡이 직접 안내해 드려요."}</p></div><div className="support-faq">{wakppopFaq[locale].map(({q,a}) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>{locale === "ko" ? <nav className={styles.readMore} aria-label="실물 장난감 읽을거리"><strong>실물 장난감이 궁금하다면</strong><a href={waxballSitePath("ko","/articles/safety-2026")}>왁뿌볼·말랑이, 아이에게 줘도 될까요? →</a><a href={waxballSitePath("ko","/articles/buying-checklist")}>처음 살 때 확인할 5가지 →</a><a href={waxballSitePath("ko","/articles")}>읽을거리 전체 보기 →</a></nav> : null}</section>
 
     <aside className={styles.purchaseNote}><h3>{en ? "Ads and optional purchases" : "광고와 선택형 구매 안내"}</h3><p>{en ? "Banner ads and interstitial ads may appear between game screens. Interstitials are not shown during gameplay. Rewarded ads for extra coins and rubies are optional. Permanent ad removal removes banners and regular interstitials; rewarded ads remain available. Non-consumable purchases support restoration. Pack probabilities are shown in the app." : "하단 배너와 게임 사이 화면 전환에 광고가 표시될 수 있으며, 게임 플레이 중에는 전면 광고를 표시하지 않습니다. 추가 코인·루비 보상 광고는 선택해서 시청합니다. 광고 영구 제거는 배너와 일반 전면 광고를 제거하며, 선택형 보상 광고는 계속 이용할 수 있습니다. 비소모성 구매는 복원을 지원하고, 팩별 획득 확률은 앱에서 확인할 수 있습니다."}</p><p className={styles.caption}>{en ? "Based on public store descriptions checked on October 24, 2026. Features and terms may change with updates. Check your store for current information." : "2026년 10월 24일 공개 스토어 설명 기준입니다. 기능과 이용 조건은 업데이트에 따라 바뀔 수 있으니 스토어의 최신 안내를 확인해 주세요."}</p></aside>
 

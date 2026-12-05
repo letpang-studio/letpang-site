@@ -51,6 +51,7 @@ export function wakppopMetadata(locale: WakppopLocale): Metadata {
   const image = { url: "/screens/wakppop/og.jpg", width: 1200, height: 630, alt: title };
   return {
     title, description,
+    keywords: locale === "ko" ? ["왁뿌팝", "왁뿌볼", "왁뿌", "말랑이", "슬라임", "키캡", "ASMR 게임", "촉감 게임", "스트레스 해소 게임"] : locale === "ja" ? ["ワップポップ", "ワックスボール", "スクイーズ", "スライム", "ASMRゲーム"] : ["Wakppop", "wax ball", "squishy", "slime", "keycap", "ASMR game"],
     alternates: { canonical: path, languages: { ...wakppopPaths, "x-default": wakppopPaths.en } },
     openGraph: { title, description, url: path, siteName: SITE.name, locale: locales[locale], alternateLocale: Object.values(locales).filter(value => value !== locales[locale]), type: "website", images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
