@@ -11,7 +11,7 @@ const copy = {
   ja: { title: "お気に入りのおもちゃを見つけよう", description: "きらめくワックスボール、ふわふわのスクイーズ、小さなキーキャップ。色や形をゆっくり見てみよう。", categories: ["すべて", "ワックスボール", "スクイーズ", "スライム", "キーキャップ"], note: "アプリの220種類のおもちゃから代表的なアートを集めました。スライムは質感の画像です。動きや遊び方はアプリで楽しめます。", count: "点のアート", texture: "質感", search: "名前で検索", empty: "別の名前で検索してください。" },
 };
 const categories = ["all", "wax", "squishy", "slime", "keycap"];
-export default function WakppopToyCatalog({ locale }: { locale: "ko" | "en" | "ja" }) {
+export default function WakppopToyCatalog({ locale, preview, moreHref }: { locale: "ko" | "en" | "ja"; preview?: number; moreHref?: string }) {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const text = copy[locale];
@@ -26,8 +26,9 @@ export default function WakppopToyCatalog({ locale }: { locale: "ko" | "en" | "j
     <dl className={styles.playNotes}>{playNotes.map((note, i) => <div key={note}><dt>{text.categories[i + 1]}</dt><dd>{note}</dd></div>)}</dl>
     <div className={styles.toolbar}><div className={styles.filters} aria-label={locale === "ko" ? "장난감 종류" : "Toy categories"}>{categories.map((key, i) => <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{text.categories[i]} <span>{key === "all" ? toys.length : toys.filter(t => t.category === key).length}</span></button>)}</div><input type="search" aria-label={text.search} placeholder={text.search} value={query} onChange={e => setQuery(e.target.value)} /></div>
     <p className={styles.result} role="status">{visible.length} {text.count}</p>
-    <div className={styles.grid}>{visible.map((toy) => <figure key={toy.image} className={`${styles.card} ${styles[toy.category]}`}><div className={styles.visual}><Image src={toy.image} alt={locale === "ja" ? toy.japanese : locale === "en" ? toy.english : toy.name} width={320} height={320} sizes="(max-width: 600px) 44vw, (max-width: 1000px) 28vw, 200px" className={toy.category === "slime" ? styles.texture : toy.presentation === "clean-round" ? styles.cleanRound : undefined} />{toy.category === "slime" && <span className={styles.badge}>{text.texture}</span>}</div><figcaption><small>{text.categories[categories.indexOf(toy.category)]}</small><strong>{locale === "ja" ? toy.japanese : locale === "en" ? toy.english : toy.name}</strong></figcaption></figure>)}</div>
+    <div className={styles.grid}>{(preview ? visible.slice(0, preview) : visible).map((toy) => <figure key={toy.image} className={`${styles.card} ${styles[toy.category]}`}><div className={styles.visual}><Image src={toy.image} alt={locale === "ja" ? toy.japanese : locale === "en" ? toy.english : toy.name} width={320} height={320} sizes="(max-width: 600px) 44vw, (max-width: 1000px) 28vw, 200px" className={toy.category === "slime" ? styles.texture : toy.presentation === "clean-round" ? styles.cleanRound : undefined} />{toy.category === "slime" && <span className={styles.badge}>{text.texture}</span>}</div><figcaption><small>{text.categories[categories.indexOf(toy.category)]}</small><strong>{locale === "ja" ? toy.japanese : locale === "en" ? toy.english : toy.name}</strong></figcaption></figure>)}</div>
     {visible.length === 0 && <p className={styles.empty}>{text.empty}</p>}
+    {preview && moreHref ? <p className={styles.result}><a href={moreHref} className="text-link">{locale === "ko" ? "전체 장난감 도감 보기 →" : locale === "ja" ? "おもちゃ図鑑をすべて見る →" : "See the full toy gallery →"}</a></p> : null}
     <p className={styles.note}>{text.note}</p>
   </section>;
 }
