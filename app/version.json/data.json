@@ -11,6 +11,12 @@
         "latestVersion": "1.1.6",
         "minimumVersion": "1.1.6",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.soujinne.hangulwordjoy"
+      },
+      "ios": {
+        "latestVersion": "1.0.0",
+        "minimumVersion": "1.0.0",
+        "storeUrl": "https://apps.apple.com/app/id6797415227",
+        "pendingVersion": "1.0.2"
       }
     },
     "hangeulpop": {
