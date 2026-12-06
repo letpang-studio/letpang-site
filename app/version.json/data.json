@@ -60,6 +60,18 @@
         "minimumVersion": "1.0.0",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app"
       }
+    },
+    "japanesepop": {
+      "ios": {
+        "latestVersion": "1.0.3",
+        "minimumVersion": "1.0.0",
+        "storeUrl": "https://apps.apple.com/app/id6837635887"
+      },
+      "android": {
+        "latestVersion": "1.0.2",
+        "minimumVersion": "1.0.0",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.japanesepop.myjapantrip"
+      }
     }
   }
 }
