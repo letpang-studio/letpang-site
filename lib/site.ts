@@ -87,9 +87,9 @@ export const SITE = {
     younggwibang: {
       id: "younggwibang",
       title: "Emoji Movie Quiz",
-      titleKr: "영퀴방: 이모지 영화퀴즈",
+      titleKr: "영퀴방 - 이모지 영화퀴즈",
       description: "Guess the movie from three emojis and up to seven hints. 1,000 Korean and international films, a daily challenge, endless mode, and Popo and Coni growing up with you.",
-      descriptionKr: "이모지 세 개와 7가지 힌트로 영화를 맞혀요. 한국·해외 영화 1,000편, 오늘의 도전과 무한 모드, 포포와 코니가 함께 자라요.",
+      descriptionKr: "이모지 세 개, 무슨 영화일까요? 막히면 영화 단서와 초성·제목 글자가 차례로 열려요. 한국·해외 영화 1,000편, 오늘의 도전과 계속 풀기를 즐겨요.",
       appStoreUrl: "",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.soujinne.hangulwordjoy",
       iconUrl: "/icons/younggwibang.png",
