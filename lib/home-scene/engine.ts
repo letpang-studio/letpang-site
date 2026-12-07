@@ -32,7 +32,7 @@ export function startScene(stage: HTMLElement, cast: Cast, opts: { still: boolea
   const made: Element[] = [];
   const add = <T extends Element>(el: T) => { stage.append(el); made.push(el); return el; };
   const div = (className: string) => Object.assign(document.createElement("div"), { className });
-  let stopped = false, scrollY0 = window.scrollY;
+  let stopped = false, scrollY0 = opts.still ? 0 : window.scrollY;   // 멈춘 장면은 스크롤에도 움직이지 않는다
 
   // 하늘에 떠 있는 것들
   const floaters = cast.floaters.map(([name, x, y, s, vx], i) => {
@@ -275,7 +275,7 @@ export function startScene(stage: HTMLElement, cast: Cast, opts: { still: boolea
 
   // 돌리기: 무대가 화면에 보이고 탭이 켜져 있을 때만 계산한다.
   let raf = 0, last = 0, onScreen = true;
-  const draw = () => frame(0, performance.now() / 1000, false);
+  const draw = () => frame(0, opts.still ? 0 : performance.now() / 1000, false);
   function loop(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     frame(dt, now / 1000, true);
@@ -290,7 +290,7 @@ export function startScene(stage: HTMLElement, cast: Cast, opts: { still: boolea
   resized.observe(stage);
   const seen = new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; sync(); });
   seen.observe(stage);
-  const onScroll = () => { scrollY0 = window.scrollY; if (opts.still) draw(); };
+  const onScroll = () => { if (!opts.still) scrollY0 = window.scrollY; };
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", sync);
   view.W = stage.clientWidth || 1; view.H = stage.clientHeight || 1;

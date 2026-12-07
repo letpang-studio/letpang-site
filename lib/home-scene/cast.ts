@@ -80,3 +80,11 @@ export const GREET = ["안녕하세요!", "반가워요!", "좋은 하루예요!
 export const PRIZES = [S + "peach-hamster.webp", S + "baby-seal.webp", "wakppu-new-20261025--starlight-unicorn.webp", "wakppu-shapes--bear-v1.webp", S + "strawberry-mushroom.webp"];
 /** 소파 그림 위에 따로 얹는 두 캐릭터: [이름, 기울 때 축이 되는 엉덩이 위치(%), 기우는 방향] */
 export const SITTERS: [name: string, origin: string, lean: number][] = [["popo", "35.3% 76.1%", 1], ["coni", "64.4% 76.1%", -1]];
+
+/** 움직임 줄이기용 한 장면: 걸어 들어오는 일행을 화면 안에 세워 둔다. */
+export function stillCast(cast: Cast): Cast {
+  const gaps = cast.actors.filter(a => a.role === "follower").map(a => a.gap ?? 0.1);
+  const leaderX = Math.max(0.3, Math.max(0, ...gaps) + 0.08);
+  return { ...cast, actors: cast.actors.map(a =>
+    a.role === "leader" ? { ...a, x: leaderX } : a.role === "follower" ? { ...a, x: leaderX - (a.gap ?? 0.1) } : a) };
+}
