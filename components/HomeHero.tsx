@@ -8,7 +8,7 @@ export default function HomeHero({ locale }: { locale: Locale }) {
   const { title, sub } = homeCopy[locale];
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <Image className={styles.bg} src="/home/bg-hills.webp" alt="" fill priority sizes="100vw" />
+      <Image className={styles.bg} src="/home/bg-hills.webp" alt="" fill priority sizes="(max-width: 760px) 300vw, 100vw" />   {/* 좁은 화면은 그림의 가운데만 크게 보이므로 더 큰 것을 받는다 */}
       <HomeScene />
       <div className={styles.copy}>
         <h1 id="hero-heading">{title[0]}<br />{title[1]}</h1>

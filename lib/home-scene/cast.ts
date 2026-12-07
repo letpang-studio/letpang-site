@@ -52,6 +52,23 @@ export const WIDE: Cast = {
   ],
 };
 
+/** 좁은 화면(가로 760 이하): 주요 캐릭터만 남기고 서로 가리지 않게 다시 놓는다. */
+export const NARROW: Cast = {
+  actors: [
+    { img: "hangul.webp",   poses: ALL, x: 0.50, d: 0.96, s: 0.25, role: "quiz", talk: 1 },
+    { img: "japanese.webp", poses: ALL, x: 0.81, d: 0.94, s: 0.25, role: "quiz", talk: 1 },
+    { img: "hanja.webp",    poses: ALL, x: 0.19, d: 0.94, s: 0.25, role: "quiz", talk: 1 },
+    { img: "travel.webp", poses: ALL, x: -0.2, d: 0.34, s: 0.30, role: "leader", talk: 1 },
+    { img: S + "lemon-duck.webp",       x: -0.4, d: 0.35, s: 0.15, role: "follower", poses: ["side"], gap: 0.16 },
+    { img: S + "penguin-soft.webp",     x: -0.6, d: 0.36, s: 0.16, role: "follower", poses: ["side"], gap: 0.29 },
+    { img: S + "strawberry-bunny.webp", x: -0.8, d: 0.35, s: 0.16, role: "follower", poses: ["side"], gap: 0.42 },
+    { img: "gacha-machine.webp", x: 0.12, d: 0.55, s: 0.27, role: "machine", fixed: 1 },
+    { img: "gacha.webp", poses: ALL, x: 0.32, d: 0.57, s: 0.22, role: "gacha" },
+    { img: "sofa-duo.webp", x: 0.73, d: 0.56, s: 0.44, role: "duo", fixed: 1 },
+  ],
+  floaters: [["ball-real-perlite-lemon.webp", 0.14, 0.09, 0.09, 0], [S + "cloud-soft.webp", 0.78, 0.07, 0.1, 0.004]],
+};
+
 /** 퀴즈: [묻는 캐릭터, 문제, 답하는 캐릭터, 답]  (0 한글팝 · 1 일어팝 · 2 한자팝). 세 언어 홈에서 같은 문구를 쓴다. */
 export const QUIZ: [asker: number, question: string, answerer: number, answer: string][] = [
   [2, "山 ?", 0, "산!"], [1, "ありがとう ?", 0, "고마워!"], [0, "물 ?", 2, "水!"],

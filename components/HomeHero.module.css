@@ -33,5 +33,5 @@
 @keyframes blurIn { from { opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 760px) { .hero { margin-top: -24px; height: calc(100svh - 75px); } .copy { top: 17%; } }
+@media (max-width: 760px) { .hero { margin-top: -24px; height: calc(100svh - 108px); } .copy { top: 17%; } }
 @media (prefers-reduced-motion: reduce) { .copy h1, .copy p { animation: none; } }
