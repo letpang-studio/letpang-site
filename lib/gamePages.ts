@@ -223,7 +223,7 @@ export const gamePages: GamePage[] = [
   },
   {
     slug: "younggwibang", name: "영퀴방 - 이모지 영화퀴즈", englishName: "Emoji Movie Quiz", storeName: "영퀴방 - 이모지 영화퀴즈",
-    release: { version: "1.1.8", date: "2026-12-06", platform: "Android", notes: ["막히면 영화 단서와 초성, 제목 글자가 차례로 열려요. 오답도 다음 실마리가 돼요.", "단서는 한 장씩, 이전 단서는 펼쳐서 볼 수 있어요. 긴 제목과 정답 입력 화면을 더 편하게 다듬었어요.", "팝콘 아이콘과 휴대전화 안전영역, 광고 공간을 다듬었어요."] },
+    release: { version: "1.1.10", date: "2026-12-07", platform: "Android", notes: ["막히면 영화 단서와 초성, 제목 글자가 차례로 열려요. 오답도 다음 실마리가 돼요.", "단서는 한 장씩, 이전 단서는 펼쳐서 볼 수 있어요. 긴 제목과 정답 입력 화면을 더 편하게 다듬었어요.", "팝콘 아이콘과 휴대전화 안전영역, 광고 공간을 다듬었어요."] },
     icon: g.younggwibang.iconUrl,
     screen: { src: "/screens/younggwibang-home.jpg", width: 444, height: 784, alt: "PC통신 테마로 이모지 세 개와 힌트를 보며 영화를 맞히는 영퀴방 화면" },
     extraArt: { src: "/art/younggwibang-sofa.webp", width: 1600, height: 800, alt: "포포와 코니가 소파에 앉아 팝콘을 먹으며 영화를 보는 영퀴방 대표 그림" },

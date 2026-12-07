@@ -8,7 +8,7 @@
   "apps": {
     "younggwibang": {
       "android": {
-        "latestVersion": "1.1.8",
+        "latestVersion": "1.1.10",
         "minimumVersion": "1.1.8",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.soujinne.hangulwordjoy"
       },
@@ -38,7 +38,7 @@
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
-        "latestVersion": "2.6.15",
+        "latestVersion": "2.6.18",
         "minimumVersion": "2.6.14",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
@@ -74,7 +74,7 @@
         "storeUrl": "https://apps.apple.com/app/id6837635887"
       },
       "android": {
-        "latestVersion": "1.0.2",
+        "latestVersion": "1.0.3",
         "minimumVersion": "1.0.0",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.japanesepop.myjapantrip"
       }
