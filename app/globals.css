@@ -624,3 +624,13 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .language-picker:focus-within { outline: 2px solid #8a64bb; outline-offset: 3px; }
 .language-picker select:focus { outline: none; }
 @media (max-width: 600px) { .language-picker { padding: 4px 7px; } .language-picker select { font-size: 12px; } }
+
+/* 홈 게임 목록 아래 '다시, 우리' 작은 칸 */
+.portfolio-card.dasi-card { flex-direction: row; align-items: center; gap: 18px; margin-top: 28px; padding: 22px 28px; }
+.dasi-card > img { border-radius: 22%; flex-shrink: 0; }
+.dasi-card-copy { flex: 1; min-width: 0; }
+.dasi-card-copy h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
+.dasi-card-copy p { margin: 6px 0 0; font-size: 12px; line-height: 1.7; color: var(--text-secondary); }
+.portfolio-card.dasi-card .store-links { margin-top: 0; border-top: 0; padding-top: 0; flex-wrap: wrap; }
+@media (max-width: 760px) { .portfolio-card.dasi-card { flex-wrap: wrap; } .portfolio-card.dasi-card .store-links { width: 100%; flex-direction: row; } .portfolio-card.dasi-card .store-links a { flex: 1 1 40%; } }
+.about-page .studio-strip { margin-top: 0; }
