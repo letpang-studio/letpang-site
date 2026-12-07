@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import DasiUriCard from "@/components/DasiUriCard";
+import HomeHero from "@/components/HomeHero";
+import WakppopSpotlight from "@/components/WakppopSpotlight";
 import { englishGames } from "@/lib/english-games";
 
 export const metadata = {
@@ -20,17 +23,8 @@ const descriptions = [
 
 export default function JapaneseHome() {
   return <div className="studio-home" lang="ja">
-    <section className="studio-hero">
-      <div className="hero-copy">
-        <h1>毎日に、<br /><span className="hero-highlight">小さな楽しみを。</span></h1>
-        <p className="hero-description">韓国語を学んだり、猫を探したり、ASMRでひと休みしたり。レットパンスタジオのゲームとアプリをご紹介します。</p>
-        <div className="hero-actions"><a className="button button-dark" href="#games">ゲーム・アプリを見る</a><Link className="text-link" href="/ja/about">スタジオ紹介</Link></div>
-      </div>
-      <figure className="hero-world"><Image src="/art/letpang-home-garden-v4.webp" alt="ソウルをイメージした庭に集まるレットパンのキャラクター" width={1536} height={1024} sizes="(max-width: 760px) 100vw, 60vw" priority /></figure>
-    </section>
-    <section className="studio-story">
-      <div className="story-intro"><Image src="/icons/dasi-uri.png" alt="" width={72} height={72} /><h2>虹の橋：また会おう</h2><p>ペットロス・ペット追悼アプリ</p><p>大切なペットをしのび、写真から水彩画を作ったり、手紙を残したりできる場所です。</p><a className="text-link" href="https://apps.apple.com/jp/app/id6834628794">App Store</a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.letpang.dasiuri&hl=ja">Google Play</a> <Link href="/dasi-uri/index.html" className="text-link">ウェブ版を開く（韓国語）</Link></div>
-    </section>
+    <HomeHero locale="ja" />
+    <WakppopSpotlight locale="ja" />
     <section className="portfolio-section" id="games">
       <div className="section-heading"><h2>ゲーム・アプリ</h2></div>
       <div className="portfolio-grid">{englishGames.map((game, index) => <article key={game.id} className="portfolio-card">
@@ -44,6 +38,7 @@ export default function JapaneseHome() {
           </div>
         </div>
       </article>)}</div>
+      <DasiUriCard locale="ja" />
     </section>
   </div>;
 }
