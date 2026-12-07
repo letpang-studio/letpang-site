@@ -2,6 +2,7 @@ import DasiUriFeature from "@/components/DasiUriFeature";
 import Image from "next/image";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
+import HomeHero from "@/components/HomeHero";
 import YounggwibangBanner from "@/components/YounggwibangBanner";
 import { ArrowIcon, ClayIcon } from "@/components/StudioIcon";
 import { SITE } from "@/lib/site";
@@ -14,26 +15,11 @@ const homeLd = { "@context": "https://schema.org", "@graph": [
 ] };
 
 const games = [SITE.games.hangulPop, SITE.games.japanesePop, SITE.games.hangulPopTravel, SITE.games.hanja, SITE.games.wakppop, SITE.games.gachaPop, SITE.games.colorSense, SITE.games.younggwibang];
-function Spark({ className = "" }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 0C20 14 26 20 40 20C26 20 20 26 20 40C20 26 14 20 0 20C14 20 20 14 20 0Z" fill="currentColor" /></svg>;
-}
 export default function HomePage() {
   return (
     <div className="studio-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd).replace(/</g, "\\u003c") }} />
-      <section className="studio-hero" aria-labelledby="hero-heading">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> SMALL STUDIO. HAPPY LITTLE MOMENTS.</p>
-          <h1 id="hero-heading">일상에 작은<br /><span className="hero-highlight">즐거움 한 스푼.<Spark /></span></h1>
-          <p className="hero-description">한 글자씩 배우고, 캡슐 속 친구를 모으고,<br />손끝으로 말랑한 휴식을 즐겨요.<br />렛팡의 게임으로 오늘을 조금 더 즐겁게.</p>
-          <div className="hero-actions"><a className="button button-dark" href="#games"><ClayIcon kind="play" />우리 게임 만나보기 <span className="button-arrow"><ArrowIcon diagonal /></span></a><Link className="text-link story-link" href="/about">스튜디오 이야기 <span className="link-arrow"><ArrowIcon /></span></Link></div>
-          <div className="hero-footnote"><span className="tiny-platform">iOS + Android</span><span>손안에서 만나는 작은 세계</span></div>
-        </div>
-        <figure className="hero-world">
-          <Image src="/art/letpang-home-garden-v4.webp" alt="렛팡의 여섯 캐릭터가 서울의 미니어처 동산에서 뛰노는 모습" width={1536} height={1024} sizes="(max-width: 760px) 100vw, 60vw" priority />
-          <figcaption><span className="status-dot" /> LITTLE WORLDS, ONE HAPPY PLACE.</figcaption>
-        </figure>
-      </section>
+      <HomeHero locale="ko" />
       <DasiUriFeature />
       <div className="studio-strip" aria-label="렛팡이 만드는 즐거움">
         <div className="strip-item"><ClayIcon kind="book" /><div><span>LEARN A LITTLE</span><p>조금씩 배우고</p></div></div>
