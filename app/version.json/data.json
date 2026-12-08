@@ -74,8 +74,8 @@
         "storeUrl": "https://apps.apple.com/app/id6837635887"
       },
       "android": {
-        "latestVersion": "1.0.3",
-        "minimumVersion": "1.0.0",
+        "latestVersion": "1.0.4",
+        "minimumVersion": "1.0.4",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.japanesepop.myjapantrip"
       }
     }
