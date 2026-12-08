@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const shareDescription = "Hangul Pop · Hangul Pop Travel · Hanja Pop · Wakppop · Gacha Pop · Color Sense";
+const shareDescription = "Where little things live.";
 
 export const metadata: Metadata = {
   title: { default: "Letpang Studio — Little games, happy moments", template: "%s | Letpang Studio" },

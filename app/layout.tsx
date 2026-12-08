@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
-const shareDescription = "한글팝 · 일어팝 · 한글팝 트래블 · 한자팝 · 왁뿌팝 · 가챠팝 · 컬러센스 · 영퀴방";
+const shareDescription = "작은 것들이 사는 곳.";
 
 export const metadata: Metadata = {
   title: {
