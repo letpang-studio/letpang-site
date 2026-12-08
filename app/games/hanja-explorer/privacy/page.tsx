@@ -33,11 +33,11 @@ export default function HanjaPrivacyPage() {
       </div>
 
       <div className="content-card">
-        <h2>Android 2.9.35: Age Check and Protected Learning</h2>
-        <p><span className="lang-tag">EN</span> From Android version 2.9.35, the App asks for a birth year before enabling online services. The birth year is processed on the device and is not stored or sent to our servers. Only an adult/protected mode flag is stored locally. A conservative age check keeps users in protected mode unless adulthood can be established from the year. Unknown age also uses protected mode.</p>
-        <p><span className="lang-tag">KR</span> Android 2.9.35부터 온라인 기능을 사용하기 전에 출생연도를 확인합니다. 출생연도는 기기에서만 처리하고 저장하거나 서버로 전송하지 않습니다. 기기에는 성인/보호 모드 구분만 저장합니다. 출생연도만으로 성인임을 확인하기 어려우면 보수적으로 보호 모드를 적용하며, 연령을 확인하지 못한 경우에도 보호 모드를 적용합니다.</p>
-        <p><span className="lang-tag">EN</span> Protected mode does not initialize advertising, social sign-in, cloud sync, online rankings or in-app purchase services. Learning progress stays on the device. Adult mode may use these optional online services. This Android-specific change does not describe the behavior of older releases or the iOS app.</p>
-        <p><span className="lang-tag">KR</span> 보호 모드에서는 광고, 소셜 로그인, 클라우드 동기화, 온라인 순위, 앱 내 구매 서비스를 초기화하지 않습니다. 학습 기록은 기기에 보관됩니다. 성인 모드에서는 해당 온라인 기능을 선택하여 이용할 수 있습니다. 이 변경은 Android에 해당하며 이전 버전이나 iOS 앱의 동작을 설명하는 것은 아닙니다.</p>
+        <h2>Android 2.9.36: Age Check and Protected Learning</h2>
+        <p><span className="lang-tag">EN</span> From Android version 2.9.36, the App asks for a birth year before enabling online services. The birth year is processed on the device and is not stored or sent to our servers. Only an adult/protected mode flag is stored locally. A conservative age check keeps users in protected mode unless adulthood can be established from the year. Unknown age also uses protected mode.</p>
+        <p><span className="lang-tag">KR</span> Android 2.9.36부터 온라인 기능을 사용하기 전에 출생연도를 확인합니다. 출생연도는 기기에서만 처리하고 저장하거나 서버로 전송하지 않습니다. 기기에는 성인/보호 모드 구분만 저장합니다. 출생연도만으로 성인임을 확인하기 어려우면 보수적으로 보호 모드를 적용하며, 연령을 확인하지 못한 경우에도 보호 모드를 적용합니다.</p>
+        <p><span className="lang-tag">EN</span> Protected mode does not initialize advertising, social sign-in, cloud sync, online rankings or in-app purchase services. Learning progress stays on the device. Adult mode may use these optional online services, including advertising ID for advertising where available. This Android-specific change does not describe the behavior of older releases or the iOS app.</p>
+        <p><span className="lang-tag">KR</span> 보호 모드에서는 광고, 소셜 로그인, 클라우드 동기화, 온라인 순위, 앱 내 구매 서비스를 초기화하지 않습니다. 학습 기록은 기기에 보관됩니다. 성인 모드에서는 해당 온라인 기능을 선택하여 이용할 수 있으며, 광고에 사용 가능한 광고 ID를 이용할 수 있습니다. 이 변경은 Android에 해당하며 이전 버전이나 iOS 앱의 동작을 설명하는 것은 아닙니다.</p>
       </div>
 
       <div className="content-card">
