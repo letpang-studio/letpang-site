@@ -24,7 +24,7 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .header { position: sticky; top: 0; z-index: 50; background: #fbf9f4eb; backdrop-filter: blur(20px); border-bottom: 1px solid #3023410c; }
 .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { flex-shrink: 0; }
-.brand-logo-img { width: 137px; height: 50px; object-fit: contain; mix-blend-mode: multiply; }
+.brand-logo-img { width: 118px; height: 40px; object-fit: contain; mix-blend-mode: multiply; }
 .footer-logo-img { width: 150px; height: 55px; object-fit: contain; }
 
 /* Studio information pages */
@@ -503,3 +503,7 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .portfolio-card.dasi-card .store-links { margin-top: 0; border-top: 0; padding-top: 0; flex-wrap: wrap; }
 @media (max-width: 760px) { .portfolio-card.dasi-card { flex-wrap: wrap; } .portfolio-card.dasi-card .store-links { width: 100%; flex-direction: row; } .portfolio-card.dasi-card .store-links a { flex: 1 1 40%; } }
 .about-page .studio-strip { margin-top: 0; }
+
+/* 홈은 자체 맺음 구역(HomeOutro)이 바닥글을 겸한다 */
+body:has(.studio-home) .footer { display: none; }
+body:has(.studio-home) .main { padding-bottom: 0; }

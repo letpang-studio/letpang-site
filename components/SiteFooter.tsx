@@ -17,7 +17,7 @@ export default function SiteFooter() {
       <div className="footer-grid">
         <div className="footer-section">
           <h3 className="footer-title">
-            <Image src="/art/letpang-logo-v2.webp" alt={SITE.name} width={274} height={100} className="footer-logo-img" />
+            <Image src="/art/letpang-logo-v3.webp" alt={SITE.name} width={696} height={237} className="footer-logo-img" />
           </h3>
           <p className="footer-desc">{ja ? "ゲームとアプリを作るインディースタジオです。" : en ? "A small indie studio making games with a little warmth." : "작지만 따뜻한 게임을 만드는 인디 스튜디오입니다."}</p>
         </div>

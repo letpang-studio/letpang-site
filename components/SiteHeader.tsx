@@ -39,7 +39,7 @@ export default function SiteHeader() {
     <div className="nav">
       <Link href={base || "/"} className="brand" aria-label="Letpang Studio">
         <div className="brand-text">
-          <Image src="/art/letpang-logo-v2.webp" alt="Letpang Studio" width={274} height={100} className="brand-logo-img" priority />
+          <Image src="/art/letpang-logo-v3.webp" alt="Letpang Studio" width={696} height={237} className="brand-logo-img" priority />
         </div>
       </Link>
 

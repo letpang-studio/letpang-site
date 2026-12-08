@@ -1,26 +1,31 @@
-import Image from "next/image";
+"use client";
 import Link from "next/link";
-import { FaApple, FaGooglePlay } from "react-icons/fa6";
-import { homeCopy, storeUrls, type Locale } from "@/lib/home-copy";
-import { SITE } from "@/lib/site";
+import { useRef, useState } from "react";
+import { homeCopy, type Locale } from "@/lib/home-copy";
 import styles from "./WakppopSpotlight.module.css";
 
-const NAME: Record<Locale, string> = { ko: "왁뿌팝", en: "Wakppop", ja: "ワップポップ" };
-
-/** 홈 첫 화면 바로 아래, 대표 게임 왁뿌팝을 받게 하는 구역 */
+/** 홈 첫 화면 바로 아래. 왁뿌볼을 누르면 소리와 함께 깨지고, 로고를 잠깐 보여 준 뒤 새 공으로 돌아온다. */
 export default function WakppopSpotlight({ locale }: { locale: Locale }) {
   const c = homeCopy[locale];
-  const url = storeUrls(locale, SITE.games.wakppop.appStoreUrl, SITE.games.wakppop.playStoreUrl);
+  const video = useRef<HTMLVideoElement>(null);
+  const [state, setState] = useState<"idle" | "playing" | "reset">("idle");
+  const play = () => {
+    const v = video.current;
+    if (!v || state !== "idle") return;
+    v.currentTime = 0; v.muted = false; setState("playing"); v.play();
+  };
+  const ended = () => setTimeout(() => {
+    setState("reset");
+    setTimeout(() => { if (video.current) video.current.currentTime = 0; setState("idle"); }, 550);
+  }, 2600);
   return (
     <section className={styles.spot} id="wakppop" aria-labelledby="wakppop-heading">
       <p className={styles.eyebrow}>{c.spotEyebrow}</p>
       <h2 id="wakppop-heading">{c.spotTitle[0]}<br />{c.spotTitle[1]}</h2>
-      <div className={styles.actions}>
-        <a className="button button-dark" href={url.appStore} target="_blank" rel="noopener noreferrer" aria-label={`${NAME[locale]} App Store`}><FaApple aria-hidden="true" /> App Store</a>
-        <a className="button button-dark" href={url.play} target="_blank" rel="noopener noreferrer" aria-label={`${NAME[locale]} Google Play`}><FaGooglePlay aria-hidden="true" /> Google Play</a>
-        <Link className="text-link" href={c.spotMoreHref}>{c.spotMore}</Link>
-      </div>
-      <div className={styles.ball} aria-hidden="true"><Image src="/home/ball-real-perlite-lavender.webp" alt="" width={480} height={480} sizes="(max-width: 600px) 70vw, 420px" /></div>
+      <button type="button" className={`${styles.stage} ${styles[state] ?? ""}`} onClick={play} aria-label={c.spotEyebrow}>
+        <video ref={video} src="/home/film/wakppu-pop.mp4" poster="/home/film/wakppu-pop-poster.jpg" playsInline preload="metadata" onEnded={ended} />
+      </button>
+      <p className={styles.more}><Link className="text-link" href={c.spotMoreHref}>{c.spotMore}</Link></p>
     </section>
   );
 }

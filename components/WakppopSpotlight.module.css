@@ -1,12 +1,16 @@
-/* 대표 게임 왁뿌팝 구역 */
-.spot { text-align: center; }
-.eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #8b7b98; }
+/* 왁뿌팝 구역. 영상의 바탕색과 같은 색으로 화면 폭 전체를 쓴다. */
+.spot { width: 100vw; margin-left: calc(50% - 50vw); margin-top: -96px; padding: clamp(56px, 8vw, 96px) 24px; background: #beb1b0; text-align: center; }
+.eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #4f454a; }
 .spot h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -.045em; line-height: 1.35; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 30px; }
-.actions :global(.button) { gap: 9px; }
-.actions :global(.text-link) { margin-left: 8px; }
-.ball { width: min(420px, 70vw); margin: 56px auto 0; cursor: pointer; transition: transform .5s cubic-bezier(.22,1,.36,1); filter: drop-shadow(0 40px 50px rgba(147,115,191,.28)); touch-action: manipulation; }
-.ball:active { transform: scale(.9, .84); transition-duration: .08s; }
-.ball img { display: block; width: 100%; height: auto; animation: spin 26s linear infinite; -webkit-user-drag: none; user-select: none; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ball img { animation: none; } }
+.stage { display: block; width: min(560px, 100%); aspect-ratio: 1; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* 영상 가장자리를 바탕색으로 녹여 네모 테두리가 보이지 않게 한다 */
+.stage video { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 100%); mask: radial-gradient(closest-side, #000 72%, transparent 100%); transition: opacity .5s; }
+.reset video { opacity: 0; }
+/* 누르라고 말하지 않고 궁금하게 만든다: 숨 쉬듯 부풀고, 가끔 안에서 뭔가 꿈틀한다 */
+.idle video { animation: breathe 3.6s ease-in-out infinite, twitch 6s ease-in-out infinite; }
+.idle:hover video { animation-duration: 1.8s, 2.4s; }
+.more { margin: 22px 0 0; }
+@keyframes breathe { 50% { scale: 1.018; } }
+@keyframes twitch { 0%, 86%, 100% { rotate: 0deg; translate: 0 0; } 89% { rotate: -1.6deg; translate: -3px 0; } 92% { rotate: 1.4deg; translate: 3px -2px; } 95% { rotate: -.6deg; translate: -1px 0; } }
+@media (max-width: 760px) { .spot { margin-top: -64px; } }
+@media (prefers-reduced-motion: reduce) { .idle video { animation: none; } }

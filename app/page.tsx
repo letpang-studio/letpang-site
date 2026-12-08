@@ -1,9 +1,7 @@
-import DasiUriCard from "@/components/DasiUriCard";
-import Image from "next/image";
-import GameCard from "@/components/GameCard";
 import HomeHero from "@/components/HomeHero";
+import HomeOutro from "@/components/HomeOutro";
+import TitleFilm from "@/components/TitleFilm";
 import WakppopSpotlight from "@/components/WakppopSpotlight";
-import { ArrowIcon } from "@/components/StudioIcon";
 import { SITE } from "@/lib/site";
 import { appLd, gamePages, organizationLd } from "@/lib/gamePages";
 
@@ -13,32 +11,14 @@ const homeLd = { "@context": "https://schema.org", "@graph": [
   { "@type": "ItemList", name: "렛팡 스튜디오 게임·앱", itemListElement: gamePages.map((page, i) => ({ "@type": "ListItem", position: i + 1, item: appLd(page) })) },
 ] };
 
-const games = [SITE.games.hangulPop, SITE.games.japanesePop, SITE.games.hangulPopTravel, SITE.games.hanja, SITE.games.wakppop, SITE.games.gachaPop, SITE.games.colorSense, SITE.games.younggwibang];
 export default function HomePage() {
   return (
     <div className="studio-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd).replace(/</g, "\\u003c") }} />
       <HomeHero locale="ko" />
       <WakppopSpotlight locale="ko" />
-      <section className="portfolio-section" id="games" aria-labelledby="games-heading">
-        <div className="section-heading"><div><p className="eyebrow">01 / OUR LITTLE WORLDS</p><h2 id="games-heading">취향대로 골라요.<br /><span>즐거움은 여러 가지니까.</span></h2></div><p className="section-note">배우고 싶은 날도, 쉬고 싶은 날도.<br />지금의 기분에 맞는 게임을 만나보세요.</p></div>
-        <div className="portfolio-grid">{games.map(game => <GameCard key={game.id} game={game} />)}
-          {games.length % 2 === 1 && <article className="portfolio-card portfolio-empty" aria-label="출시 준비 중인 다음 게임">
-            <span className="mystery-mark" aria-hidden="true">?</span>
-            <div className="mystery-copy">
-              <p className="eyebrow">NEXT LITTLE WORLD</p>
-              <h3>다음 작은 세계를<br />빚고 있어요.</h3>
-              <p>어떤 게임일지는 아직 비밀.<br />조금만 기다려 주세요!</p>
-              <span className="coming-label"><span className="status-dot" /> COMING SOON</span>
-            </div>
-          </article>}
-        </div>
-        <DasiUriCard locale="ko" />
-      </section>
-      <section className="hello-section" aria-labelledby="hello-heading">
-        <div className="hello-copy"><p className="eyebrow">GOOD THINGS START WITH A HELLO.</p><h2 id="hello-heading">함께 만들면<br />더 즐거울 거예요.</h2><p>게임에 대한 이야기, 새로운 아이디어, 협업 제안.<br />어떤 이야기든 편하게 들려주세요.</p><a className="button button-cream" href={`mailto:${SITE.email}`}><svg className="mail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" strokeWidth="1.7" /><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>hello@letpang.com <span className="button-arrow"><ArrowIcon diagonal /></span></a></div>
-        <div className="hello-art" aria-hidden="true"><Image src="/art/studio-letter-v1.webp" alt="" width={1536} height={1024} sizes="(max-width: 760px) 80vw, 480px" /><span className="hello-note">A LITTLE HELLO.<br />A WHOLE LOT OF POSSIBILITIES.</span></div>
-      </section>
+      <TitleFilm locale="ko" />
+      <HomeOutro locale="ko" />
     </div>
   );
 }
