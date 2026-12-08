@@ -49,7 +49,7 @@ export default function SiteHeader() {
           </Link>
         ))}
         <label className="language-picker">
-          <span aria-hidden="true">Language</span>
+          <span aria-hidden="true">English</span>
           <select
             aria-label={japanese ? "言語を選択" : english ? "Select language" : "언어 선택"}
             value={locale}
