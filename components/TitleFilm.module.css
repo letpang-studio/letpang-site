@@ -6,3 +6,6 @@
 .film h2 { margin: 12px 0 0; font-size: clamp(24px, 3vw, 36px); font-weight: 650; letter-spacing: -.03em; line-height: 1.4; }
 .more { display: inline-block; margin-top: 22px; font-weight: 700; color: #fff; }
 @media (max-width: 760px) { .film { margin-top: -64px; } .wrap { grid-template-columns: 1fr; text-align: center; } .win { width: min(360px, 100%); margin: 0 auto; } }
+/* 위 구역과 맞닿는 가장자리는 번진 영상 대신 바탕색으로 덮어 매끄럽게 잇는다 */
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1b1620, transparent 180px), linear-gradient(to top, #1b1620, transparent 180px); pointer-events: none; }
+.wrap { z-index: 1; }

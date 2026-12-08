@@ -1,7 +1,8 @@
 .outro { width: 100vw; margin-left: calc(50% - 50vw); margin-top: -96px; background: #ebd2b6; color: #111; }
 /* 하늘과 언덕: 배경 그림은 여기까지만 깔고, 그 아래 바닥글은 그림의 맨 아래 모래색으로 잇는다 */
-.sky { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(50vw, 720px); padding: clamp(72px, 9vw, 110px) 0 clamp(20px, 3vw, 40px); background: #f4ecf8; }
-.bg { z-index: -1; object-fit: cover; object-position: 50% 100%; }
+.sky { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(62vw, 880px); padding: clamp(200px, 22vw, 300px) 0 clamp(20px, 3vw, 40px); background: #f4ecf8; }
+.sky::before { content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; height: clamp(180px, 20vw, 280px); background: linear-gradient(#1b1620, #4a3a5c 30%, rgba(160,130,180,.45) 65%, transparent); pointer-events: none; }
+.bg { z-index: -2; object-fit: cover; object-position: 50% 100%; }
 .say { padding: 0 24px; text-align: center; }
 .say h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -.045em; line-height: 1.35; }
 .say a { display: inline-block; margin-top: 14px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; }

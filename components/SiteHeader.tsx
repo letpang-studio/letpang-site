@@ -1,7 +1,6 @@
 // components/SiteHeader.tsx
 "use client";
 import Link from "next/link";
-import {waxballSitePath} from "@/lib/waxball-site";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -28,11 +27,7 @@ export default function SiteHeader() {
   const locale = japanese ? "ja" : english ? "en" : "ko";
   const navItems = [
     { href: `${base}/#games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
-    { href: `${base}/about`, label: japanese ? "紹介" : english ? "About" : "소개" },
-  ];
-
-  const externalItems = [
-    { href: waxballSitePath(locale), label: japanese ? "ワックスボール・スクイーズ・スライム" : english ? "Wax Balls · Squishies · Slime" : "왁뿌볼 · 말랑이 · 슬라임", className: "nav-external nav-waxball" },
+    { href: `${base}/about`, label: japanese ? "世界観" : english ? "World" : "세계관" },
   ];
 
   return (
@@ -53,19 +48,8 @@ export default function SiteHeader() {
             {item.label}
           </Link>
         ))}
-        {externalItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={item.className}
-          >
-            {item.label}
-          </a>
-        ))}
         <label className="language-picker">
-          <span aria-hidden="true">🌐</span>
+          <span aria-hidden="true">Language</span>
           <select
             aria-label={japanese ? "言語を選択" : english ? "Select language" : "언어 선택"}
             value={locale}

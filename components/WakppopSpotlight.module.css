@@ -1,5 +1,5 @@
 /* 왁뿌팝 구역. 영상의 바탕색과 같은 색으로 화면 폭 전체를 쓴다. */
-.spot { width: 100vw; margin-left: calc(50% - 50vw); margin-top: -96px; padding: clamp(56px, 8vw, 96px) 24px; background: #beb1b0; text-align: center; }
+.spot { width: 100vw; margin-left: calc(50% - 50vw); margin-top: -96px; padding: clamp(120px, 14vw, 190px) 24px clamp(200px, 22vw, 300px); background: linear-gradient(#ebd2b6, #beb1b0 clamp(120px, 14vw, 200px), #beb1b0 calc(100% - clamp(200px, 22vw, 300px)), #1b1620); text-align: center; }
 .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #4f454a; }
 .spot h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -.045em; line-height: 1.35; }
 .stage { display: block; width: min(560px, 100%); aspect-ratio: 1; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
