@@ -33,13 +33,13 @@
     },
     "wakppop": {
       "ios": {
-        "latestVersion": "2.6.18",
-        "minimumVersion": "2.6.13",
+        "latestVersion": "2.6.19",
+        "minimumVersion": "2.6.19",
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
         "latestVersion": "2.6.19",
-        "minimumVersion": "2.6.14",
+        "minimumVersion": "2.6.19",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
     },
