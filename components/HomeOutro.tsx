@@ -53,7 +53,7 @@ export default function HomeOutro({ locale }: { locale: Locale }) {
             <a href="https://www.threads.com/@let.pang" target="_blank" rel="noopener noreferrer" aria-label="Threads"><FaThreads aria-hidden="true" /></a>
           </div>
         </div>
-        <nav className={styles.col}><Link href={`${base}/about`}>{t.about}</Link><Link href={`${base}/about#support`}>{t.support}</Link><a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">{t.docs}</a></nav>
+        <nav className={styles.col}><Link href={`${base}/about`}>{t.about}</Link><Link href={`${base}/support`}>{t.support}</Link><a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">{t.docs}</a></nav>
         <nav className={styles.col}><Link href={`${legal}/privacy`}>{t.privacy}</Link><Link href={`${legal}/terms`}>{t.terms}</Link></nav>
         <nav className={styles.games} id="games" aria-label={t.games}>
           {gameLinks(locale).map(([name, href]) => href.startsWith("/") ? <Link key={name} href={href}>{name}</Link> : <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}

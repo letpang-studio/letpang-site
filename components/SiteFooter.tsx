@@ -26,7 +26,7 @@ export default function SiteFooter() {
           <h4 className="footer-heading">{ja ? "サイト案内" : en ? "Explore" : "바로가기"}</h4>
           <nav className="footer-links">
             <Link href={`${base}/about`}>{ja ? "スタジオ紹介" : en ? "About the studio" : "스튜디오 소개"}</Link>
-            <Link href={`${base}/about#support`}>{ja ? "サポート" : en ? "Support" : "고객지원"}</Link>
+            <Link href={`${base}/support`}>{ja ? "サポート" : en ? "Support" : "고객지원"}</Link>
           </nav>
         </div>
         
