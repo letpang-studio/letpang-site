@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Letpang Studio",
     description: shareDescription,
     images: [{
-      url: "/art/letpang-garden-share.jpg",
+      url: "/art/letpang-share-v2.jpg",
       width: 1200,
       height: 630,
       alt: "Six Letpang characters playing in a miniature Seoul garden",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Letpang Studio",
     description: shareDescription,
-    images: ["/art/letpang-garden-share.jpg"],
+    images: ["/art/letpang-share-v2.jpg"],
   },
 };
 export default function EnglishLayout({ children }: { children: React.ReactNode }) {

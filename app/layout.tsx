@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/art/letpang-garden-share.jpg",
+        url: "/art/letpang-share-v2.jpg",
         width: 1200,
         height: 630,
         alt: "렛팡 스튜디오의 작은 놀이 세계",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Letpang Studio",
     description: shareDescription,
-    images: ["/art/letpang-garden-share.jpg"],
+    images: ["/art/letpang-share-v2.jpg"],
   },
   robots: {
     index: true,
