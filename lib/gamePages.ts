@@ -100,7 +100,7 @@ export const gamePages: GamePage[] = [
   },
   {
     slug: "hangulpop-travel", name: "한글팝 트래블", englishName: "Hangul Pop Travel", storeName: "한글팝: 여행 한국어",
-    release: { version: "1.0.7", date: "2026-12-04", platform: "iOS · Android", notes: ["대화 음성을 자동으로 재생해요.", "정답을 맞힌 뒤 다음 학습으로 더 간결하게 이어져요.", "장면 그림과 화면 여백, 휴대폰 상단 버튼을 다듬었어요."] },
+    release: { version: "1.0.8", date: "2026-12-09", platform: "iOS · Android", notes: ["학습 화면의 글자와 여백을 정리해 스크롤을 줄였어요.", "한 번 눌러 말하기를 시작하고 결과를 간결하게 확인할 수 있어요.", "문장 조합 효과음, 결과 화면 다시 듣기, 장면 그림을 개선했어요."] },
     icon: g.hangulPopTravel.iconUrl,
     screen: { src: "/screens/hangul-pop-travel.jpg", width: 393, height: 852, alt: "한국 여행 상황별 한국어를 배우는 한글팝 트래블 화면" },
     appStoreUrl: g.hangulPopTravel.appStoreUrl, playStoreUrl: g.hangulPopTravel.playStoreUrl,

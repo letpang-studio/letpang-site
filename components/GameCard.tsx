@@ -48,7 +48,7 @@ export default function GameCard({ game, locale = "ko" }: { game: Game; locale?:
           <ul className="game-tags">{["우리 동네 생활 대화", "생활 게임 6종", "마이룸 꾸미기"].map(item => <li key={item}>{item}</li>)}</ul>
           <p className="game-note">786일차까지 모든 장면 레슨이 열려 있어요. 홈 대화는 하루 5개까지 무료이며, 프리미엄은 무제한·광고 없이 이용할 수 있어요.</p>
         </>}
-        {game.id === "hangulpop-travel" && <p className="game-note">{en ? "Android 1.0.7 · Dec 3 update: automatic dialogue audio and a smoother lesson flow." : "Android 1.0.7 · 12월 3일 업데이트: 대화 음성 자동 재생과 더 간결한 학습 흐름"}</p>}
+        {game.id === "hangulpop-travel" && <p className="game-note">{en ? "iOS · Android 1.0.8 · Dec 9 update: compact lesson layout, one-tap speaking, and updated scene art." : "iOS · Android 1.0.8 · 12월 9일 업데이트: 컴팩트한 학습 화면, 한 번 눌러 말하기, 장면 그림 개선"}</p>}
         {!en && game.id === "japanese-pop" && <ul className="game-tags">{["12개 지역 100개 여행", "히라가나·가타카나", "미니게임 20종"].map(item => <li key={item}>{item}</li>)}</ul>}
         {!en && game.id === "younggwibang" && <ul className="game-tags">{["영화 1,000편", "7가지 힌트", "포포·코니 키우기"].map(item => <li key={item}>{item}</li>)}</ul>}
         {!game.appStoreUrl && !game.playStoreUrl ? <div className="store-links"><span className="store-coming">{en ? "Coming soon" : "출시 준비 중"}</span></div> : <div className="store-links">
