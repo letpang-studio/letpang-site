@@ -4,7 +4,7 @@
 .spot h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.35; }
 .stage { position: relative; display: block; width: min(560px, 100%); aspect-ratio: 1; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* 영상 가장자리를 바탕색으로 녹여 네모 테두리가 보이지 않게 한다 */
-.stage video { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 100%); mask: radial-gradient(closest-side, #000 72%, transparent 100%); transition: opacity .5s; }
+.stage video { pointer-events: none; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 100%); mask: radial-gradient(closest-side, #000 72%, transparent 100%); transition: opacity .5s; }
 .reset video { opacity: 0; }
 /* 누르라고 말하지 않고 궁금하게 만든다: 숨 쉬듯 부풀고, 가끔 안에서 뭔가 꿈틀하고, 금 간 틈 모양으로 색이 잠깐 새어 나온다(양 끝은 가늘어지며 사라진다) */
 .idle video { animation: breathe 3.6s ease-in-out infinite, twitch 6s ease-in-out infinite; }

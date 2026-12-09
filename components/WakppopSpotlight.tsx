@@ -14,14 +14,13 @@ export default function WakppopSpotlight({ locale }: { locale: Locale }) {
   useEffect(() => {
     const el = leak.current;
     if (!el) return;
-    const tick = new Audio("/home/film/wakppu-tick.mp3");
-    tick.volume = 0.15;
-    let count = 0, timer: ReturnType<typeof setTimeout> | undefined;
+    let tick: HTMLAudioElement | undefined, count = 0, timer: ReturnType<typeof setTimeout> | undefined;
     const onIteration = () => {
       if (++count % 2) return;
       timer = setTimeout(() => {
         const box = el.getBoundingClientRect();
         if (!navigator.userActivation?.hasBeenActive || document.hidden || box.bottom < 0 || box.top > innerHeight || getComputedStyle(el).animationName === "none") return;
+        if (!tick) { tick = new Audio("/home/film/wakppu-tick.mp3"); tick.volume = 0.15; }
         tick.currentTime = 0; void tick.play().catch(() => {});
       }, parseFloat(getComputedStyle(el).animationDuration) * 880);
     };
@@ -31,7 +30,9 @@ export default function WakppopSpotlight({ locale }: { locale: Locale }) {
   const play = () => {
     const v = video.current;
     if (!v || state !== "idle") return;
-    v.currentTime = 0; v.muted = false; setState("playing"); v.play();
+    v.currentTime = 0; v.muted = false; setState("playing");
+    // 일부 앱 내 브라우저는 소리 있는 재생을 거절한다. 그러면 소리 없이 다시 틀고, 그것도 안 되면 처음 상태로 돌아가 다시 누를 수 있게 한다.
+    v.play()?.catch(() => { v.muted = true; v.play()?.catch(() => setState("idle")); });
   };
   const ended = () => setTimeout(() => {
     setState("reset");
