@@ -38,8 +38,8 @@
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
-        "latestVersion": "2.6.21",
-        "minimumVersion": "2.6.21",
+        "latestVersion": "2.6.22",
+        "minimumVersion": "2.6.22",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
     },
@@ -77,6 +77,18 @@
         "latestVersion": "1.0.4",
         "minimumVersion": "1.0.4",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.japanesepop.myjapantrip"
+      }
+    },
+    "colorsense": {
+      "ios": {
+        "latestVersion": "3.1.3",
+        "minimumVersion": "3.1.3",
+        "storeUrl": "https://apps.apple.com/app/id6756197799"
+      },
+      "android": {
+        "latestVersion": "3.1.5",
+        "minimumVersion": "3.1.5",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.chroma"
       }
     }
   }

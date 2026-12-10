@@ -163,6 +163,7 @@ export const gamePages: GamePage[] = [
   },
   {
     slug: "color-sense", name: "Color Sense: 고양이 색 찾기", englishName: "Color Sense", storeName: "Color Sense: 고양이 색 찾기",
+    release: { version: "3.1.5", date: "2026-12-06", platform: "iOS 3.1.3 · Android", notes: ["사쿠라와 새 친구 마리로·아홀로틀냥, 성장 3단계와 놀이·착용 모습을 추가했어요.", "사쿠라 앱 아이콘을 바꾸고, 가구 위 소품 배치와 고양이 썸네일 정렬을 개선했어요.", "기존 진행 기록과 구매 내역은 그대로 유지돼요."] },
     icon: g.colorSense.iconUrl,
     screen: { src: "/screens/cats-puzzle-v2.webp", width: 333, height: 592, alt: "여러 고양이 중 다른 색 고양이를 찾는 Color Sense 퍼즐 화면" },
     appStoreUrl: g.colorSense.appStoreUrl, playStoreUrl: g.colorSense.playStoreUrl,
