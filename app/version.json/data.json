@@ -50,8 +50,8 @@
         "storeUrl": "https://apps.apple.com/app/id6829393248"
       },
       "android": {
-        "latestVersion": "1.0.8",
-        "minimumVersion": "1.0.8",
+        "latestVersion": "1.0.9",
+        "minimumVersion": "1.0.9",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.letpang.hangulpoptravel"
       }
     },
