@@ -1,6 +1,30 @@
 import type { WakppopLocale } from "./wakppop";
 export const newsPath = (locale: WakppopLocale) => `${locale === "ko" ? "" : `/${locale}`}/games/wakppop/news`;
 export const wakppopNews = [{
+  slug: "2-6-22-sound-update", date: "2026-12-11", version: "2.6.22",
+  ko: { title: "첫 터치부터 또렷하게. 왁뿌팝 2.6.22", summary: "소리는 바로 나고, 말랑이·슬라임에도 소리가 생겼어요. 일본어 상점과 새 로고도 함께예요.", intro: "2.6.10 이후 쌓인 업데이트를 한곳에 모았어요. 왁뿌팝 2.6.22를 App Store와 Google Play에서 만나보세요.", sections: [
+    { title: "첫 터치부터 바로 들리는 소리", body: "앱을 처음 켜거나 다시 돌아왔을 때 왁뿌볼 소리가 나지 않던 문제를 고쳤어요. 반복해서 놀거나 장난감을 바꿀 때의 소리 처리도 정리해, 오래 놀아도 가볍게 즐길 수 있어요." },
+    { title: "말랑이·슬라임에도 소리가", body: "말랑이와 슬라임 소리를 새로 넣고, 왁뿌볼에는 새 동작 소리를 더했어요. 깨진 조각의 가장자리를 부드럽게 다듬고 두쫀쿠 속 색감도 개선했어요." },
+    { title: "여러분이 요청한 장난감", body: "요청 게시판에 남겨 주신 아이디어로 장난감을 새로 단장했어요. 투표에는 마감일이 표시되어, 언제까지 참여할 수 있는지 한눈에 볼 수 있어요." },
+    { title: "새 로고와 일본어 지원", body: "왁뿌팝이 새 로고로 바뀌었어요. 일본어 상점과 요청 게시판, 안내 문구를 더했고 계정 연결·삭제 기능도 추가했어요. 키캡 리듬 게임이 멈추던 문제와 장난감 로딩도 개선했어요." },
+    { title: "다음에는 어떤 장난감이 좋을까요?", body: "원하는 왁뿌볼·말랑이·슬라임·키캡이 있다면 요청 게시판에 남겨주세요. 모양이나 색만 알려주셔도 좋아요. 닉네임으로 작성할 수 있고, 글은 관리자 승인 후 공개됩니다." }
+  ] },
+  en: { title: "Crisp from the very first tap. Wakppop 2.6.22", summary: "Sound plays right away, squishies and slimes have their own sounds, and there's a Japanese shop and a new logo.", intro: "Here is everything we've added since 2.6.10. Wakppop 2.6.22 is available on the App Store and Google Play.", sections: [
+    { title: "Sound from the very first tap", body: "We fixed wax balls staying silent when you first open the app or come back to it. Sound handling for repeated play and toy switching is cleaner too, so long sessions stay light." },
+    { title: "Squishies and slimes now have sound", body: "Squishies and slimes have new sounds, and wax balls have new action sounds. We also softened the edges of broken pieces and improved the filling colors of the Chewy Chocolate Cookie." },
+    { title: "Toys you asked for", body: "We refreshed toys based on ideas from the request board. Polls now show a closing date, so you can see how long you have to vote." },
+    { title: "A new logo and Japanese support", body: "Wakppop has a new logo. We added a Japanese shop, request board and guidance text, plus account linking and deletion. We also fixed the keycap rhythm game stalling and improved toy loading." },
+    { title: "What toy should come next?", body: "Tell us on the request board which wax ball, squishy, slime or keycap you'd like. Even just a shape or a color helps. You can post under a nickname, and posts appear after moderator approval." }
+  ] },
+  ja: { title: "最初のタップから、くっきり。ワップポップ2.6.22", summary: "音がすぐ鳴るようになり、スクイーズとスライムにも音が付きました。日本語ショップと新しいロゴも。", intro: "2.6.10以降のアップデートをまとめました。ワップポップ2.6.22をApp StoreとGoogle Playでお楽しみください。", sections: [
+    { title: "最初のタップから音が鳴ります", body: "アプリを初めて開いたときや戻ってきたときに、ワックスボールの音が鳴らない問題を直しました。繰り返し遊ぶときやおもちゃを切り替えるときの音の処理も整え、長く遊んでも軽やかです。" },
+    { title: "スクイーズとスライムにも音を", body: "スクイーズとスライムの音を新しく追加し、ワックスボールには新しい動作音を加えました。割れたかけらのふちをなめらかにし、もちもちチョコクッキーの中の色合いも改善しました。" },
+    { title: "みなさんのリクエストから", body: "リクエスト掲示板のアイデアをもとに、おもちゃをリニューアルしました。投票には締め切り日が表示され、いつまで参加できるかひと目で分かります。" },
+    { title: "新しいロゴと日本語対応", body: "ワップポップのロゴが新しくなりました。日本語のショップとリクエスト掲示板、案内文を追加し、アカウント連携・削除にも対応しました。キーキャップのリズムゲームが止まる問題と、おもちゃの読み込みも改善しました。" },
+    { title: "次はどんなおもちゃがいいですか？", body: "遊んでみたいワックスボール・スクイーズ・スライム・キーキャップがあれば、リクエスト掲示板で教えてください。形や色だけでも大歓迎です。ニックネームで投稿でき、管理者の承認後に公開されます。" }
+  ] }
+},
+{
   slug: "2-6-10-collection-update", date: "2026-12-04", version: "2.6.10",
   ko: { title: "모으는 즐거움은 더 편하게. 왁뿌팝 2.6.10", summary: "장난감 보관함부터 내 게임 순위까지, 자주 쓰는 화면을 다듬었어요.", intro: "좋아하는 장난감을 찾고, 모으고, 다시 꺼내는 시간이 조금 더 편해졌어요. 왁뿌팝 2.6.10을 App Store와 Google Play에서 만나보세요.", sections: [
     { title: "내 장난감을 더 쉽게 찾아요", body: "왁뿌볼·말랑이·키캡 수집과 보관함을 새롭게 정리했어요. 컬렉션 아래쪽으로 이동하는 스크롤과 뽑기 버튼 접근도 개선해, 장난감을 살펴보는 흐름을 다듬었어요." },
