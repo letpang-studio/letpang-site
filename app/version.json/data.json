@@ -38,8 +38,8 @@
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
-        "latestVersion": "2.6.22",
-        "minimumVersion": "2.6.22",
+        "latestVersion": "2.6.23",
+        "minimumVersion": "2.6.23",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
     },
