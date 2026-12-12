@@ -208,7 +208,8 @@ export default function WakppopDrawer() {
           </button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">서랍 · 왁뿌팝</p>
+        <p className="top first" aria-hidden="true">첫 번째 기억</p>
+        <p className="top">두 번째 기억</p>
         <p className="note">놀이공원 다녀온 날, 주머니에 있었어.</p>
         <div className="night" aria-hidden="true" />
         <p className="soon">다음 서랍은 곧 열려요.</p>
