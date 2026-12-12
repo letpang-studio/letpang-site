@@ -86,8 +86,9 @@ export default function WakppopDrawer() {
       window.scrollTo(0, 0); m.className = "wpd-m"; closeFilm.pause(); film.pause(); film.currentTime = 0; door.pause(); door.currentTime = 0; doorSound.pause();
       world.currentTime = 0; world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
     };
+    const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
     on(sound, "click", () => {
-      muted = !muted; world.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기";
+      muted = !muted; world.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
       if (muted) doorSound.pause();
     });
     on(again, "click", start);
@@ -95,7 +96,7 @@ export default function WakppopDrawer() {
     on(ball, "click", () => {
       if (busy) return;
       busy = true; film.currentTime = 0; film.muted = false;
-      muted = false; world.muted = false; sound.textContent = "소리 끄기";
+      muted = false; world.muted = false; sound.textContent = "소리 끄기"; remember();
       film.play().then(() => m.classList.add("playing")).catch(() => {
         film.muted = true; film.play().then(() => m.classList.add("playing")).catch(() => { busy = false; });
       });
@@ -128,8 +129,10 @@ export default function WakppopDrawer() {
       later(() => { m.classList.remove("closing"); busy = false; dive(); }, 3600);
     });
     // 세계관 페이지의 서랍에서 왔으면 1편은 이미 본 것: 서랍부터 연다
+    // 세계관 페이지에서 소리를 켜 두었으면 여기서도 켠 채로 시작한다(서랍을 누른 손길이 있어 소리 재생이 허락된다)
+    try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
     if (new URLSearchParams(location.search).get("from") === "about") { world.pause(); dive(); }
-    else { world.muted = true; world.play().catch(() => {}); }
+    else { world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); }); }
 
     // 서랍 속 단서 넷: 쪽지, 금 간 볼의 별, 말랑한 마카롱, 캡슐 뚜껑. 가끔 저절로 움직이고, 손이 닿으면 한마디만 남긴다
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, tall = matchMedia("(max-aspect-ratio: 4/5)");
