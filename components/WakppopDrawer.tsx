@@ -46,7 +46,22 @@ export default function WakppopDrawer() {
       requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("dive", "flash"); m.classList.add("scene"); later(knocking, 2600); }));
     };
     // 안에서 막대사탕이 껍질을 톡톡 두드린다. 두드린 자리가 잠깐 하얗게 비친다
-    const knocks = ["knock1.mp3", "knock2.mp3", "knock3.mp3"].map((f) => new Audio(P + f)), tickSound = new Audio(P + "tick.mp3");
+    // 짧은 소리는 Web Audio로 낸다. 아이폰은 손길 없이(타이머로) 새 audio 요소를 재생하지 못하고 음량도 바꿀 수 없어서,
+    // 손이 닿을 때 한 번 깨워 둔 소리 판에 미리 읽어 둔 소리를 얹는다. 무음 스위치를 켜 둬도 영상처럼 들리게 한다
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) nav.audioSession.type = "playback";
+    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new Ctx();
+    const load = (f: string) => fetch(P + f).then((res) => res.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).catch(() => null);
+    let knocks: (AudioBuffer | null)[] = [], tickBuf: AudioBuffer | null = null;
+    Promise.all(["knock1.mp3", "knock2.mp3", "knock3.mp3", "tick.mp3"].map(load)).then((b) => { knocks = b.slice(0, 3); tickBuf = b[3]; });
+    const wake = () => { if (ctx.state !== "running") ctx.resume().catch(() => {}); };
+    const blip = (buf: AudioBuffer | null, volume: number, rate = 1) => {
+      if (!buf || ctx.state !== "running") return;
+      const src = ctx.createBufferSource(), gain = ctx.createGain();
+      src.buffer = buf; src.playbackRate.value = rate; gain.gain.value = volume;
+      src.connect(gain).connect(ctx.destination); src.start();
+    };
     const spots = [[39, -1], [17, 11], [60, 9], [28, 26], [52, 27], [8, 32], [70, 30]];
     let lastSpot = -1, g = 0;
     // 볼 장면이 화면에서 거의 벗어나면(단서 찾기로 내려가면) 두드리는 소리와 움직임을 멈춘다. 다시 올라오면 이어진다
@@ -67,9 +82,8 @@ export default function WakppopDrawer() {
       const el = glints[g++ % glints.length]; el.style.left = spots[n][0] + "%"; el.style.top = spots[n][1] + "%";
       el.animate([{ opacity: 0 }, { opacity: light ? .95 : .55 + .3 * Math.random(), offset: .2 }, { opacity: 0 }], { duration: light ? 750 : 520, easing: "ease-out" });
       if (muted) return;
-      const k = knocks[Math.floor(Math.random() * knocks.length)].cloneNode() as HTMLAudioElement;
-      k.volume = Math.min(1, .3 + .45 * power); k.preservesPitch = false; k.playbackRate = .9 + Math.random() * .2; k.play().catch(() => {});
-      if (light) { const t = tickSound.cloneNode() as HTMLAudioElement; t.volume = .12; t.play().catch(() => {}); }
+      blip(knocks[Math.floor(Math.random() * knocks.length)] ?? null, Math.min(1, .3 + .45 * power), .9 + Math.random() * .2);
+      if (light) blip(tickBuf, .12);
     };
     // 두드리는 박자: 매번 조금씩 다르게. 가끔 한 번은 옆으로 살짝 구른다
     const rhythms = [[0, 260], [0, 230, 470], [0, 900, 1150], [0, 320, 1350, 1580, 1820], [0, 180], [0, 600, 820, 1050]];
@@ -91,6 +105,9 @@ export default function WakppopDrawer() {
       world.currentTime = 0; world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
     };
     const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
+    // 화면 어디든 손이 닿으면 소리 판을 깨운다(소리 켜기 버튼도 여기서 함께 깨어난다)
+    for (const type of ["pointerdown", "touchend", "keydown"]) on(document, type, wake);
+    wake();
     on(sound, "click", () => {
       muted = !muted; world.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
       if (muted) doorSound.pause();
@@ -182,7 +199,7 @@ export default function WakppopDrawer() {
     tick(); const clock = window.setInterval(tick, 20000);
 
     return () => {
-      alive = false; ac.abort(); seen.disconnect();
+      alive = false; ac.abort(); seen.disconnect(); ctx.close().catch(() => {});
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
       for (const v of [world, door, film, closeFilm, doorSound]) v.pause();
     };
