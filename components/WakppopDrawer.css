@@ -31,7 +31,7 @@
 .wpd-m.scene .ball img{animation:wpd-breathe 3.6s ease-in-out infinite}
 @keyframes wpd-breathe{50%{scale:1.012}}
 .wpd .top{position:absolute;top:max(16px,env(safe-area-inset-top));left:50%;translate:-50% 0;margin:0;padding:7px 16px;border-radius:999px;background:rgba(24,16,30,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:clamp(15px,1.6vw,17px);letter-spacing:.08em;white-space:nowrap;opacity:0;transition:opacity 1s 1.2s}
-.wpd p.note{position:absolute;bottom:max(64px,9svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
+.wpd p.note{position:absolute;bottom:max(80px,11svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
 .wpd-m.scene .top{opacity:1}
 .wpd-m.scene p.note{animation:wpd-whisper 7s ease-in-out 2.5s infinite}
 .wpd-m.playing p.note{animation:none;opacity:0}
@@ -39,7 +39,7 @@
 .wpd .night{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .4s}
 .wpd-m.dark .night{opacity:.95}
 .wpd-m.ask .night{opacity:.45;transition:opacity 1.2s}
-.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
 .wpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
 .wpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .wpd .choice button:hover,.wpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
@@ -48,15 +48,15 @@
 .wpd-m.closing .close{opacity:1}
 .wpd .soon{position:absolute;left:16px;right:16px;bottom:max(90px,14svh);margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(0,0,0,.8);opacity:0;transition:opacity 1s}
 .wpd-m.soon-on .soon{opacity:1}
-.wpd .bar{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:10px}
+.wpd .bar{position:absolute;bottom:max(30px,calc(env(safe-area-inset-bottom) + 16px));left:0;right:0;display:flex;justify-content:center;gap:10px}
 .wpd .bar button{font:inherit;font-size:14px;color:var(--ink);background:rgba(20,14,26,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
 .wpd .bar button:focus-visible{outline:2px solid #fff}
-.wpd .links{position:absolute;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);left:0;right:0;margin:0;display:flex;justify-content:center;gap:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 1.4s .4s}
+.wpd .links{position:absolute;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 56px);left:0;right:0;margin:0;display:flex;justify-content:center;gap:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 1.4s .4s}
 .wpd .links a{color:var(--ink);text-decoration:none;text-shadow:0 1px 10px rgba(40,20,50,.85);padding:10px 2px}
 .wpd .links a:hover,.wpd .links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .wpd .links span{color:var(--dim);padding:10px 0}
 .wpd-m.seen .links{opacity:1;pointer-events:auto}
-.wpd-m.seen p.note{bottom:calc(max(64px,9svh) + 48px)}
+.wpd-m.seen p.note{bottom:calc(max(80px,11svh) + 48px)}
 .wpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
 .wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
 .wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
