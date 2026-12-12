@@ -49,8 +49,12 @@ export default function WakppopDrawer() {
     const knocks = ["knock1.mp3", "knock2.mp3", "knock3.mp3"].map((f) => new Audio(P + f)), tickSound = new Audio(P + "tick.mp3");
     const spots = [[39, -1], [17, 11], [60, 9], [28, 26], [52, 27], [8, 32], [70, 30]];
     let lastSpot = -1, g = 0;
+    // 볼 장면이 화면에서 거의 벗어나면(단서 찾기로 내려가면) 두드리는 소리와 움직임을 멈춘다. 다시 올라오면 이어진다
+    let away = false;
+    const seen = new IntersectionObserver(([e]) => { away = e.intersectionRatio < .35; }, { threshold: [0, .35, 1] });
+    seen.observe(m);
     const hit = (power: number, light: boolean, roll = 0) => {
-      if (busy || !m.classList.contains("scene")) return;
+      if (busy || away || !m.classList.contains("scene")) return;
       if (roll) {
         const x = 1.1 * roll, rot = 4.5 * roll;
         ball.animate([{ transform: "none" }, { transform: `translate(${x}%, ${-.5 * power}%) rotate(${rot}deg)`, offset: .3 }, { transform: `translate(${x * .25}%, 0) rotate(${rot * .25}deg)`, offset: .75 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
@@ -178,7 +182,7 @@ export default function WakppopDrawer() {
     tick(); const clock = window.setInterval(tick, 20000);
 
     return () => {
-      alive = false; ac.abort();
+      alive = false; ac.abort(); seen.disconnect();
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
       for (const v of [world, door, film, closeFilm, doorSound]) v.pause();
     };
