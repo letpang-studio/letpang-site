@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { FaVolumeHigh, FaVolumeXmark } from "react-icons/fa6";
 import type { Locale } from "@/lib/home-copy";
 import styles from "./WorldStory.module.css";
@@ -36,7 +37,12 @@ export default function WorldStory({ locale }: { locale: Locale }) {
       <button type="button" className={styles.sound} onClick={toggleSound} aria-label={muted ? c.soundOn : c.soundOff}>{muted ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}</button>
       <div className={styles.after}>
         <h1>{c.line}</h1>
-        <div className={styles.drawers} aria-hidden="true"><i className={styles.lit} /><i /><i /><i /></div>
+        <div className={styles.drawers}>
+          <i className={styles.lit} aria-hidden="true" />
+          {/* 둘째 서랍: 왁뿌팝. 한국어 서랍 페이지만 있어서 한국어에서만 열린다. 1편은 방금 봤으니 서랍부터 */}
+          {locale === "ko" ? <Link className={styles.lit} href="/games/wakppop?from=about" aria-label="둘째 서랍, 왁뿌팝" /> : <i aria-hidden="true" />}
+          <i aria-hidden="true" /><i aria-hidden="true" />
+        </div>
         <p>{c.next}</p>
       </div>
     </article>

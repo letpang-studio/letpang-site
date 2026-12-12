@@ -58,13 +58,14 @@ export function wakppopMetadata(locale: WakppopLocale): Metadata {
   };
 }
 
-export function wakppopStructuredData(locale: WakppopLocale) {
+/** faq: 질문과 답이 화면에 보이는 페이지에서만 넣는다(한국어 서랍 페이지는 FAQ를 보여 주지 않는다) */
+export function wakppopStructuredData(locale: WakppopLocale, { faq = true } = {}) {
   const en = locale === "en";
   const url = `${wakppopOrigin}${wakppopPaths[locale]}`;
   return { "@context": "https://schema.org", "@graph": [
     { "@type": "Organization", "@id": `${wakppopOrigin}/#organization`, name: "Letpang Studio", alternateName: "렛팡 스튜디오", url: wakppopOrigin, logo: `${wakppopOrigin}/art/letpang-logo-v2.webp`, sameAs: ["https://clip.naver.com/@letpang_studio"] },
     { "@type": "SoftwareApplication", "@id": `${url}#app`, name: wakppopNames[locale], alternateName: en ? "왁뿌팝" : "Wakppop", url, image: `${wakppopOrigin}/icons/wakppop.jpg`, applicationCategory: "GameApplication", operatingSystem: "Android, iOS, iPadOS", author: { "@id": `${wakppopOrigin}/#organization` }, inLanguage: locale, description: wakppopDescriptions[locale], installUrl: [SITE.games.wakppop.appStoreUrl, SITE.games.wakppop.playStoreUrl], offers: { "@type": "Offer", price: "0", priceCurrency: "KRW", description: wakppopFaq[locale][2].a } },
-    { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: locale, mainEntity: wakppopFaq[locale].map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ...(faq ? [{ "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: locale, mainEntity: wakppopFaq[locale].map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []),
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE.name, item: `${wakppopOrigin}${locale === "ko" ? "/" : `/${locale}`}` }, { "@type": "ListItem", position: 2, name: wakppopNames[locale], item: url }] },
   ] };
 }

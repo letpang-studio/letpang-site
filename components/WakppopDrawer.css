@@ -1,0 +1,99 @@
+/* 왁뿌팝 소개: 세계관 영상 → 서랍 → 니트 위 솜사탕 볼, 아래는 서랍 속 진열장과 단서.
+   시험 페이지(아티팩트)의 규칙을 .wpd 안으로 묶어 옮겼다. 상태 클래스(scene, playing…)는 .wpd-m 에 붙는다 */
+.wpd{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-56px;margin-bottom:-90px;font-family:inherit;line-height:1.55;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+.wpd{color-scheme:dark;--bg:#120e18;--ink:#f6eff8;--dim:#c3b6cf}
+.wpd *{box-sizing:border-box;min-width:0}
+.wpd{background:var(--bg);color:var(--ink);font-size:16px}
+.wpd .wpd-m{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.wpd .world,.wpd .door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wpd .door{opacity:0}
+.wpd-m.dive .door{opacity:1}
+.wpd .light{position:absolute;inset:0;pointer-events:none;opacity:0;background:#f7e9f4}
+.wpd-m.flash .light{opacity:1}
+.wpd-m.scene .light{opacity:0;transition:opacity 1.8s ease-out .15s}
+.wpd .blur{position:absolute;inset:-6%;background:url(/wakppop-drawer/plate.jpg) center/cover;filter:blur(36px) brightness(.93) saturate(1.05);opacity:0;transition:opacity 1.6s}
+.wpd .box{position:relative;width:min(100vw,100svh);aspect-ratio:1;opacity:0;transition:opacity 1.6s;
+  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.wpd-m.scene .blur,.wpd-m.scene .box{opacity:1}
+.wpd-m.scene .world,.wpd-m.scene .door{display:none}
+.wpd .box>*{position:absolute}
+.wpd .plate,.wpd .shadow,.wpd .film{inset:0;width:100%;height:100%;object-fit:cover}
+.wpd .shadow,.wpd .contact{mix-blend-mode:multiply}
+.wpd .contact{left:40%;top:70.2%;width:20%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(92,62,84,.45),transparent);filter:blur(3px)}
+.wpd .ball{left:30%;top:35.49%;width:40%;height:40%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transform-origin:50% 96%}
+.wpd .ball img{width:100%;height:100%;display:block}
+.wpd .ball:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.wpd .glint{position:absolute;left:38%;top:-2%;width:22%;height:16%;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
+  background:radial-gradient(closest-side,#fff,rgba(255,190,230,.8) 40%,rgba(160,210,255,.4) 70%,transparent)}
+.wpd .film{opacity:0;pointer-events:none}
+.wpd-m.playing .film{opacity:1}
+.wpd-m.playing .ball,.wpd-m.playing .shadow,.wpd-m.playing .contact{visibility:hidden}
+.wpd-m.scene .ball img{animation:wpd-breathe 3.6s ease-in-out infinite}
+@keyframes wpd-breathe{50%{scale:1.012}}
+.wpd .top{position:absolute;top:max(16px,env(safe-area-inset-top));left:50%;translate:-50% 0;margin:0;padding:7px 16px;border-radius:999px;background:rgba(24,16,30,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:clamp(15px,1.6vw,17px);letter-spacing:.08em;white-space:nowrap;opacity:0;transition:opacity 1s 1.2s}
+.wpd p.note{position:absolute;bottom:max(64px,9svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
+.wpd-m.scene .top{opacity:1}
+.wpd-m.scene p.note{animation:wpd-whisper 7s ease-in-out 2.5s infinite}
+.wpd-m.playing p.note{animation:none;opacity:0}
+@keyframes wpd-whisper{0%,58%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.wpd .night{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .4s}
+.wpd-m.dark .night{opacity:.95}
+.wpd-m.ask .night{opacity:.45;transition:opacity 1.2s}
+.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.wpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
+.wpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.wpd .choice button:hover,.wpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
+.wpd-m.ask p.note,.wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none}
+.wpd .close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.wpd-m.closing .close{opacity:1}
+.wpd .soon{position:absolute;left:16px;right:16px;bottom:max(90px,14svh);margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(0,0,0,.8);opacity:0;transition:opacity 1s}
+.wpd-m.soon-on .soon{opacity:1}
+.wpd .bar{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:10px}
+.wpd .bar button{font:inherit;font-size:14px;color:var(--ink);background:rgba(20,14,26,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
+.wpd .bar button:focus-visible{outline:2px solid #fff}
+.wpd .links{position:absolute;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);left:0;right:0;margin:0;display:flex;justify-content:center;gap:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 1.4s .4s}
+.wpd .links a{color:var(--ink);text-decoration:none;text-shadow:0 1px 10px rgba(40,20,50,.85);padding:10px 2px}
+.wpd .links a:hover,.wpd .links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.wpd .links span{color:var(--dim);padding:10px 0}
+.wpd-m.seen .links{opacity:1;pointer-events:auto}
+.wpd-m.seen p.note{bottom:calc(max(64px,9svh) + 48px)}
+.wpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
+.wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
+.wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
+.wpd .frame>picture img{display:block;width:100%;height:100%}
+.wpd .stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07060c);pointer-events:none}
+.wpd .clues{position:absolute;inset:0}
+.wpd .clues.t{display:none}
+@media (max-aspect-ratio:4/5){.wpd .stage{height:auto}
+.wpd .frame{position:relative;left:auto;top:auto;translate:none;width:100%;aspect-ratio:3/4}
+.wpd .clues.w{display:none}
+.wpd .clues.t{display:block}}
+.wpd .clue{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wpd .clue>img{display:block;width:100%;height:100%;pointer-events:none}
+.wpd .clue:focus-visible{outline:1px dashed rgba(255,255,255,.5);outline-offset:2px}
+.wpd .clue.note{transform-origin:50% 55%;z-index:2}
+.wpd .clue.mac{transform-origin:50% 85%;clip-path:ellipse(50% 50%)}
+.wpd .clue.lid{transform-origin:50% 88%;clip-path:ellipse(50% 50%)}
+.wpd .patch{position:absolute;pointer-events:none}
+.wpd .clues.t .clue.lid{transform-origin:50% 92%;clip-path:none}
+.wpd .clue i{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;border-radius:50%}
+.wpd .clue .spark{translate:-50% -50%;width:34%;aspect-ratio:1;background:radial-gradient(closest-side,#fff,#ffb35c 35%,rgba(255,120,40,.35) 65%,transparent)}
+.wpd .clue .halo{inset:4%;background:radial-gradient(closest-side,rgba(255,244,220,.75),rgba(255,214,240,.35) 55%,transparent);mix-blend-mode:screen}
+.wpd .about.now .note .halo{opacity:.6}
+.wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px}
+.wpd .copy h1{margin:0 0 8px;font-weight:400;font-size:clamp(24px,3vw,30px);letter-spacing:.12em}
+.wpd .hint{margin:0;color:var(--ink)}
+.wpd .whisper{min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
+.wpd .whisper.show{opacity:1}
+.wpd .stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.wpd .stores a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,16,.45)}
+.wpd .stores a:hover,.wpd .stores a:focus-visible{background:rgba(255,255,255,.14)}
+.wpd .fine{margin:16px 0 0;font-size:13px;color:#8f829c}
+.wpd .outside{max-width:34em;margin:clamp(56px,10vh,96px) auto 0;padding:0 20px;font-size:14px;line-height:1.75;color:#8f829c}
+.wpd .outside h2{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--dim)}
+.wpd .outside p{margin:0}
+@media (prefers-reduced-motion:reduce){.wpd-m.scene .ball img{animation:none}
+.wpd-m.scene p.note{animation:none;opacity:1}}
+/* 사이트 머리글 아래 화면을 채운다 */
+.wpd .wpd-m{height:calc(100vh - 70px);height:calc(100svh - 70px);min-height:520px}
+@media (max-aspect-ratio:3/4),(max-width:760px){.wpd{margin-top:-24px}.wpd .wpd-m{height:calc(100svh - 64px)}}
