@@ -21,8 +21,8 @@
     },
     "hangeulpop": {
       "ios": {
-        "latestVersion": "2.0.36",
-        "minimumVersion": "2.0.36",
+        "latestVersion": "2.0.37",
+        "minimumVersion": "2.0.37",
         "storeUrl": "https://apps.apple.com/app/id6793157518"
       },
       "android": {
