@@ -5,7 +5,9 @@
 .kick { margin: 0; font-size: clamp(15px, 1.4vw, 17px); font-weight: 600; letter-spacing: 0; color: rgba(255,255,255,.6); }
 .film h2 { margin: 12px 0 0; font-size: clamp(28px, 4vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.35; }
 .more { display: inline-block; margin-top: 22px; font-size: clamp(15px, 1.4vw, 17px); font-weight: 600; letter-spacing: 0; color: #fff; }
-@media (max-width: 760px) { .film { margin-top: -64px; } .wrap { grid-template-columns: 1fr; text-align: center; } .win { width: min(360px, 100%); margin: 0 auto; } }
+.drawer { display: block; width: fit-content; margin-top: 12px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 500; color: rgba(255,255,255,.62); text-decoration: none; transition: color .2s; }
+.drawer:hover, .drawer:focus-visible { color: #fff; }
+@media (max-width: 760px) { .film { margin-top: -64px; } .wrap { grid-template-columns: 1fr; text-align: center; } .win { width: min(360px, 100%); margin: 0 auto; } .drawer { margin-inline: auto; } }
 /* 위 구역과 맞닿는 가장자리는 번진 영상 대신 바탕색으로 덮어 매끄럽게 잇는다 */
 .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1b1620, transparent 180px), linear-gradient(to top, #1b1620, transparent 180px); pointer-events: none; }
 .wrap { z-index: 1; }
