@@ -10,10 +10,10 @@ import styles from "./GamesRoom.module.css";
 // 방 그림 속 자리(머리 바로 위): [왼쪽 %, 위 %, 누를 수 있는 폭 %, 높이 %]. 그림(16:9) 기준이라 화면 크기가 달라도 어긋나지 않는다
 const SPOTS: Record<string, [number, number, number, number]> = {
   hangul: [32.2, 27.9, 5, 9], hanja: [32.2, 40.8, 5, 9], japanese: [32.2, 55.3, 5, 8.5], travel: [79.4, 62.4, 7, 21], movie: [55.8, 63.4, 11, 13],
-  wax: [44, 48, 5.5, 8.5], gacha: [7.1, 47.4, 10.5, 30], color: [30.6, 70.2, 13, 22], rainbow: [16.3, 47.6, 7.5, 19],
+  wax: [44, 48, 5.5, 8.5], gacha: [7.1, 47.4, 10.5, 30], color: [32.5, 69, 13, 22], rainbow: [16.3, 47.6, 7.5, 19],
 };
-// 책장 세 친구는 위아래로 붙어 있어, 이름표를 머리 위에 두면 윗칸 친구를 가린다: 옆(책 위)에 둔다
-const SIDE = new Set(["hangul", "hanja", "japanese"]);
+// 책장 세 친구와 그 아래 고양이는 위아래로 붙어 있다: 좁은 화면에서는 이름표를 머리에 바짝 붙여 윗칸 친구를 가리지 않게 한다
+const NEAR = new Set(["hangul", "hanja", "japanese", "color"]);
 // HomeOutro의 gameLinks가 돌려주는 순서와 같다
 const ORDER = {
   ko: ["hangul", "japanese", "travel", "hanja", "movie", "wax", "gacha", "color", "rainbow"],
@@ -73,7 +73,7 @@ export default function GamesRoom({ locale, links }: { locale: Locale; links: [s
             if (!at) return null;
             const label = <><i aria-hidden="true" /><span>{name}</span></>;
             return (
-              <div key={key} className={`${styles.spot} ${SIDE.has(key) ? styles.side : ""}`} style={{ left: `${at[0]}%`, top: `${at[1]}%`, "--w": at[2], "--h": at[3] } as React.CSSProperties}>
+              <div key={key} className={`${styles.spot} ${NEAR.has(key) ? styles.near : ""}`} style={{ left: `${at[0]}%`, top: `${at[1]}%`, "--w": at[2], "--h": at[3] } as React.CSSProperties}>
                 {href.startsWith("/") ? <Link href={href}>{label}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>}
                 <button type="button" className={styles.body} aria-label={name} onClick={() => act(key)} />
               </div>
