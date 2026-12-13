@@ -36,7 +36,8 @@ export default function WorldStory({ locale }: { locale: Locale }) {
       <video ref={glow} className={styles.glow} src="/home/film/childhood-film-blur.mp4" autoPlay muted playsInline aria-hidden="true" />
       <video ref={film} className={styles.film} src="/home/film/childhood-film.mp4" poster="/home/film/childhood-film-poster.jpg" autoPlay muted playsInline preload="auto" onEnded={() => setEnded(true)} onClick={() => ended && replay()} />
       <div className={styles.dust} aria-hidden="true" />
-      <p className={styles.chapter}>{c.chapter}</p>
+      {/* 처음 온 사람을 위한 한 줄. 서랍 페이지가 한국어만 있어 한국어에만 둔다 */}
+      <p className={styles.chapter}>{c.chapter}{locale === "ko" && <small>서랍 일곱 칸, 쪽지 한 장.</small>}</p>
       <button type="button" className={styles.sound} onClick={toggleSound} aria-label={muted ? c.soundOn : c.soundOff}>{muted ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}</button>
       <div className={styles.after}>
         <h1>{c.line}</h1>

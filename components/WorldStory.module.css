@@ -14,6 +14,7 @@
 @keyframes twinkle { 50% { opacity: .3; } }
 
 .chapter { position: absolute; z-index: 1; left: 0; right: 0; top: clamp(20px, 4svh, 40px); margin: 0; font-size: clamp(14px, 1.3vw, 16px); font-weight: 600; letter-spacing: .08em; color: rgba(255,255,255,.75); text-shadow: 0 1px 12px rgba(0,0,0,.5); animation: fadeIn 2s ease both .6s; }
+.chapter small { display: block; margin-top: 6px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.6); }
 .sound { position: absolute; z-index: 2; right: clamp(16px, 3vw, 36px); bottom: clamp(16px, 3vw, 36px); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; display: grid; place-items: center; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s; }
 .sound:hover { background: rgba(255,255,255,.26); }
 
