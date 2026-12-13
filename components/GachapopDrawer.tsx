@@ -142,8 +142,13 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       });
     };
     let hush = 0;
+    // 찾은 단서 수: 가로·세로 그림에 같은 단서가 하나씩 있어 종류로 센다
+    const count = $<HTMLElement>("count"), found = new Set<string>(), total = new Set(Array.from(about.querySelectorAll<HTMLElement>(".clue"), (c) => c.dataset.kind)).size;
+    const tally = () => { count.textContent = found.size === total ? "다 찾았어요" : `단서 ${found.size} / ${total}`; };
+    tally();
     about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
       const kind = b.dataset.kind as Kind;
+      found.add(kind); tally();
       glow(kind, 1.8);
       whisper.textContent = words[kind]; whisper.classList.add("show");
       clearTimeout(hush); hush = window.setTimeout(() => whisper.classList.remove("show"), 3800);
@@ -233,6 +238,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
         <div className="copy">
           <h1 id="gpd-about-title">가챠팝</h1>
           <p className="hint">가챠팝 어딘가에, 이 서랍의 이야기가 숨어 있어요.</p>
+          <p className="count" id="gpd-count" aria-live="polite" />
           <p className="whisper" id="gpd-whisper" aria-live="polite" />
           <div className="stores">{store}</div>
           <p className="fine">{page.fineprint}</p>

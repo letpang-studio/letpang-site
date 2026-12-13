@@ -46,11 +46,12 @@
 .wpd-m:not(.scene):not(.closing) .top.first{opacity:1}
 .wpd-m.scene .top.first{opacity:0}
 @keyframes wpd-in{from{opacity:0}}
-.wpd p.note{position:absolute;bottom:max(80px,11svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
+/* 영상이 끝나면 남는 한마디: 세계관 페이지의 '아직, 여기 있어요.'와 같은 모양으로, 갈래 단추 위에 머문다 */
+.wpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 252px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
+.wpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-16svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
 .wpd-m.scene .top{opacity:1}
-.wpd-m.scene p.note{animation:wpd-whisper 7s ease-in-out 2.5s infinite}
-.wpd-m.playing p.note{animation:none;opacity:0}
-@keyframes wpd-whisper{0%,58%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.wpd-m.scene p.note{opacity:1;translate:0 0;transition:opacity 1.6s ease .5s,translate 1.6s ease .5s}
+.wpd-m.playing p.note,.wpd-m.dark p.note{opacity:0}
 .wpd .night{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .4s}
 .wpd-m.dark .night{opacity:.95}
 .wpd-m.ask.seen .night{opacity:.45;transition:opacity 1.2s}
@@ -58,7 +59,7 @@
 .wpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
 .wpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .wpd .choice button:hover,.wpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
-.wpd-m.ask p.note,.wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none}
+.wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none}
 .wpd .close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .wpd-m.closing .close{opacity:1}
 .wpd .bar{transition:opacity .6s}
@@ -71,7 +72,6 @@
 .wpd .links a:hover,.wpd .links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .wpd .links span{color:var(--dim);padding:10px 0}
 .wpd-m.seen .links{opacity:1;pointer-events:auto}
-.wpd-m.seen p.note{bottom:calc(max(80px,11svh) + 48px)}
 .wpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
 .wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
 .wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
@@ -98,6 +98,8 @@
 .wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px}
 .wpd .copy h1{margin:0 0 8px;font-weight:400;font-size:clamp(24px,3vw,30px);letter-spacing:.12em}
 .wpd .hint{margin:0;color:var(--ink)}
+/* 찾은 단서 수: 여섯·일곱 번째 서랍의 '단서 n / N'과 같은 셈 */
+.wpd .count{margin:10px 0 0;font-size:14px;color:var(--dim)}
 .wpd .whisper{min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
 .wpd .whisper.show{opacity:1}
 .wpd .stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -107,8 +109,7 @@
 .wpd .outside{max-width:34em;margin:clamp(56px,10vh,96px) auto 0;padding:0 20px;font-size:14px;line-height:1.75;color:#8f829c}
 .wpd .outside h2{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--dim)}
 .wpd .outside p{margin:0}
-@media (prefers-reduced-motion:reduce){.wpd-m.scene .ball img{animation:none}
-.wpd-m.scene p.note{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.wpd-m.scene .ball img{animation:none}}
 /* 사이트 머리글 아래 화면을 채운다 */
 .wpd .wpd-m{height:calc(100vh - 70px);height:calc(100svh - 70px);min-height:520px}
 @media (max-aspect-ratio:3/4),(max-width:760px){.wpd{margin-top:-24px}.wpd .wpd-m{height:calc(100svh - 64px)}}

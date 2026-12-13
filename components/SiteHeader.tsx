@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -25,6 +25,17 @@ export default function SiteHeader() {
   useEffect(() => { document.documentElement.lang = japanese ? "ja" : english ? "en" : "ko"; }, [english, japanese]);
   
   const locale = japanese ? "ja" : english ? "en" : "ko";
+  // 언어 고르기: 브라우저 기본 목록 대신 사이트 모양에 맞춘 작은 판. 밖을 누르거나 Esc를 누르면 닫힌다
+  const [langOpen, setLangOpen] = useState(false);
+  const picker = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!langOpen) return;
+    const away = (e: PointerEvent) => { if (!picker.current?.contains(e.target as Node)) setLangOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setLangOpen(false); };
+    document.addEventListener("pointerdown", away); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [langOpen]);
+  const soon = japanese ? "翻訳準備中" : english ? "coming soon" : "번역 준비 중";
   const navItems = [
     { href: `${base}/#games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
     { href: `${base}/about`, label: japanese ? "世界観" : english ? "World" : "세계관" },
@@ -48,24 +59,26 @@ export default function SiteHeader() {
             {item.label}
           </Link>
         ))}
-        <label className="language-picker">
-          <span aria-hidden="true">English</span>
-          <select
-            aria-label={japanese ? "言語を選択" : english ? "Select language" : "언어 선택"}
-            value={locale}
-            onChange={(event) => {
-              const prefix = event.target.value === "ko" ? "" : `/${event.target.value}`;
-              const target = `${prefix}${pagePath === "/" ? "" : pagePath}` || "/";
-              router.push(`${target}${window.location.search}${window.location.hash}`, { scroll: false });
-            }}
-          >
-            {languages.map(({ code, label }) => (
-              <option key={code} value={code} lang={code} disabled={!hasTranslation(code)}>
-                {label}{!hasTranslation(code) ? (japanese ? "（翻訳準備中）" : english ? " (coming soon)" : " (번역 준비 중)") : ""}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="language-picker" ref={picker}>
+          <button type="button" className="language-toggle" aria-haspopup="menu" aria-expanded={langOpen} aria-label={japanese ? "言語を選択" : english ? "Select language" : "언어 선택"} onClick={() => setLangOpen(!langOpen)}>English</button>
+          {langOpen && (
+            <div className="language-menu" role="menu">
+              {languages.map(({ code, label }) => (
+                <button key={code} type="button" role="menuitemradio" aria-checked={code === locale} lang={code} disabled={!hasTranslation(code)}
+                  onClick={() => {
+                    setLangOpen(false);
+                    if (code === locale) return;
+                    const prefix = code === "ko" ? "" : `/${code}`;
+                    const target = `${prefix}${pagePath === "/" ? "" : pagePath}` || "/";
+                    router.push(`${target}${window.location.search}${window.location.hash}`, { scroll: false });
+                  }}>
+                  <span>{label}</span>
+                  {!hasTranslation(code) && <small lang={locale}>{soon}</small>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
     </div>
   );
