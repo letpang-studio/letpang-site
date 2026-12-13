@@ -5,15 +5,9 @@
 .scroller::-webkit-scrollbar { display: none; }
 .room { position: relative; height: max(56.25vw, calc(100svh - 70px)); aspect-ratio: 16 / 9; margin: 0 auto; container-type: size; }
 .room > img:first-child { object-fit: cover; }
-/* 움직임 장면 조각: 같은 자리에 겹쳐 두고 차례가 된 한 장만 보인다. 조각 자체는 움직이지 않으니 배경이 흔들리지 않는다 */
-.scene { position: absolute; opacity: 0; transition: opacity .14s linear; pointer-events: none; }
+/* 움직임 장면 조각: 같은 자리에 겹쳐 두고 차례가 된 한 장만 천천히 나타난다. 친구 모양대로만 오린 조각이라 배경은 그대로다 */
+.scene { position: absolute; opacity: 0; transition: opacity .38s ease; pointer-events: none; }
 .scene.on { opacity: 1; }
-/* 글자 친구 인형: 서 있는·웅크린·뛴 모습. 뛴 모습만 위로 떠오른다 */
-.room > img.doll { position: absolute; object-fit: contain; object-position: 50% 100%; opacity: 0; filter: sepia(.16) saturate(1.1) brightness(.96); pointer-events: none; transition: opacity .06s linear, transform .19s ease-out; }
-.room > img.doll.on { opacity: 1; }
-.room > img.doll.up { transform: translateY(-2%); }
-.room > img.doll.up.on { transform: translateY(-9%); }
-
 /* 자리 하나: 머리 위 이름표(게임으로 가는 링크)와, 그 아래 친구 몸(누르면 움직이는 단추) */
 .spot { position: absolute; translate: -50% -100%; }
 .spot a { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 10px 10px 2px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -34,4 +28,4 @@
   .room { height: max(56.25vw, calc(100svh - 64px)); }
   .spot span { font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .spot i { animation: none; } .room > img.doll { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spot i { animation: none; } }
