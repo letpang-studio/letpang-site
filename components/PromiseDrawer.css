@@ -6,14 +6,21 @@
 .gpd.ppd .capsule{left:45%;top:72%;width:14%;height:15%}
 /* 앞 서랍들과 이어지는 자리: 누르면 속삭임이 뜬다. 작은 빛이 차례로 깜박여 누를 수 있음을 알린다 */
 .gpd.ppd .spot{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;pointer-events:none}
-.gpd.ppd .gpd-m.scene .spot{pointer-events:auto}
+.gpd.ppd .gpd-m.scene.hunt .spot{pointer-events:auto}
 .gpd.ppd .gpd-m.playing .spot{visibility:hidden}
 .gpd.ppd .spot:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .gpd.ppd .spot i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,236,190,.7) 35%,transparent 70%);opacity:0;pointer-events:none}
-.gpd.ppd .gpd-m.scene .spot i{animation:ppd-twinkle 5.4s ease-in-out infinite}
+.gpd.ppd .gpd-m.scene.hunt .spot:not(.found) i{animation:ppd-twinkle 5.4s ease-in-out infinite}
 .gpd.ppd .spot:nth-of-type(2) i{animation-delay:.9s}.gpd.ppd .spot:nth-of-type(3) i{animation-delay:1.8s}
 .gpd.ppd .spot:nth-of-type(4) i{animation-delay:2.7s}.gpd.ppd .spot:nth-of-type(5) i{animation-delay:3.6s}.gpd.ppd .spot:nth-of-type(6) i{animation-delay:4.5s}
 @keyframes ppd-twinkle{0%,70%,100%{opacity:0;scale:.6}82%{opacity:.95;scale:1.5}}
-.gpd.ppd .say{position:absolute;left:12px;right:12px;top:4%;margin:0;text-align:center;font-size:clamp(16px,2.1vw,20px);color:#fff;text-shadow:0 1px 14px rgba(40,20,50,.9);opacity:0;transition:opacity .5s;pointer-events:none}
+/* 장면 상자는 가장자리가 흐려지므로 속삭임은 상자 밖(장면 위쪽 끝 높이)에 둔다 */
+.gpd.ppd .say{position:absolute;left:12px;right:12px;top:max(72px,calc(50% - min(50vw,50svh) + 14px));margin:0;text-align:center;font-size:clamp(16px,2.1vw,20px);color:#fff;text-shadow:0 1px 14px rgba(40,20,50,.9);opacity:0;transition:opacity .5s;pointer-events:none}
 .gpd.ppd .say.show{opacity:1}
-@media (prefers-reduced-motion:reduce){.gpd.ppd .gpd-m.scene .spot i{animation:none;opacity:.6}}
+/* 단서 찾는 동안: 갈래 단추 자리에 찾은 수와 그만 찾기 */
+.gpd.ppd .hunting{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 70px);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
+.gpd.ppd .gpd-m.hunt .hunting{opacity:1;pointer-events:auto}
+.gpd.ppd .hunting p{margin:0;font-size:14px;color:#fff;text-shadow:0 1px 12px rgba(40,20,50,.9)}
+.gpd.ppd .hunting button{font:inherit;font-size:14px;color:#fff;min-height:40px;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.gpd.ppd .gpd-m.hunt p.note,.gpd.ppd .gpd-m.hunt .links{opacity:0!important;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gpd.ppd .gpd-m.scene.hunt .spot:not(.found) i{animation:none;opacity:.6}}

@@ -10,8 +10,8 @@ import "./PromiseDrawer.css";
 /**
  * 여섯 번째 서랍 '약속한 밤'(한국어). 책상 서랍이 열리는 영상 → 2시 22분, 아이 손이 스탠드를 켜는 영상
  * → 쪽지를 쓰고("같이"만 보인다) 캡슐에 넣는 영상 → 그 마지막 장면. 캡슐을 누르면 쪽지 쓰는 영상을 다시 본다.
- * 장면의 물건(시계·스탠드·장난감·크레파스)을 누르면 앞 서랍들과 이어지는 속삭임이 뜬다.
- * 앱이 없는 칸이라 아래에 진열장이 없고, 갈래는 "다른 서랍 열어 보기" 하나다.
+ * 앱이 없는 칸이라 아래에 진열장이 없다. "서랍 속 단서 찾기"를 누르면 그 장면에서 바로 찾는다:
+ * 물건(시계·스탠드·장난감·크레파스)을 누르면 앞 서랍들과 이어지는 속삭임이 뜬다.
  * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따른다.
  */
 const P = "/promise-drawer/";
@@ -79,15 +79,21 @@ export default function PromiseDrawer() {
     // 캡슐을 누르면 쪽지를 쓰고 캡슐에 넣는 영상을 다시 본다
     on(capsule, "click", () => {
       if (busy) return;
-      busy = true; say.classList.remove("show"); m.classList.remove("ask"); muted = false; sound.textContent = "소리 끄기"; remember();
+      busy = true; say.classList.remove("show"); m.classList.remove("ask", "hunt"); muted = false; sound.textContent = "소리 끄기"; remember();
       film.currentTime = 0;
       play(film).then(() => { if (!film.paused) m.classList.add("playing"); else busy = false; });
     });
-    // 물건을 누르면 속삭임이 잠깐 뜬다
-    const say = $<HTMLElement>("say");
+    // 단서 찾기: 갈래 단추가 물러나고 장면이 그대로 남는다. 물건을 누르면 속삭임이 잠깐 뜨고, 찾은 수를 센다
+    const say = $<HTMLElement>("say"), count = $<HTMLElement>("count");
+    const spots = Array.from(r.querySelectorAll<HTMLButtonElement>(".spot"));
     let hush = 0;
-    r.querySelectorAll<HTMLButtonElement>(".spot").forEach((b) => on(b, "click", () => {
-      if (busy) return;
+    on($("toClues"), "click", () => { m.classList.remove("ask"); m.classList.add("hunt"); });
+    on($("huntEnd"), "click", () => { say.classList.remove("show"); m.classList.remove("hunt"); m.classList.add("ask"); });
+    spots.forEach((b) => on(b, "click", () => {
+      if (busy || !m.classList.contains("hunt")) return;
+      b.classList.add("found");
+      const n = spots.filter((x) => x.classList.contains("found")).length;
+      count.textContent = n === spots.length ? "다 찾았어요" : `단서 ${n} / ${spots.length}`;
       say.textContent = b.dataset.say ?? ""; say.classList.add("show");
       clearTimeout(hush); hush = window.setTimeout(() => say.classList.remove("show"), 3600);
     }));
@@ -125,15 +131,20 @@ export default function PromiseDrawer() {
             const [l, t, w, h] = sp.at.split(" ");
             return <button key={sp.label} className="spot" type="button" aria-label={sp.label} data-say={sp.say} style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }}><i aria-hidden="true" /></button>;
           })}
-          <p className="say" id="gpd-say" aria-live="polite" />
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지가 든 캡슐"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
         <p className="top">여섯 번째 기억</p>
         <p className="note">그날, 약속했어요.</p>
         <div className="dim" aria-hidden="true" />
+        <p className="say" id="gpd-say" aria-live="polite" />
         <div className="choice" role="group" aria-label="다음으로">
           <button type="button" id="gpd-toDrawer">다른 서랍 열어 보기</button>
+          <button type="button" id="gpd-toClues">서랍 속 단서 찾기</button>
+        </div>
+        <div className="hunting">
+          <p><span id="gpd-count" aria-live="polite">단서 0 / {SPOTS.length}</span><span aria-hidden="true"> · </span>장면 속 물건을 눌러 보세요</p>
+          <button type="button" id="gpd-huntEnd">그만 찾기</button>
         </div>
         <DrawerPicker current={6} onBack={() => back.current()} />
         <p className="links"><Link href="/about">세계관</Link></p>
