@@ -24,3 +24,6 @@
 .gpd.ppd .hunting button{font:inherit;font-size:14px;color:#fff;min-height:40px;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .gpd.ppd .gpd-m.hunt p.note,.gpd.ppd .gpd-m.hunt .links{opacity:0!important;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.gpd.ppd .gpd-m.scene.hunt .spot:not(.found) i{animation:none;opacity:.6}}
+/* 단서 찾는 동안은 둘레의 흐림을 걷고 장면 그림을 위아래 끝까지 또렷하게 보여 준다(누르는 자리는 그대로 맞는다) */
+.gpd.ppd .gpd-m.hunt .box{-webkit-mask:none;mask:none}
+.gpd.ppd .gpd-m.hunt .plate{inset:-16.667% 0;height:133.334%;-webkit-mask:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
