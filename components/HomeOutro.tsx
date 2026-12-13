@@ -17,7 +17,7 @@ const T = {
 };
 
 /** 한국어는 게임 페이지로, 그 밖의 언어는 페이지가 있으면 그곳으로 없으면 스토어로 보낸다. */
-function gameLinks(locale: Locale): [string, string][] {
+export function gameLinks(locale: Locale): [string, string][] {
   if (locale === "ko") return KO_GAMES;
   return englishGames.map((g, i) => {
     const name = locale === "ja" ? JA_TITLES[i] : g.title;

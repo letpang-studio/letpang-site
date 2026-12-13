@@ -1,0 +1,30 @@
+.stage { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: -56px; margin-bottom: -90px; background: #120e18; color: #fff; word-break: keep-all; }
+.title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* 넓은 화면에서는 그림이 폭에 딱 맞고, 좁고 긴 화면에서는 높이에 맞춰 옆으로 넘겨 본다 */
+.scroller { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroller::-webkit-scrollbar { display: none; }
+.room { position: relative; height: max(56.25vw, calc(100svh - 70px)); aspect-ratio: 16 / 9; margin: 0 auto; container-type: size; }
+.room > img { object-fit: cover; }
+/* 소파의 두 친구가 돌아보는 조각: 큰 그림의 같은 자리에 겹친다 */
+.lookBack { position: absolute; left: 46.51%; top: 46.22%; width: 19.26%; height: 36.46%; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.lookBack.on { opacity: 1; }
+
+.spot { position: absolute; translate: -50% -100%; display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 10px 10px 2px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+/* 이름표 아래의 물건이나 친구 그림도 함께 눌린다 */
+.spot::after { content: ""; position: absolute; top: 100%; left: 50%; translate: -50% 0; width: calc(var(--w) * 1cqw); height: calc(var(--h) * 1cqh); }
+.spot i { width: 14px; height: 14px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 0 5px rgba(255,236,190,.28), 0 0 18px 6px rgba(255,214,140,.7); animation: glow 2.6s ease-in-out infinite; }
+.spot span { padding: 5px 12px; border-radius: 999px; background: rgba(24,18,34,.72); backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.spot:hover span, .spot:focus-visible span { background: #fff; color: #2a2140; }
+.spot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 14px; }
+@keyframes glow { 50% { box-shadow: 0 0 0 9px rgba(255,236,190,.12), 0 0 26px 10px rgba(255,214,140,.9); } }
+
+.hint { position: absolute; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 15px; color: rgba(255,255,255,.82); text-shadow: 0 1px 10px rgba(0,0,0,.7); pointer-events: none; }
+.hint small { display: none; margin-top: 4px; font-size: 13px; opacity: .8; }
+@media (max-aspect-ratio: 16/10) { .hint small { display: block; } }
+
+@media (max-width: 760px) {
+  .stage { margin-top: -24px; margin-bottom: -60px; }
+  .room { height: max(56.25vw, calc(100svh - 64px)); }
+  .spot span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .spot i { animation: none; } }
