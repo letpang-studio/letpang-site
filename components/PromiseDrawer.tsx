@@ -91,6 +91,9 @@ export default function PromiseDrawer() {
     on($("huntEnd"), "click", () => { say.classList.remove("show"); m.classList.remove("hunt"); m.classList.add("ask"); });
     spots.forEach((b) => on(b, "click", () => {
       if (busy || !m.classList.contains("hunt")) return;
+      // 누르면 물건이 통 하고 튀고, 별이 커지며 흩어진다
+      b.querySelector(".piece")?.animate([{ scale: "1", rotate: "0deg" }, { scale: "1.14", rotate: "-4deg", offset: .3 }, { scale: ".97", rotate: "3deg", offset: .6 }, { scale: "1", rotate: "0deg" }], { duration: 620, easing: "ease-out" });
+      if (!b.classList.contains("found")) b.querySelector("i")?.animate([{ opacity: 1, scale: "1", rotate: "0deg" }, { opacity: 0, scale: "2.6", rotate: "90deg" }], { duration: 520, easing: "ease-out" });
       b.classList.add("found");
       const n = spots.filter((x) => x.classList.contains("found")).length;
       count.textContent = n === spots.length ? "다 찾았어요" : `단서 ${n} / ${spots.length}`;
@@ -128,8 +131,10 @@ export default function PromiseDrawer() {
           <img className="plate" src={`${P}plate.jpg`} alt="" />
           <video className="film" id="gpd-film" src={`${P}note.mp4`} playsInline preload="auto" />
           {SPOTS.map((sp) => {
-            const [l, t, w, h] = sp.at.split(" ");
-            return <button key={sp.label} className="spot" type="button" aria-label={sp.label} data-say={sp.say} style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }}><i aria-hidden="true" /></button>;
+            const [l, t, w, h] = sp.at.split(" ").map(Number);
+            // 물건 조각: 같은 장면 그림(가로 100%, 세로 133.33%, 위로 16.67% 올라간 자리)을 이 칸만큼만 겹쳐 보여 주고, 그 조각만 살짝 움직인다
+            const piece = { backgroundImage: `url(${P}plate.jpg)`, backgroundSize: `${10000 / w}% ${13333.4 / h}%`, backgroundPosition: `${(l / (100 - w)) * 100}% ${((t + 16.667) / (133.334 - h)) * 100}%` };
+            return <button key={sp.label} className="spot" type="button" aria-label={sp.label} data-say={sp.say} style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }}><span className="piece" style={piece} aria-hidden="true" /><i aria-hidden="true" /></button>;
           })}
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지가 든 캡슐"><i aria-hidden="true" /></button>
         </div>

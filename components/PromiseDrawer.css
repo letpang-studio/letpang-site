@@ -29,3 +29,10 @@
 /* 단서 찾는 동안은 둘레의 흐림을 걷고 장면 그림을 위아래 끝까지 또렷하게 보여 준다(누르는 자리는 그대로 맞는다) */
 .gpd.ppd .gpd-m.hunt .box{-webkit-mask:none;mask:none}
 .gpd.ppd .gpd-m.hunt .plate{inset:-16.667% 0;height:133.334%;-webkit-mask:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+/* 물건 조각: 찾는 동안에만 보이고, 가끔 밑동을 축으로 아주 조금 까딱인다. 가장자리는 흐려서 원래 그림과 이어진다 */
+.gpd.ppd .spot .piece{position:absolute;inset:0;background-repeat:no-repeat;transform-origin:50% 88%;opacity:0;pointer-events:none;-webkit-mask:radial-gradient(ellipse closest-side,#000 72%,transparent 100%);mask:radial-gradient(ellipse closest-side,#000 72%,transparent 100%)}
+.gpd.ppd .gpd-m.scene.hunt .spot .piece{opacity:1;animation:ppd-stir 6.5s ease-in-out infinite}
+.gpd.ppd .spot:nth-of-type(1) .piece{animation-delay:2.1s}.gpd.ppd .spot:nth-of-type(2) .piece{animation-delay:4.4s}.gpd.ppd .spot:nth-of-type(3) .piece{animation-delay:.6s}
+.gpd.ppd .spot:nth-of-type(4) .piece{animation-delay:3.2s}.gpd.ppd .spot:nth-of-type(5) .piece{animation-delay:5.3s}.gpd.ppd .spot:nth-of-type(6) .piece{animation-delay:1.4s}
+@keyframes ppd-stir{0%,82%,100%{rotate:0deg;scale:1;translate:0 0}86%{rotate:-2.5deg;scale:1.03;translate:0 -1px}90%{rotate:2deg;scale:1.03;translate:0 -2px}94%{rotate:-1deg;scale:1.01;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.gpd.ppd .gpd-m.scene.hunt .spot .piece{animation:none}}
