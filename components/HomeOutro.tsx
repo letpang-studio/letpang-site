@@ -8,6 +8,8 @@ import styles from "./HomeOutro.module.css";
 
 // [그림, 왼쪽 위치 %, 바닥에서 높이 %]: 언덕 능선을 따라 세운다
 const CROWD: [string, number, number][] = [["hangul", 8, 0], ["travel", 20, 14], ["japanese", 32, 6], ["cat", 57, 26], ["gacha", 70, 34], ["hanja", 83, 22]];
+// 방의 소품들: 캐릭터 사이에 가만히 서 있는다
+const PROPS: [string, number, number][] = [["room-rabbit", 43.5, 12], ["room-slime", 50, 17], ["room-panda", 93, 28]];
 const KO_GAMES: [string, string][] = [["한글팝", "/games/hangulpop"], ["일어팝", "/games/japanese-pop"], ["한글팝 트래블", "/games/hangulpop-travel"], ["한자팝", "/games/hanja-explorer"], ["영퀴방", "/games/younggwibang"], ["왁뿌팝", "/games/wakppop"], ["가챠팝", "/games/gachapop"], ["컬러냥", "/games/color-sense"], ["무지개다리", "/games/dasi-uri"]];
 const JA_TITLES = ["ハングルポップ", "ハングルポップ トラベル", "漢字ポップ", "ワップポップ", "ガチャポップ", "カラーセンス"];
 const T = {
@@ -42,6 +44,7 @@ export default function HomeOutro({ locale }: { locale: Locale }) {
       </div>
       <div className={styles.crowd} aria-hidden="true">
         {CROWD.map(([name, x, y], i) => <Image key={name} src={`/home/${name}.webp`} alt="" width={224} height={224} sizes="112px" style={{ left: `${x}%`, bottom: `${y}%`, animationDelay: `${-i * .45}s` }} />)}
+        {PROPS.map(([name, x, y]) => <Image key={name} className={styles.still} src={`/home/${name}.webp`} alt="" width={160} height={160} sizes="80px" style={{ left: `min(${x}%, calc(100% - 48px))`, bottom: `${y}%` }} />)}
       </div>
       </div>
       <div className={styles.info}>
