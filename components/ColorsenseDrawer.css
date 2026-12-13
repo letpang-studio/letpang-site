@@ -24,3 +24,16 @@
 /* 세로 화면은 병이 그림 맨 아래에 있어서, 아래쪽 어둠을 얕게 둔다 */
 @media (max-aspect-ratio:4/5){.gpd.cpd .stage::after{height:7%}
 .gpd.cpd .copy{margin-top:14px}}
+/* 오려 낸 무지개 공: 파란 구역에 색이 돌아오면 선반에 놓이고, 바닥에 닿은 쪽을 축으로 통통 튄다 */
+.gpd.cpd .piece{position:absolute;opacity:0;transition:opacity 1.8s ease;pointer-events:none;transform-origin:50% 88%}
+.gpd.cpd .about.on-b .piece.ball{opacity:1}
+/* 키 눈금을 훑는 빛, 이름표의 별빛 */
+.gpd.cpd .clue.marks{border-radius:8px;overflow:hidden}
+.gpd.cpd .clue.marks i{inset:30% -40%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,214,.95),rgba(255,214,150,.4) 60%,transparent)}
+.gpd.cpd .clue.tag i{inset:-60%;border-radius:0;background:radial-gradient(closest-side,#fff 0,rgba(255,226,140,.9) 18%,transparent 60%),linear-gradient(transparent 46%,rgba(255,240,190,.95) 50%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(255,240,190,.95) 50%,transparent 54%);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.gpd.cpd .clue.p,.gpd.cpd .clue.y,.gpd.cpd .clue.b{transform-origin:50% 95%}
+/* 위 장면과 방 사이에 검은 틈이 보이지 않게, 방 그림을 구역 맨 위에 붙이고 바탕도 방의 밤 색으로 둔다 */
+.gpd.cpd .about{background:linear-gradient(#8e86a3 0,#8e86a3 30vh,#07060c 60vh)}
+.gpd.cpd .stage{background:#8e86a3}
+@media (min-aspect-ratio:4/5){.gpd.cpd .frame{top:0;translate:-50% 0}}
