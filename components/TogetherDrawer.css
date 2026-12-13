@@ -1,0 +1,43 @@
+/* 숨은 맨 아래 칸: 서랍 페이지의 바탕(.gpd, .gpd-m)만 빌려 쓰고, 쪽지 맞추기와 끝 장면은 여기서 그린다 */
+.gpd.tgd .gpd-m{background-image:url(/together-drawer/closed.jpg)}
+.gpd.tgd .gpd-m.done,.gpd.tgd .gpd-m.opened{background-image:url(/together-drawer/plate.jpg)}
+.tgd .film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .8s}
+@media (max-aspect-ratio:4/5){.tgd .film{object-fit:cover}}
+.tgd-m.playing .film,.tgd-m.done .film{opacity:1}
+/* 영상이 없을 때 가운데 보이는 그림: 닫힌 서랍장, 전에 연 기기에서는 마지막 장면 */
+.tgd .still{position:absolute;inset:0;background:url(/together-drawer/closed.jpg) center/contain no-repeat}
+.tgd-m.opened .still,.tgd-m.done .still{background-image:url(/together-drawer/plate.jpg)}
+@media (max-aspect-ratio:4/5){.tgd .still{background-size:cover}}
+.tgd .shade{position:absolute;inset:0;background:rgba(12,9,16,.62);transition:opacity 1.2s}
+.tgd-m.playing .shade,.tgd-m.done .shade,.tgd-m.opened .shade{opacity:0}
+.tgd-m.playing .top{visibility:hidden}
+.tgd .desk{position:relative;z-index:2;width:min(92vw,440px);text-align:center;color:#fff}
+.tgd .ask{margin:0 0 18px;font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(0,0,0,.6);transition:opacity .6s}
+.tgd-m.joined .ask,.tgd-m.joined .pieces{opacity:0;pointer-events:none}
+.tgd .slots{display:flex;justify-content:center;gap:8px;transition:gap .9s ease}
+.tgd .slot,.tgd .piece{font:inherit;font-size:clamp(18px,5vw,22px);font-weight:600;min-height:52px;border-radius:4px;cursor:pointer;color:#4a3526}
+.tgd .slot{flex:1;max-width:96px;padding:0;border:1.5px dashed rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.tgd .slot.full{border:0;background:#f6ead2;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.tgd .slot:disabled{cursor:default;opacity:1}
+.tgd-m.wrong .slots{animation:tgd-no .45s}
+/* 맞으면 틈이 사라지며 한 장으로 붙고, 금빛이 번진다 */
+.tgd-m.joined .slots{gap:0}
+.tgd-m.joined .slot{border-radius:0;box-shadow:0 0 34px rgba(255,214,140,.75);transition:box-shadow 1.2s}
+.tgd-m.joined .slot:first-child{border-radius:4px 0 0 4px}
+.tgd-m.joined .slot:last-child{border-radius:0 4px 4px 0}
+.tgd .word{min-height:26px;margin:12px 0;font-size:15px;color:#f1e2ff}
+.tgd .pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transition:opacity .6s}
+.tgd .piece{padding:0 4px;border:0;background:#f6ead2;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .2s,opacity .3s}
+.tgd .piece:nth-child(odd){rotate:-2deg}
+.tgd .piece:nth-child(even){rotate:1.5deg}
+.tgd .piece:hover:enabled,.tgd .piece:focus-visible{transform:translateY(-3px);outline:none}
+.tgd .piece:disabled{opacity:.18;cursor:default}
+.tgd .slot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tgd .end{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16svh 20px max(40px,calc(env(safe-area-inset-bottom) + 28px));text-align:center;color:#fff;background:linear-gradient(transparent,rgba(12,9,16,.9) 60%);animation:tgd-in 1.4s ease .6s both}
+.tgd .line{margin:0 0 18px;font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.tgd .go{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tgd .go button,.tgd .go a{font:inherit;font-size:14px;color:#fff;text-decoration:none;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(20,14,26,.55);cursor:pointer;display:inline-flex;align-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tgd .go button:hover,.tgd .go a:hover,.tgd .go button:focus-visible,.tgd .go a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+@keyframes tgd-no{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+@keyframes tgd-in{from{opacity:0;translate:0 14px}}
+@media (prefers-reduced-motion:reduce){.tgd-m.wrong .slots,.tgd .end{animation:none}}

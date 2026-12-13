@@ -1,5 +1,6 @@
 import type React from "react";
 import Link from "next/link";
+import BottomDrawer from "./BottomDrawer";
 import styles from "./MemoryDrawers.module.css";
 
 /**
@@ -7,6 +8,7 @@ import styles from "./MemoryDrawers.module.css";
  * 일곱 칸 가운데 열린 서랍은 빛나고 누르면 그 기억으로 간다. 지금 보고 있는 서랍은 고리로 표시한다.
  * 서랍 위 이름은 앱 이름이 아니라 서랍 제목(세계관 설정서 8-3). 앱 이름은 읽어 주는 이름에만 둔다.
  * 서랍 페이지는 한국어만 있어서, open이 false면(다른 언어) 첫 서랍만 빛난다.
+ * 줄 아래에는 이름표 없는 맨 아래 칸이 하나 더 있다(한국어만, BottomDrawer).
  */
 const DRAWERS = [
   { href: "/about", tag: "서랍을 닫다", label: "첫 번째 서랍, 서랍을 닫다" },
@@ -22,6 +24,7 @@ const TOTAL = 7;
 export default function MemoryDrawers({ current, open = true, awake = true, onCurrent }: { current: number; open?: boolean; awake?: boolean; onCurrent?: () => void }) {
   const lit = open ? DRAWERS : DRAWERS.slice(0, 1);
   return (
+    <>
     <div className={`${styles.drawers} ${awake ? styles.awake : ""}`}>
       {lit.map((d, i) => {
         const n = i + 1, here = n === current;
@@ -33,6 +36,8 @@ export default function MemoryDrawers({ current, open = true, awake = true, onCu
       })}
       {Array.from({ length: TOTAL - lit.length }, (_, i) => <i key={`c${i}`} aria-hidden="true" />)}
     </div>
+    {open && <BottomDrawer />}
+    </>
   );
 }
 
