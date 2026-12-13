@@ -7,9 +7,9 @@ import { SITE } from "@/lib/site";
 import "./WakppopDrawer.css";
 
 /**
- * 왁뿌팝 소개(한국어). 두 번째 기억 영상 두 편(놀이공원 → 밤, 니트 위 솜사탕 볼) → 니트 위 솜사탕 볼 장면.
+ * 왁뿌팝 소개(한국어). 책상 서랍이 열리는 영상 → 두 번째 기억 영상 두 편(놀이공원 → 밤, 니트 위 솜사탕 볼) → 니트 위 솜사탕 볼 장면.
  * 볼을 누르면 솜사탕 막대 영상, 끝나면 "다른 서랍 / 단서 찾기" 두 갈래. 아래는 서랍 속 진열장과 단서 넷.
- * 어디서 들어오든 놀이공원 영상부터 시작한다(가챠팝 서랍 페이지와 같다).
+ * 어디서 들어오든, 서랍 고르기 판에서 이 서랍을 다시 골라도 서랍 열리는 영상부터 시작한다(가챠팝 서랍 페이지와 같다).
  * 코드의 world는 놀이공원 영상, door는 밤 영상이다.
  * 움직임은 시험 페이지(아티팩트)의 스크립트를 그대로 옮겼다. 화면 규칙은 WakppopDrawer.css.
  */
@@ -27,7 +27,7 @@ export default function WakppopDrawer() {
     const m = $<HTMLElement>("m"), world = $<HTMLVideoElement>("world"), door = $<HTMLVideoElement>("door"), film = $<HTMLVideoElement>("film"),
       ball = $<HTMLButtonElement>("ball"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again"),
       contact = $<HTMLElement>("contact"), closeFilm = $<HTMLVideoElement>("closeFilm"),
-      about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper");
+      about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper"), open = $<HTMLVideoElement>("open"), openSound = $<HTMLAudioElement>("openSound");
     const glints = [...r.querySelectorAll<HTMLElement>(".glint")];
     let timers: number[] = [], muted = true, busy = false, alive = true;
     const loops: number[] = [];
@@ -104,12 +104,24 @@ export default function WakppopDrawer() {
       later(knocking, 8500 + Math.random() * 4500);
     };
     on(door, "ended", arrive);
+    // 처음: 책상 서랍이 열리고, 그 빛 속에서 놀이공원 영상이 이어진다
+    const toWorld = () => {
+      if (!alive || !m.classList.contains("opening")) return;
+      m.classList.remove("opening"); world.currentTime = 0; world.muted = muted;
+      world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
+    };
+    const begin = () => {
+      m.classList.add("opening"); open.currentTime = 0;
+      open.play().then(() => { if (!muted) { openSound.currentTime = 0; openSound.play().catch(() => {}); } }).catch(toWorld);
+    };
+    on(open, "ended", toWorld);
     on(world, "ended", dive);
     on(world, "click", () => { if (world.ended) dive(); });
     const start = () => {
       timers.forEach(clearTimeout); timers = []; busy = false;
       window.scrollTo(0, 0); m.className = "wpd-m"; closeFilm.pause(); film.pause(); film.currentTime = 0; door.pause(); door.currentTime = 0;
-      world.currentTime = 0; world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
+      world.pause(); world.currentTime = 0; open.pause(); openSound.pause();
+      begin();
     };
     const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
     // 화면 어디든 손이 닿으면 소리 판을 깨운다(소리 켜기 버튼도 여기서 함께 깨어난다)
@@ -117,6 +129,7 @@ export default function WakppopDrawer() {
     wake();
     on(sound, "click", () => {
       muted = !muted; world.muted = door.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
+      if (muted) openSound.pause();
     });
     on(again, "click", start);
     // 한 번 누르면 바로 영상
@@ -152,11 +165,11 @@ export default function WakppopDrawer() {
       }, 450);
     });
     on(closeFilm, "ended", () => m.classList.add("pick"));
-    // 이 서랍 다시 열기: 고르기 판을 닫고 서랍을 다시 연다
-    back.current = () => { m.classList.remove("pick", "closing"); busy = false; dive(); };
+    // 이 서랍 다시 열기: 고르기 판을 닫고 서랍 열리는 영상부터 다시 본다
+    back.current = start;
     // 세계관 페이지에서 소리를 켜 두었으면 여기서도 켠 채로 시작한다(서랍을 누른 손길이 있어 소리 재생이 허락된다)
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
-    world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
+    begin();
 
     // 서랍 속 단서 넷: 쪽지, 금 간 볼의 별, 말랑한 마카롱, 캡슐 뚜껑. 가끔 저절로 움직이고, 손이 닿으면 한마디만 남긴다
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, tall = matchMedia("(max-aspect-ratio: 4/5)");
@@ -204,7 +217,7 @@ export default function WakppopDrawer() {
     return () => {
       alive = false; ac.abort(); seen.disconnect(); ctx.close().catch(() => {});
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
-      for (const v of [world, door, film, closeFilm]) v.pause();
+      for (const v of [open, openSound, world, door, film, closeFilm]) v.pause();
     };
   }, []);
 
@@ -220,6 +233,8 @@ export default function WakppopDrawer() {
       <section className="wpd-m" id="wpd-m" aria-label="왁뿌팝 서랍">
         <video className="world" id="wpd-world" src={`${P}park.mp4`} poster={`${P}park-poster.jpg`} muted playsInline preload="auto" />
         <video className="door" id="wpd-door" src={`${P}night.mp4`} muted playsInline preload="auto" />
+        <video className="open" id="wpd-open" src={`${P}drawer.mp4`} poster={`${P}drawer-poster.jpg`} muted playsInline preload="auto" />
+        <audio id="wpd-openSound" src={`${P}drawer-sound.mp3`} preload="auto" />
         <video className="close" id="wpd-closeFilm" src={`${P}drawer-close.mp4`} muted playsInline preload="auto" />
         <div className="blur" aria-hidden="true" />
         <div className="box">
