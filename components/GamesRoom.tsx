@@ -34,7 +34,7 @@ const SCENES: Record<string, number[]> = {
 };
 const HINT = { ko: "친구를 누르면 움직이고, 이름표를 누르면 게임으로 가요.", en: "Tap a friend to see it move. Tap a name to open its game.", ja: "友だちをタップすると動きます。名前をタップするとゲームへ。" };
 const SWIPE = { ko: "옆으로 넘기면 방이 더 보여요.", en: "Swipe sideways to see more of the room.", ja: "横にスワイプすると部屋がもっと見えます。" };
-const TITLE = { ko: "게임", en: "Games", ja: "ゲーム" };
+const TITLE = { ko: "놀이방", en: "Playroom", ja: "あそび部屋" };
 
 /** '게임' 메뉴: 불 꺼진 방 한 장. 친구를 누르면 움직이고, 이름표를 누르면 그 게임으로 간다 */
 export default function GamesRoom({ locale, links }: { locale: Locale; links: [string, string][] }) {

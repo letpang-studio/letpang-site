@@ -3,7 +3,7 @@ import { gameLinks } from "@/components/HomeOutro";
 
 export const metadata = {
   alternates: { canonical: "/en/games", languages: { ko: "/games", en: "/en/games", ja: "/ja/games", "x-default": "/en/games" } },
-  title: "Games",
+  title: "Playroom",
   description: "A room at night, and the little ones waiting in it.",
 };
 export default function GamesPage() {

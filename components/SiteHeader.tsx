@@ -37,7 +37,7 @@ export default function SiteHeader() {
   }, [langOpen]);
   const soon = japanese ? "翻訳準備中" : english ? "coming soon" : "번역 준비 중";
   const navItems = [
-    { href: `${base}/games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
+    { href: `${base}/games`, label: japanese ? "あそび部屋" : english ? "Playroom" : "놀이방" },
     { href: `${base}/about`, label: japanese ? "世界観" : english ? "World" : "세계관" },
   ];
 
