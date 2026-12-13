@@ -22,3 +22,12 @@ export default function BottomDrawer() {
     </Link>
   );
 }
+
+/** 서랍 페이지 맨 위 길잡이의 맨 아래 칸: 일곱 칸 아래의 넓고 옅은 한 줄. 이름표가 없고, 한 번 연 기기에서만 금빛이 돈다 */
+export function StepBottom({ here }: { here: boolean }) {
+  const lit = useTogetherOpen();
+  const cls = `${styles.stepBottom} ${lit ? styles.stepBottomLit : ""}`;
+  return here
+    ? <i className={`${cls} ${styles.stepBottomHere}`} aria-current="page" />
+    : <Link className={cls} href="/about/together" aria-label={lit ? "맨 아래 칸, 같이 놀자" : "맨 아래 칸"} />;
+}

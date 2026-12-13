@@ -1,6 +1,6 @@
 import type React from "react";
 import Link from "next/link";
-import BottomDrawer from "./BottomDrawer";
+import BottomDrawer, { StepBottom } from "./BottomDrawer";
 import styles from "./MemoryDrawers.module.css";
 
 /**
@@ -45,6 +45,7 @@ const ORDER = ["첫", "두", "세", "네", "다섯", "여섯", "일곱"];
 /**
  * 서랍 페이지 맨 위의 길잡이: ‹ 이전 서랍 · "○ 번째 기억" · 다음 서랍 ›, 그 아래 일곱 칸 가운데 지금 자리를 알리는 점.
  * 점도 누르면 그 서랍으로 간다. 첫 서랍에는 이전이, 일곱 번째 서랍에는 다음이 없다.
+ * 일곱 칸 아래의 옅은 한 줄은 숨은 맨 아래 칸이다. 그 칸의 페이지에서는 current를 8로 준다.
  */
 export function DrawerStep({ current }: { current: number }) {
   const prev = DRAWERS[current - 2], next = DRAWERS[current];
@@ -52,10 +53,11 @@ export function DrawerStep({ current }: { current: number }) {
     <nav className={styles.step} aria-label="서랍 이동">
       {prev ? <Link className={styles.arrow} href={prev.href} aria-label={`이전 서랍, ${prev.tag}`}>‹</Link> : <span className={styles.arrow} aria-hidden="true" />}
       <span className={styles.where}>
-        {ORDER[current - 1]} 번째 기억
+        {current > DRAWERS.length ? "맨 아래 칸" : `${ORDER[current - 1]} 번째 기억`}
         <span className={styles.dots}>
           {DRAWERS.map((d, i) => i + 1 === current ? <i key={d.href} aria-current="page" /> : <Link key={d.href} href={d.href} aria-label={d.label} />)}
         </span>
+        <StepBottom here={current > DRAWERS.length} />
       </span>
       {next ? <Link className={styles.arrow} href={next.href} aria-label={`다음 서랍, ${next.tag}`}>›</Link> : <span className={styles.arrow} aria-hidden="true" />}
     </nav>

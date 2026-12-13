@@ -52,5 +52,13 @@ a.arrow:hover, a.arrow:focus-visible { color: #fff; outline: none; }
 .dots i::before { background: #fff; box-shadow: none; }
 .dots a:hover::before, .dots a:focus-visible::before { box-shadow: inset 0 0 0 1px #fff; background: rgba(255,255,255,.35); }
 .dots a:focus-visible { outline: none; }
+/* 숨은 맨 아래 칸: 일곱 칸 아래의 넓고 더 옅은 한 줄. 한 번 연 기기에서는 금빛이 돈다 */
+.stepBottom { position: relative; display: block; width: 66px; height: 16px; margin-top: -6px; pointer-events: auto; }
+.stepBottom::before { content: ""; position: absolute; inset: 5px 0; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); transition: box-shadow .2s, background .2s; }
+a.stepBottom:hover::before, a.stepBottom:focus-visible::before { box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
+a.stepBottom:focus-visible { outline: none; }
+.stepBottomLit::before { box-shadow: inset 0 0 0 1px #f4c877; }
+.stepBottomHere::before { background: #fff; box-shadow: none; }
+.stepBottomLit.stepBottomHere::before { background: #f4c877; }
 /* 위 이름표가 숨는 때(서랍이 닫힐 때, 왁뿌팝은 장면이 뜨기 전)에는 눌리지 않게 한다 */
-:global(.closing) .step a, :global(.wpd-m:not(.scene)) .step a { pointer-events: none; }
+:global(.closing) .step a, :global(.wpd-m:not(.scene)) .step a, :global(.tgd-m.playing) .step a { pointer-events: none; }

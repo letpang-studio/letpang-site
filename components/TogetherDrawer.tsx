@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { TOGETHER_KEY, useTogetherOpen } from "./BottomDrawer";
+import { DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./TogetherDrawer.css";
 
@@ -60,7 +61,7 @@ export default function TogetherDrawer() {
         <div className="still" aria-hidden="true" />
         <video className="film" ref={film} src={`${P}film.mp4`} playsInline preload="auto" onEnded={() => setStage("done")} />
         <div className="shade" aria-hidden="true" />
-        <p className="top">맨 아래 칸</p>
+        <div className="top"><DrawerStep current={8} /></div>
         {puzzle && (
           <div className="desk">
             <p className="ask">쪽지 조각을 차례로 놓아 보세요.</p>
