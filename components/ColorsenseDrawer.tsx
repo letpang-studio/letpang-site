@@ -134,8 +134,19 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
       whisper.textContent = words[key]; whisper.classList.add("show");
       clearTimeout(hush); hush = window.setTimeout(() => whisper.classList.remove("show"), 3800);
     };
+    // 무지개 공을 누르면 공이 터지는 영상이 방 위에 뜬다. 끝나거나 영상을 누르면 원래의 방으로 돌아온다
+    const burst = $<HTMLVideoElement>("burst");
+    const burstOut = () => {
+      if (about.classList.contains("bursting")) return;
+      about.classList.add("bursting"); whisper.classList.remove("show");
+      burst.currentTime = 0; burst.muted = false;
+      burst.play().catch(() => { burst.muted = true; return burst.play().catch(burstEnd); });
+    };
+    const burstEnd = () => { if (!about.classList.contains("bursting")) return; about.classList.remove("bursting"); burst.pause(); say("ball"); };
+    on(burst, "ended", burstEnd); on(burst, "click", burstEnd);
     about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
       const kind = b.dataset.kind!;
+      if (kind === "ball" && !still) return burstOut();
       glow(kind, 1.8);
       if (!COLORS.includes(kind)) return say(kind);
       if (about.classList.contains(`on-${kind}`)) return say("empty");
@@ -214,6 +225,7 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
             </picture>
             <Room k="w" />
             <Room k="t" />
+            <video className="burst" id="gpd-burst" src={`${P}burst.mp4`} playsInline preload="none" aria-label="무지개 공이 터져 방이 색으로 가득 차는 영상" />
           </div>
         </div>
         <div className="copy">
