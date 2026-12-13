@@ -1,0 +1,26 @@
+/* 컬러냥 서랍: 모양은 가챠팝 서랍(GachapopDrawer.css의 .gpd)을 그대로 쓰고, 이 서랍만 다른 것만 여기 둔다 */
+.gpd.cpd .gpd-m{background-image:url(/colorsense-drawer/grow-poster.jpg)}
+.gpd.cpd .gpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.gpd.cpd .blur{background-image:url(/colorsense-drawer/plate.jpg)}
+/* 고양이 자리 */
+.gpd.cpd .capsule{left:49%;top:45%;width:38%;height:25%}
+/* 색이 돌아오는 구역: 색 방 그림을 구역 모양으로 오려 둔 층. 셋이 다 켜지면 온전한 그림(all)이 이음매를 덮는다 */
+.gpd.cpd .zone{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.gpd.cpd .about.on-p .zone.p,.gpd.cpd .about.on-y .zone.y,.gpd.cpd .about.on-b .zone.b,.gpd.cpd .about.on-p.on-y.on-b .zone.all{opacity:1}
+/* 병은 셋 다 분홍 구역(창가)에 있다. 방이 아직 차가운데 누른 병은 빈 병 조각을, 창가가 따뜻해졌는데 아직 안 누른 병은 찬 병 조각을 덮는다 */
+.gpd.cpd .patch{position:absolute;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.gpd.cpd .about.on-y:not(.on-p) .patch.y.e,.gpd.cpd .about.on-b:not(.on-p) .patch.b.e,
+.gpd.cpd .about.on-p:not(.on-y) .patch.y.f,.gpd.cpd .about.on-p:not(.on-b) .patch.b.f{opacity:1}
+/* 병마다 제 색으로 반짝인다 */
+.gpd.cpd .clue.p,.gpd.cpd .clue.y,.gpd.cpd .clue.b{border-radius:50%}
+.gpd.cpd .clue.p i{background:radial-gradient(closest-side,#fff,#ff8f9c 40%,rgba(255,110,130,.3) 68%,transparent)}
+.gpd.cpd .clue.y i{background:radial-gradient(closest-side,#fff,#ffe07a 40%,rgba(255,200,60,.3) 68%,transparent)}
+.gpd.cpd .clue.b i{background:radial-gradient(closest-side,#fff,#7cc4ff 40%,rgba(70,160,255,.3) 68%,transparent)}
+/* 무지개 공과 이름표는 그 구역에 색이 돌아온 뒤에만 눌린다 */
+.gpd.cpd .about:not(.on-b) .clue.ball,.gpd.cpd .about:not(.on-p) .clue.tag{pointer-events:none}
+/* 다른 서랍은 진열장 양옆을 잘라 크게 보여 주지만, 이 방은 왼쪽 문틀 눈금과 오른쪽 뽑기 기계까지 다 보여야 한다 */
+@media (min-aspect-ratio:4/5){.gpd.cpd .stage{height:min(100vh,56.25vw);height:min(100svh,56.25vw)}
+.gpd.cpd .frame{width:min(100%,177.8vh);width:min(100%,177.8svh)}}
+/* 세로 화면은 병이 그림 맨 아래에 있어서, 아래쪽 어둠을 얕게 둔다 */
+@media (max-aspect-ratio:4/5){.gpd.cpd .stage::after{height:7%}
+.gpd.cpd .copy{margin-top:14px}}

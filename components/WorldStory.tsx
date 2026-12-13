@@ -40,10 +40,10 @@ export default function WorldStory({ locale }: { locale: Locale }) {
       <button type="button" className={styles.sound} onClick={toggleSound} aria-label={muted ? c.soundOn : c.soundOff}>{muted ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}</button>
       <div className={styles.after}>
         <h1>{c.line}</h1>
-        {/* 기억의 서랍 줄: 열린 서랍(서랍을 닫다·솜사탕·접힌 쪽지·한 글자)을 누르면 그 기억으로 간다. 서랍 페이지는 한국어만 있다 */}
+        {/* 기억의 서랍 줄: 열린 서랍(서랍을 닫다·솜사탕·접힌 쪽지·한 글자·고양이)을 누르면 그 기억으로 간다. 서랍 페이지는 한국어만 있다 */}
         <div className={styles.row}><MemoryDrawers current={1} open={locale === "ko"} awake={ended} /></div>
         {/* 한국어는 둘째 서랍이 열려 있으니, 그 서랍으로 가는 한 줄. 다른 언어는 아직 "곧 열려요" */}
-        {locale === "ko" ? <p><Link className={styles.nextLink} href="/games/wakppop?from=about">서랍 네 개가 열려 있어요. 두 번째 서랍부터 →</Link></p> : <p>{c.next}</p>}
+        {locale === "ko" ? <p><Link className={styles.nextLink} href="/games/wakppop?from=about">서랍 다섯 개가 열려 있어요. 두 번째 서랍부터 →</Link></p> : <p>{c.next}</p>}
       </div>
     </article>
   );
