@@ -2,7 +2,7 @@
 /* 장면 조각은 % 위치에 정확히 얹어야 해서 next/image 대신 그냥 img를 쓴다 */
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import { SITE } from "@/lib/site";
 import "./WakppopDrawer.css";
 
@@ -253,7 +253,7 @@ export default function WakppopDrawer() {
         </div>
         <div className="light" aria-hidden="true" />
         <p className="top first" aria-hidden="true">두 번째 기억</p>
-        <p className="top">두 번째 기억</p>
+        <div className="top"><DrawerStep current={2} /></div>
         <p className="note">놀이공원 다녀온 날, 주머니에 있었어.</p>
         <div className="night" aria-hidden="true" />
         <div className="choice" role="group" aria-label="다음으로">

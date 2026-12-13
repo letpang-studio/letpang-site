@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FaVolumeHigh, FaVolumeXmark } from "react-icons/fa6";
 import type { Locale } from "@/lib/home-copy";
-import MemoryDrawers from "./MemoryDrawers";
+import MemoryDrawers, { DrawerStep } from "./MemoryDrawers";
 import styles from "./WorldStory.module.css";
 
 /** 세계관: 화면을 채우는 영상 하나. 끝나면 한마디와, 아직 닫혀 있는 서랍들이 남는다 */
@@ -37,7 +37,7 @@ export default function WorldStory({ locale }: { locale: Locale }) {
       <video ref={film} className={styles.film} src="/home/film/childhood-film.mp4" poster="/home/film/childhood-film-poster.jpg" autoPlay muted playsInline preload="auto" onEnded={() => setEnded(true)} onClick={() => ended && replay()} />
       <div className={styles.dust} aria-hidden="true" />
       {/* 처음 온 사람을 위한 한 줄. 서랍 페이지가 한국어만 있어 한국어에만 둔다 */}
-      <p className={styles.chapter}>{c.chapter}{locale === "ko" && <small>서랍 일곱 칸, 쪽지 한 장.</small>}</p>
+      {locale === "ko" ? <div className={styles.chapter}><DrawerStep current={1} /><small>서랍 일곱 칸, 쪽지 한 장.</small></div> : <p className={styles.chapter}>{c.chapter}</p>}
       <button type="button" className={styles.sound} onClick={toggleSound} aria-label={muted ? c.soundOn : c.soundOff}>{muted ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}</button>
       <div className={styles.after}>
         <h1>{c.line}</h1>

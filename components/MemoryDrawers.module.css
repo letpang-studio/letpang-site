@@ -39,3 +39,17 @@
 .ask { margin: 0 0 18px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; letter-spacing: -.02em; text-shadow: 0 1px 14px rgba(0,0,0,.6); }
 .back { margin-top: 18px; font: inherit; font-size: 14px; color: #fff; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(20,14,26,.55); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .back:hover, .back:focus-visible { background: rgba(255,255,255,.16); outline: none; }
+/* 서랍 페이지 맨 위의 길잡이: 이전·다음 화살표와 일곱 칸 가운데 지금 자리 */
+.step { display: inline-flex; align-items: center; gap: 6px; }
+.where { display: grid; justify-items: center; gap: 8px; min-width: 7.5em; }
+.arrow { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-size: 26px; font-weight: 400; line-height: 1; letter-spacing: 0; text-decoration: none; padding-bottom: 4px; }
+a.arrow { pointer-events: auto; background: rgba(20,14,26,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s; }
+a.arrow:hover, a.arrow:focus-visible { background: rgba(255,255,255,.22); outline: none; }
+.dots { display: flex; }
+.dots a, .dots i { position: relative; display: block; width: 14px; height: 14px; pointer-events: auto; }
+.dots a::after, .dots i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(255,255,255,.4); box-shadow: 0 0 6px rgba(30,18,40,.5); transition: background .2s, scale .2s; }
+.dots i::after { background: #fff; scale: 1.5; }
+.dots a:hover::after, .dots a:focus-visible::after { background: #fff; }
+.dots a:focus-visible { outline: none; }
+/* 위 이름표가 숨는 때(서랍이 닫힐 때, 왁뿌팝은 장면이 뜨기 전)에는 눌리지 않게 한다 */
+:global(.closing) .step a, :global(.wpd-m:not(.scene)) .step a { pointer-events: none; }

@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import type { GamePage } from "@/lib/gamePages";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 
 /**
@@ -193,7 +193,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지 캡슐"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">세 번째 기억</p>
+        <div className="top"><DrawerStep current={3} /></div>
         <p className="note">아직, 접혀 있어요.</p>
         <div className="dim" aria-hidden="true" />
         <div className="choice" role="group" aria-label="다음으로">

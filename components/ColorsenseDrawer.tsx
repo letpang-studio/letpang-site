@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import type { GamePage } from "@/lib/gamePages";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./ColorsenseDrawer.css";
 
@@ -206,7 +206,7 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="창턱의 고양이"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">다섯 번째 기억</p>
+        <div className="top"><DrawerStep current={5} /></div>
         <p className="note">문은, 열어 둘게요.</p>
         <div className="dim" aria-hidden="true" />
         <div className="choice" role="group" aria-label="다음으로">

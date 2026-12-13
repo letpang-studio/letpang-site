@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./PromiseDrawer.css";
 import "./ReunionDrawer.css";
@@ -136,7 +136,7 @@ export default function ReunionDrawer() {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="손 밑의 쪽지"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">일곱 번째 기억</p>
+        <div className="top"><DrawerStep current={7} /></div>
         <p className="note">문은, 열려 있어요.</p>
         <div className="dim" aria-hidden="true" />
         <p className="say" id="gpd-say" aria-live="polite" />

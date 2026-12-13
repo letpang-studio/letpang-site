@@ -41,6 +41,27 @@ export default function MemoryDrawers({ current, open = true, awake = true, onCu
   );
 }
 
+const ORDER = ["첫", "두", "세", "네", "다섯", "여섯", "일곱"];
+/**
+ * 서랍 페이지 맨 위의 길잡이: ‹ 이전 서랍 · "○ 번째 기억" · 다음 서랍 ›, 그 아래 일곱 칸 가운데 지금 자리를 알리는 점.
+ * 점도 누르면 그 서랍으로 간다. 첫 서랍에는 이전이, 일곱 번째 서랍에는 다음이 없다.
+ */
+export function DrawerStep({ current }: { current: number }) {
+  const prev = DRAWERS[current - 2], next = DRAWERS[current];
+  return (
+    <nav className={styles.step} aria-label="서랍 이동">
+      {prev ? <Link className={styles.arrow} href={prev.href} aria-label={`이전 서랍, ${prev.tag}`}>‹</Link> : <span className={styles.arrow} aria-hidden="true" />}
+      <span className={styles.where}>
+        {ORDER[current - 1]} 번째 기억
+        <span className={styles.dots}>
+          {DRAWERS.map((d, i) => i + 1 === current ? <i key={d.href} aria-current="page" /> : <Link key={d.href} href={d.href} aria-label={d.label} />)}
+        </span>
+      </span>
+      {next ? <Link className={styles.arrow} href={next.href} aria-label={`다음 서랍, ${next.tag}`}>›</Link> : <span className={styles.arrow} aria-hidden="true" />}
+    </nav>
+  );
+}
+
 /**
  * 서랍 페이지에서 "다른 서랍 열어 보기"를 누르면, 서랍이 닫힌 책상 위에 이 판이 뜬다(왁뿌팝·가챠팝이 똑같이 쓴다).
  * 부모 장면(.wpd-m, .gpd-m)에 pick 클래스가 붙으면 보인다. 지금 서랍을 누르거나 "이 서랍 다시 열기"를 누르면 onBack.

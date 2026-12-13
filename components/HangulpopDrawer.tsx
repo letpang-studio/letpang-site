@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import type { GamePage } from "@/lib/gamePages";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./HangulpopDrawer.css";
 
@@ -184,7 +184,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="고쳐 쓴 쪽지"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">네 번째 기억</p>
+        <div className="top"><DrawerStep current={4} /></div>
         <p className="note">한 글자만, 고쳐 둘게요.</p>
         <div className="dim" aria-hidden="true" />
         <div className="choice" role="group" aria-label="다음으로">

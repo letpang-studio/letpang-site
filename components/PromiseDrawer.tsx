@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./PromiseDrawer.css";
 
@@ -137,7 +137,7 @@ export default function PromiseDrawer() {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지가 든 캡슐"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">여섯 번째 기억</p>
+        <div className="top"><DrawerStep current={6} /></div>
         <p className="note">그날, 약속했어요.</p>
         <div className="dim" aria-hidden="true" />
         <p className="say" id="gpd-say" aria-live="polite" />
