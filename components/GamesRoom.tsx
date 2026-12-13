@@ -25,18 +25,12 @@ const EXTRA: Record<"en" | "ja", [string, string][]> = {
 };
 // 서랍 이야기가 있는 네 게임은 어느 언어에서든 그 서랍 페이지로 간다 (서랍 페이지는 한국어만 있다)
 const DRAWER: Record<string, string> = { hangul: "/games/hangulpop", wax: "/games/wakppop", gacha: "/games/gachapop", color: "/games/color-sense" };
-// 친구들의 움직임: 같은 방을 자세만 바꿔 그린 장면에서 친구 모양대로만 오려 온 조각(바깥은 투명). 배경 그림은 건드리지 않으니 친구만 움직여 보인다.
-// box는 [왼쪽 %, 위 %, 폭 %, 높이 %], frames는 가진 장면 번호, steps는 눌렀을 때 차례로 보여 줄 장면(0은 평소 모습)
-const SCENES: Record<string, { box: number[]; frames: number[]; steps: number[]; ms: number }> = {
-  hangul: { box: [29.052, 26.986, 6.395, 9.993], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
-  hanja: { box: [29.052, 39.811, 6.395, 9.961], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
-  japanese: { box: [29.288, 53.581, 5.941, 9.017], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
-  rainbow: { box: [12.082, 44.922, 10.701, 22.266], frames: [1], steps: [1, 1, 0], ms: 450 },
-  gacha: { box: [2.689, 46.908, 14.226, 32.357], frames: [1, 3], steps: [1, 0, 1, 3, 3, 3, 3, 0], ms: 300 },
-  color: { box: [25.491, 67.025, 19.222, 22.754], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
-  travel: { box: [76.181, 61.523, 7.086, 18.034], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
-  movie: { box: [49.346, 60.514, 13.517, 15.69], frames: [1, 3], steps: [1, 3, 3, 3, 3, 3, 1, 0], ms: 300 },
-  wax: { box: [41.061, 46.875, 5.996, 10.742], frames: [1], steps: [1, 1, 1, 0], ms: 450 },
+// 친구들의 움직임: 같은 방에서 그 친구 하나만 자세를 바꿔 그린 장면에서, 실제로 달라진 부분만 오려 온 조각(바깥은 투명).
+// 배경 그림은 건드리지 않으니 친구만 움직여 보인다. [왼쪽 %, 위 %, 폭 %, 높이 %]
+const SCENES: Record<string, number[]> = {
+  hangul: [29.124, 27.214, 6.25, 9.635], hanja: [29.124, 40.039, 6.25, 9.603], japanese: [29.124, 53.841, 6.25, 8.626],
+  rainbow: [18.441, 59.082, 4.778, 7.487], gacha: [3.07, 51.921, 8.376, 12.272], color: [25.945, 65.885, 13.1, 24.837],
+  travel: [75.454, 61.491, 8.176, 12.956], wax: [41.061, 46.875, 5.996, 10.742], movie: [48.71, 63.021, 14.771, 12.5],
 };
 const HINT = { ko: "친구를 누르면 움직이고, 이름표를 누르면 게임으로 가요.", en: "Tap a friend to see it move. Tap a name to open its game.", ja: "友だちをタップすると動きます。名前をタップするとゲームへ。" };
 const SWIPE = { ko: "옆으로 넘기면 방이 더 보여요.", en: "Swipe sideways to see more of the room.", ja: "横にスワイプすると部屋がもっと見えます。" };
@@ -45,23 +39,22 @@ const TITLE = { ko: "게임", en: "Games", ja: "ゲーム" };
 /** '게임' 메뉴: 불 꺼진 방 한 장. 친구를 누르면 움직이고, 이름표를 누르면 그 게임으로 간다 */
 export default function GamesRoom({ locale, links }: { locale: Locale; links: [string, string][] }) {
   const scroller = useRef<HTMLDivElement>(null);
-  // 지금 움직이는 친구와 그 장면 번호
-  const [play, setPlay] = useState<{ key: string; frame: number } | null>(null);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // 지금 움직이는 친구
+  const [acting, setActing] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const keys = locale === "ko" ? ORDER.ko : ORDER.other;
   const all = locale === "ko" ? links : [...links, ...EXTRA[locale]];
 
   // 좁은 화면에서는 그림이 옆으로 길다: 가운데에서 시작한다
   useEffect(() => { const el = scroller.current; if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; }, []);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  // 캐릭터를 누르면 제 몸짓만 한다. 게임으로 가는 것은 이름표다
+  // 캐릭터를 누르면 한 동작을 천천히 하고 돌아온다. 게임으로 가는 것은 이름표다
   const act = (key: string) => {
-    if (play) return;
-    const { steps, ms } = SCENES[key];
-    timers.current = steps.map((frame, i) => setTimeout(() => setPlay(i === steps.length - 1 ? null : { key, frame }), i * ms));
+    if (acting || !SCENES[key]) return;
+    setActing(key);
+    timer.current = setTimeout(() => setActing(""), 1500);
   };
-  const frameOf = (key: string) => (play?.key === key ? play.frame : 0);
 
   return (
     <section className={styles.stage}>
@@ -69,10 +62,10 @@ export default function GamesRoom({ locale, links }: { locale: Locale; links: [s
       <div className={styles.scroller} ref={scroller}>
         <div className={styles.room}>
           <Image src="/games-room/room-2.webp" alt="" fill priority sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" />
-          {Object.entries(SCENES).map(([key, { box: [l, t, w, h], frames }]) => frames.map((n) => (
+          {Object.entries(SCENES).map(([key, [l, t, w, h]]) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={key + n} className={`${styles.scene} ${frameOf(key) === n ? styles.on : ""}`} src={`/games-room/f-${key}-${n}.webp`} alt="" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }} />
-          )))}
+            <img key={key} className={`${styles.scene} ${acting === key ? styles.on : ""}`} src={`/games-room/f-${key}-1.webp`} alt="" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }} />
+          ))}
           {all.map(([name, link], i) => {
             const key = keys[i], at = SPOTS[key], href = DRAWER[key] ?? link;
             if (!at) return null;

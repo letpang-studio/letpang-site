@@ -5,8 +5,8 @@
 .scroller::-webkit-scrollbar { display: none; }
 .room { position: relative; height: max(56.25vw, calc(100svh - 70px)); aspect-ratio: 16 / 9; margin: 0 auto; container-type: size; }
 .room > img:first-child { object-fit: cover; }
-/* 움직임 장면 조각: 같은 자리에 겹쳐 두고 차례가 된 한 장만 천천히 나타난다. 친구 모양대로만 오린 조각이라 배경은 그대로다 */
-.scene { position: absolute; opacity: 0; transition: opacity .38s ease; pointer-events: none; }
+/* 움직임 장면 조각: 같은 자리에 겹쳐 두고 눌린 친구의 조각만 천천히 나타났다 사라진다. 친구 모양대로만 오린 조각이라 배경은 그대로다 */
+.scene { position: absolute; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
 .scene.on { opacity: 1; }
 /* 자리 하나: 머리 위 이름표(게임으로 가는 링크)와, 그 아래 친구 몸(누르면 움직이는 단추) */
 .spot { position: absolute; translate: -50% -100%; }
