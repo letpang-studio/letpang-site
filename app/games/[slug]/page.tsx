@@ -3,7 +3,8 @@ import GameDetailPage from "@/components/GameDetailPage";
 import { findGamePage, gamePageMetadata, gamePages } from "@/lib/gamePages";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return gamePages.map(({ slug }) => ({ slug })); }
+// 가챠팝은 서랍 연출 페이지(app/games/gachapop)가 따로 있다
+export function generateStaticParams() { return gamePages.filter(({ slug }) => slug !== "gachapop").map(({ slug }) => ({ slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const page = findGamePage((await params).slug);

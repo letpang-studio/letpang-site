@@ -1,0 +1,93 @@
+/* 가챠팝 소개: 낮·밤 영상 → 창턱 위 쪽지 캡슐, 아래는 서랍 속 진열장과 단서.
+   왁뿌팝 서랍(WakppopDrawer.css)의 규칙을 .gpd 안으로 옮겼다. 상태 클래스(scene, playing…)는 .gpd-m 에 붙는다 */
+.gpd{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-56px;margin-bottom:-90px;font-family:inherit;line-height:1.55;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+.gpd{color-scheme:dark;--bg:#110e1a;--ink:#f6eff8;--dim:#c3b6cf}
+.gpd *{box-sizing:border-box;min-width:0}
+.gpd{background:var(--bg);color:var(--ink);font-size:16px}
+.gpd .gpd-m{position:relative;height:calc(100vh - 70px);height:calc(100svh - 70px);min-height:520px;display:grid;place-items:center;overflow:hidden;
+  background:url(/gachapop-drawer/day-poster.jpg) center/cover}
+/* 세로 영상(3:4)은 넓은 화면에서 잘리지 않게 가운데 두고, 둘레는 흐린 같은 그림으로 채운다 */
+.gpd .gpd-m::before{content:"";position:absolute;inset:-6%;background:inherit;filter:blur(40px) brightness(.55);transition:opacity 1.6s}
+.gpd .day,.gpd .night{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-aspect-ratio:4/5){.gpd .day,.gpd .night{object-fit:cover}}
+.gpd .night{opacity:0}
+.gpd-m.night-on .night{opacity:1;transition:opacity .8s}
+.gpd-m.night-on .day{opacity:0;transition:opacity .8s}
+.gpd .light{position:absolute;inset:0;pointer-events:none;opacity:0;background:#f4ecf8}
+.gpd-m.flash .light{opacity:1}
+.gpd-m.scene .light{opacity:0;transition:opacity 1.8s ease-out .15s}
+.gpd .blur{position:absolute;inset:-6%;background:url(/gachapop-drawer/plate.jpg) center/cover;filter:blur(36px) brightness(.85);opacity:0;transition:opacity 1.6s}
+.gpd .box{position:relative;width:min(100vw,100svh);aspect-ratio:1;opacity:0;transition:opacity 1.6s;
+  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.gpd-m.scene .blur,.gpd-m.scene .box{opacity:1}
+.gpd-m.scene .day,.gpd-m.scene .night,.gpd-m.scene::before{display:none}
+.gpd .box>*{position:absolute}
+.gpd .plate,.gpd .film{inset:0;width:100%;height:100%;object-fit:cover}
+.gpd .film{opacity:0;pointer-events:none}
+.gpd-m.playing .film{opacity:1}
+/* 캡슐 자리: 보이지 않는 단추. 안쪽 빛이 숨 쉬듯 밝아졌다 어두워진다 */
+.gpd .capsule{left:36%;top:48.5%;width:32%;height:32%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.gpd .capsule:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.gpd .capsule i{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,226,170,.55),rgba(255,190,140,.22) 55%,transparent)}
+.gpd-m.scene .capsule i{animation:gpd-glow 3.6s ease-in-out infinite}
+.gpd-m.playing .capsule{visibility:hidden}
+@keyframes gpd-glow{0%,100%{opacity:.15}50%{opacity:.85}}
+/* 장 제목: 세계관 페이지의 '첫 번째 기억'과 같은 모양 */
+.gpd .top{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4svh,40px);margin:0;text-align:center;font-size:clamp(14px,1.3vw,16px);font-weight:600;letter-spacing:.08em;color:#fff;text-shadow:0 1px 2px rgba(30,18,40,.55),0 0 16px rgba(30,18,40,.6);pointer-events:none;animation:gpd-in 2s ease both .6s}
+@keyframes gpd-in{from{opacity:0}}
+.gpd p.note{position:absolute;bottom:max(80px,11svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
+.gpd-m.scene p.note{animation:gpd-whisper 7s ease-in-out 2.5s infinite}
+.gpd-m.playing p.note{animation:none;opacity:0}
+@keyframes gpd-whisper{0%,58%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.gpd .dim{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .6s}
+.gpd-m.dark .dim{opacity:.9}
+.gpd-m.ask .dim{opacity:.45;transition:opacity 1.2s}
+.gpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.gpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
+.gpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.gpd .choice button:hover,.gpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
+.gpd-m.ask p.note,.gpd-m.ask .links,.gpd-m.dark .links,.gpd-m.dark p.note{opacity:0!important;pointer-events:none}
+.gpd .soon{position:absolute;left:16px;right:16px;bottom:max(90px,14svh);margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(0,0,0,.8);opacity:0;transition:opacity 1s}
+.gpd-m.soon-on .soon{opacity:1}
+.gpd .bar{position:absolute;bottom:max(30px,calc(env(safe-area-inset-bottom) + 16px));left:0;right:0;display:flex;justify-content:center;gap:10px}
+.gpd .bar button{font:inherit;font-size:14px;color:var(--ink);background:rgba(20,14,26,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
+.gpd .bar button:focus-visible{outline:2px solid #fff}
+.gpd .links{position:absolute;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 56px);left:0;right:0;margin:0;display:flex;justify-content:center;gap:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 1.4s .4s}
+.gpd .links a{color:var(--ink);text-decoration:none;text-shadow:0 1px 10px rgba(40,20,50,.85);padding:10px 2px}
+.gpd .links a:hover,.gpd .links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.gpd .links span{color:var(--dim);padding:10px 0}
+.gpd-m.seen .links{opacity:1;pointer-events:auto}
+.gpd-m.seen p.note{bottom:calc(max(80px,11svh) + 48px)}
+.gpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
+.gpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
+.gpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
+.gpd .frame>picture img{display:block;width:100%;height:100%}
+.gpd .stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07060c);pointer-events:none}
+.gpd .clues{position:absolute;inset:0}
+.gpd .clues.t{display:none}
+@media (max-aspect-ratio:4/5){.gpd .stage{height:auto}
+.gpd .frame{position:relative;left:auto;top:auto;translate:none;width:100%;aspect-ratio:3/4}
+.gpd .clues.w{display:none}
+.gpd .clues.t{display:block}}
+.gpd .clue{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:30%}
+.gpd .clue:focus-visible{outline:1px dashed rgba(255,255,255,.5);outline-offset:2px}
+.gpd .clue i{position:absolute;inset:-10%;pointer-events:none;opacity:0;mix-blend-mode:screen;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,244,220,.7),rgba(255,214,240,.3) 55%,transparent)}
+.gpd .clue.star i{background:radial-gradient(closest-side,#fff,#ffb35c 35%,rgba(255,120,40,.35) 65%,transparent)}
+.gpd .about.now .clue.clock i{opacity:.6}
+.gpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px}
+.gpd .copy h1{margin:0 0 8px;font-weight:400;font-size:clamp(24px,3vw,30px);letter-spacing:.12em}
+.gpd .hint{margin:0;color:var(--ink)}
+.gpd .whisper{min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
+.gpd .whisper.show{opacity:1}
+.gpd .stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.gpd .stores a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,16,.45)}
+.gpd .stores a:hover,.gpd .stores a:focus-visible{background:rgba(255,255,255,.14)}
+.gpd .fine{margin:16px 0 0;font-size:13px;color:#8f829c}
+.gpd .outside{max-width:34em;margin:clamp(56px,10vh,96px) auto 0;padding:0 20px;font-size:14px;line-height:1.75;color:#8f829c}
+.gpd .outside h2{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--dim)}
+.gpd .outside p{margin:0}
+@media (prefers-reduced-motion:reduce){.gpd-m.scene .capsule i{animation:none;opacity:.5}
+.gpd-m.scene p.note{animation:none;opacity:1}}
+@media (max-aspect-ratio:3/4),(max-width:760px){.gpd{margin-top:-24px}.gpd .gpd-m{height:calc(100svh - 64px)}}
