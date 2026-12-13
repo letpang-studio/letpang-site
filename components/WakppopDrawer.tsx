@@ -7,9 +7,10 @@ import { SITE } from "@/lib/site";
 import "./WakppopDrawer.css";
 
 /**
- * 왁뿌팝 소개(한국어). 세계관 영상 1편(옛 편집) → 빛나는 서랍이 열림 → 니트 위 솜사탕 볼.
+ * 왁뿌팝 소개(한국어). 두 번째 기억 영상 두 편(놀이공원 → 밤, 니트 위 솜사탕 볼) → 니트 위 솜사탕 볼 장면.
  * 볼을 누르면 솜사탕 막대 영상, 끝나면 "다른 서랍 / 단서 찾기" 두 갈래. 아래는 서랍 속 진열장과 단서 넷.
- * 세계관 페이지의 서랍에서 왔으면(?from=about) 1편을 건너뛰고 서랍부터 연다.
+ * 어디서 들어오든 놀이공원 영상부터 시작한다(가챠팝 서랍 페이지와 같다).
+ * 코드의 world는 놀이공원 영상, door는 밤 영상이다.
  * 움직임은 시험 페이지(아티팩트)의 스크립트를 그대로 옮겼다. 화면 규칙은 WakppopDrawer.css.
  */
 const P = "/wakppop-drawer/";
@@ -25,7 +26,7 @@ export default function WakppopDrawer() {
     const $ = <T extends HTMLElement>(id: string) => r.querySelector<T>(`#wpd-${id}`)!;
     const m = $<HTMLElement>("m"), world = $<HTMLVideoElement>("world"), door = $<HTMLVideoElement>("door"), film = $<HTMLVideoElement>("film"),
       ball = $<HTMLButtonElement>("ball"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again"),
-      contact = $<HTMLElement>("contact"), doorSound = $<HTMLAudioElement>("doorSound"), closeFilm = $<HTMLVideoElement>("closeFilm"),
+      contact = $<HTMLElement>("contact"), closeFilm = $<HTMLVideoElement>("closeFilm"),
       about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper");
     const glints = [...r.querySelectorAll<HTMLElement>(".glint")];
     let timers: number[] = [], muted = true, busy = false, alive = true;
@@ -36,11 +37,13 @@ export default function WakppopDrawer() {
     const on = (el: EventTarget, type: string, f: EventListener) => el.addEventListener(type, f, { signal: ac.signal });
     m.className = "wpd-m";
 
-    // 세계관 영상의 마지막 장면에서 서랍 영상이 이어진다: 서랍이 열리고 빛이 화면을 채운다
+    // 놀이공원 영상이 끝나면 밤 영상이 이어진다. 밤 영상이 니트 위 볼로 다가가 끝나면 빛이 화면을 채운다
     const dive = () => {
       if (m.classList.contains("dive") || m.classList.contains("scene")) return;
-      door.currentTime = 0;
-      door.play().then(() => { m.classList.add("dive"); if (!muted) { doorSound.currentTime = 0; doorSound.play().catch(() => {}); } }).catch(() => { if (alive) arrive(); });
+      door.currentTime = 0; door.muted = muted;
+      door.play().then(() => m.classList.add("dive")).catch(() => {
+        door.muted = true; door.play().then(() => m.classList.add("dive")).catch(() => { if (alive) arrive(); });
+      });
     };
     const arrive = () => {
       if (!alive) return;
@@ -103,7 +106,7 @@ export default function WakppopDrawer() {
     on(world, "click", () => { if (world.ended) dive(); });
     const start = () => {
       timers.forEach(clearTimeout); timers = []; busy = false;
-      window.scrollTo(0, 0); m.className = "wpd-m"; closeFilm.pause(); film.pause(); film.currentTime = 0; door.pause(); door.currentTime = 0; doorSound.pause();
+      window.scrollTo(0, 0); m.className = "wpd-m"; closeFilm.pause(); film.pause(); film.currentTime = 0; door.pause(); door.currentTime = 0;
       world.currentTime = 0; world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
     };
     const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
@@ -111,8 +114,7 @@ export default function WakppopDrawer() {
     for (const type of ["pointerdown", "touchend", "keydown"]) on(document, type, wake);
     wake();
     on(sound, "click", () => {
-      muted = !muted; world.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
-      if (muted) doorSound.pause();
+      muted = !muted; world.muted = door.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
     });
     on(again, "click", start);
     // 한 번 누르면 바로 영상
@@ -149,11 +151,9 @@ export default function WakppopDrawer() {
     on(closeFilm, "ended", () => m.classList.add("pick"));
     // 이 서랍 다시 열기: 고르기 판을 닫고 서랍을 다시 연다
     back.current = () => { m.classList.remove("pick", "closing"); busy = false; dive(); };
-    // 세계관 페이지의 서랍에서 왔으면 1편은 이미 본 것: 서랍부터 연다
     // 세계관 페이지에서 소리를 켜 두었으면 여기서도 켠 채로 시작한다(서랍을 누른 손길이 있어 소리 재생이 허락된다)
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
-    if (new URLSearchParams(location.search).get("from") === "about") { world.pause(); dive(); }
-    else { world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); }); }
+    world.muted = muted; world.play().catch(() => { world.muted = true; world.play().catch(() => {}); });
 
     // 서랍 속 단서 넷: 쪽지, 금 간 볼의 별, 말랑한 마카롱, 캡슐 뚜껑. 가끔 저절로 움직이고, 손이 닿으면 한마디만 남긴다
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, tall = matchMedia("(max-aspect-ratio: 4/5)");
@@ -201,7 +201,7 @@ export default function WakppopDrawer() {
     return () => {
       alive = false; ac.abort(); seen.disconnect(); ctx.close().catch(() => {});
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
-      for (const v of [world, door, film, closeFilm, doorSound]) v.pause();
+      for (const v of [world, door, film, closeFilm]) v.pause();
     };
   }, []);
 
@@ -215,8 +215,8 @@ export default function WakppopDrawer() {
   return (
     <div className="wpd" ref={root}>
       <section className="wpd-m" id="wpd-m" aria-label="왁뿌팝 서랍">
-        <video className="world" id="wpd-world" src={`${P}world.mp4`} poster={`${P}world-poster.jpg`} muted playsInline preload="auto" />
-        <video className="door" id="wpd-door" src={`${P}drawer.mp4`} muted playsInline preload="auto" />
+        <video className="world" id="wpd-world" src={`${P}park.mp4`} poster={`${P}park-poster.jpg`} muted playsInline preload="auto" />
+        <video className="door" id="wpd-door" src={`${P}night.mp4`} muted playsInline preload="auto" />
         <video className="close" id="wpd-closeFilm" src={`${P}drawer-close.mp4`} muted playsInline preload="auto" />
         <div className="blur" aria-hidden="true" />
         <div className="box">
@@ -229,7 +229,7 @@ export default function WakppopDrawer() {
           </button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top first" aria-hidden="true">첫 번째 기억</p>
+        <p className="top first" aria-hidden="true">두 번째 기억</p>
         <p className="top">두 번째 기억</p>
         <p className="note">놀이공원 다녀온 날, 주머니에 있었어.</p>
         <div className="night" aria-hidden="true" />
@@ -238,7 +238,6 @@ export default function WakppopDrawer() {
           <button type="button" id="wpd-toClues">서랍 속 단서 찾기</button>
         </div>
         <DrawerPicker current={2} onBack={() => back.current()} />
-        <audio id="wpd-doorSound" src={`${P}drawer-sound.mp3`} preload="auto" />
         <p className="links"><a href="#wpd-about">왁뿌팝</a><span aria-hidden="true">·</span>{store}</p>
         <div className="bar">
           <button type="button" id="wpd-sound">소리 켜기</button>

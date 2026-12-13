@@ -4,8 +4,12 @@
 .wpd{color-scheme:dark;--bg:#120e18;--ink:#f6eff8;--dim:#c3b6cf}
 .wpd *{box-sizing:border-box;min-width:0}
 .wpd{background:var(--bg);color:var(--ink);font-size:16px}
-.wpd .wpd-m{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-.wpd .world,.wpd .door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wpd .wpd-m{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:url(/wakppop-drawer/park-poster.jpg) center/cover}
+/* 세로 영상(3:4)은 넓은 화면에서 잘리지 않게 가운데 두고, 둘레는 흐린 같은 그림으로 채운다(가챠팝 서랍 페이지와 같다) */
+.wpd .wpd-m::before{content:"";position:absolute;inset:-6%;background:inherit;filter:blur(40px) brightness(.55)}
+.wpd-m.scene::before,.wpd-m.closing::before{display:none}
+.wpd .world,.wpd .door{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-aspect-ratio:4/5){.wpd .world,.wpd .door{object-fit:cover}}
 .wpd .door{opacity:0}
 .wpd-m.dive .door{opacity:1}
 .wpd .light{position:absolute;inset:0;pointer-events:none;opacity:0;background:#f7e9f4}
@@ -30,10 +34,10 @@
 .wpd-m.playing .ball,.wpd-m.playing .shadow,.wpd-m.playing .contact{visibility:hidden}
 .wpd-m.scene .ball img{animation:wpd-breathe 3.6s ease-in-out infinite}
 @keyframes wpd-breathe{50%{scale:1.012}}
-/* 장 제목: 세계관 페이지의 '첫 번째 기억'과 같은 모양. 1편이 나오는 동안은 첫 번째 기억, 볼 장면에서는 두 번째 기억 */
+/* 장 제목: 세계관 페이지의 '첫 번째 기억'과 같은 모양. 영상이 나오는 동안과 볼 장면 모두 두 번째 기억 */
 .wpd .top{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4svh,40px);margin:0;text-align:center;font-size:clamp(14px,1.3vw,16px);font-weight:600;letter-spacing:.08em;color:#fff;text-shadow:0 1px 2px rgba(30,18,40,.55),0 0 16px rgba(30,18,40,.6);opacity:0;transition:opacity 1s 1.2s;pointer-events:none}
 .wpd .top.first{color:rgba(255,255,255,.75);text-shadow:0 1px 12px rgba(0,0,0,.5);transition:opacity .6s;animation:wpd-in 2s ease both .6s}
-.wpd-m:not(.dive):not(.scene):not(.closing) .top.first{opacity:1}
+.wpd-m:not(.scene):not(.closing) .top.first{opacity:1}
 .wpd-m.scene .top.first{opacity:0}
 @keyframes wpd-in{from{opacity:0}}
 .wpd p.note{position:absolute;bottom:max(80px,11svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
