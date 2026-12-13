@@ -128,8 +128,8 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
       if (still) return;
       about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => {
         if (moves[kind]) el.querySelector(".piece")?.animate(moves[kind](Math.min(k, 1.5)), { duration: time[kind], easing: "ease-in-out" });
-        // 바닥에 흩어진 지우개 가루가 지우개를 따라 살짝 들썩인다
-        el.querySelector(".crumbs")?.animate([[0, 0], [1.5, -2.5], [-1, 0], [1, -1.5], [-.5, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x * k}%, ${y * k}%)` })), { duration: 700, delay: 120, easing: "ease-out" });
+        // 바닥에 흩어진 지우개 가루가 지우개를 따라 바닥에 붙은 채 살짝 떨린다(위로 뜨지 않는다)
+        el.querySelector(".crumbs")?.animate([0, 1.2, -1, .8, -.5, .3, 0].map((x) => ({ transform: `translate(${x * k}%, ${x * .35 * k}%)` })), { duration: 600, delay: 80, easing: "ease-out" });
         el.querySelector("i")?.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
       });
     };
