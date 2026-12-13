@@ -116,7 +116,7 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
       ball: "무지개 공. 두 번째 서랍에서 봤는데.",
       tag: "이름표. 아직 아무것도 안 적혀 있어.",
     };
-    // 단서마다 제 움직임이 있다. 무지개 공은 선반 위에서 통통 튀고, 키 눈금은 아래에서 위로 빛이 훑고, 이름표는 별처럼 반짝인다
+    // 단서마다 제 움직임이 있다. 무지개 공은 선반 위에서 살짝 기우뚱거리고, 키 눈금은 아래에서 위로 빛이 훑고, 이름표는 별처럼 반짝인다
     const glow = (kind: string, k: number) => {
       if (still) return;
       about.querySelectorAll<HTMLElement>(`.clue.${kind} i`).forEach((el) => {
@@ -124,7 +124,8 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
         else if (kind === "tag") el.animate([{ opacity: 0, scale: .3, rotate: "0deg" }, { opacity: Math.min(1, .8 * k), scale: 1.1, rotate: "45deg", offset: .4 }, { opacity: 0, scale: .4, rotate: "90deg" }], { duration: 1100, easing: "ease-out" });
         else el.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
       });
-      if (kind === "ball") about.querySelectorAll<HTMLElement>(".piece.ball").forEach((el) => el.animate([[0, 0], [-9 * k, 8], [0, -6], [-4 * k, 5], [0, -3], [0, 0]].map(([y, r]) => ({ transform: `translateY(${y}%) rotate(${r * k}deg)` })), { duration: 1100, easing: "ease-out" }));
+      // 공만, 선반에 닿은 점을 축으로 살짝 기우뚱거린다
+      if (kind === "ball") about.querySelectorAll<HTMLElement>(".piece.ball").forEach((el) => el.animate([0, -9, 7, -4, 2, 0].map((r) => ({ transform: `rotate(${r * Math.min(k, 1.3)}deg)` })), { duration: 1200, easing: "ease-in-out" }));
       // 색 병은 누르고 싶게 살짝 까딱인다
       if (COLORS.includes(kind) && !about.classList.contains(`on-${kind}`)) about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => el.animate([0, -5, 4, -2, 0].map((r) => ({ rotate: `${r * k}deg` })), { duration: 700, easing: "ease-in-out" }));
     };
@@ -234,11 +235,11 @@ export default function ColorsenseDrawer({ page }: { page: GamePage }) {
 // 병 조각(e: 색이 빠진 방의 빈 병, f: 색이 돌아온 방의 찬 병), 오려 낸 무지개 공 조각과 누르는 자리. 가로(w)와 세로(t) 그림의 위치가 다르다
 const SPOTS = {
   w: {
-    patch: { p: "75.99 56.62 6.88 14.37", y: "81.77 55.97 5.36 17.26", b: "84.43 57 10.05 19.31" }, ball: "33.49 12.87 9.06 16.23",
+    patch: { p: "75.99 56.62 6.88 14.37", y: "81.77 55.97 5.36 17.26", b: "84.43 57 10.05 19.31" }, ball: "33.49 12.87 9.06 16.23", pivot: "48.5% 70.7%",
     hit: { p: "78.6 56.5 3.6 10.5", y: "82.2 57.3 3.9 11.5", b: "86.1 58.3 4.7 12.5", marks: "3.9 27 2.6 52", ball: "35.4 16.5 5 9", tag: "66.6 57.5 3 5" },
   },
   t: {
-    patch: { p: "30.65 77.11 19.17 14.73", y: "48.7 77.18 14.81 14.32", b: "62.41 76.97 19.07 14.73" }, ball: "33.06 25.38 12.59 9.41",
+    patch: { p: "30.65 77.11 19.17 14.73", y: "48.7 77.18 14.81 14.32", b: "62.41 76.97 19.07 14.73" }, ball: "33.06 25.38 12.59 9.41", pivot: "48.2% 76.5%",
     hit: { p: "36 77.5 12.5 11.5", y: "49.8 77.5 12.5 11.5", b: "63.5 77.5 12.5 11.5", marks: "2.5 35 4.5 30", ball: "35.5 26.5 7.5 6.5", tag: "19.5 76 6 5" },
   },
 } as const;
@@ -252,7 +253,7 @@ function Room({ k }: { k: "w" | "t" }) {
       {(["y", "b", "p"] as const).map((c) => <img key={c} className={`zone ${c}`} src={`${P}${k}-zone-${c}.webp`} alt="" loading="lazy" draggable={false} />)}
       <img className="zone all" src={`${P}${k}-color.webp`} alt="" loading="lazy" draggable={false} />
       {(["p", "y", "b"] as const).flatMap((c) => (["e", "f"] as const).map((v) => <img key={c + v} className={`patch ${c} ${v}`} src={`${P}${k}-${v}-${c}.webp`} style={at(s.patch[c])} alt="" loading="lazy" draggable={false} />))}
-      <img className="piece ball" src={`${P}${k}-ball.webp`} style={at(s.ball)} alt="" loading="lazy" draggable={false} />
+      <img className="piece ball" src={`${P}${k}-ball.webp`} style={{ ...at(s.ball), transformOrigin: s.pivot }} alt="" loading="lazy" draggable={false} />
       {(Object.keys(s.hit) as (keyof typeof LABELS)[]).map((kind) => <button key={kind} type="button" className={`clue ${kind}`} data-kind={kind} style={at(s.hit[kind])} aria-label={LABELS[kind]}><i /></button>)}
     </div>
   );
