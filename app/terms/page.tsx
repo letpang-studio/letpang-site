@@ -6,11 +6,11 @@ export default function TermsPage() {
   const effectiveDate = "2026-01-07";
 
   return (
-    <div className="page-container">
+    <div className="doc-page">
       <header className="page-header">
         <div className="page-icon">📜</div>
-        <h1 className="page-title">Terms of Use</h1>
-        <p className="page-subtitle">이용약관 · Effective: {effectiveDate}</p>
+        <h1 className="page-title">이용약관</h1>
+        <p className="page-subtitle">Terms of Use · 시행일 {effectiveDate}</p>
       </header>
 
       <div className="content-card">
