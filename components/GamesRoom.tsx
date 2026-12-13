@@ -10,7 +10,7 @@ import styles from "./GamesRoom.module.css";
 
 // 방 그림 속 자리(머리 바로 위): [왼쪽 %, 위 %, 누를 수 있는 폭 %, 높이 %]. 그림(16:9) 기준이라 화면 크기가 달라도 어긋나지 않는다
 const SPOTS: Record<string, [number, number, number, number]> = {
-  hangul: [33.9, 28.6, 5, 6], hanja: [32.4, 42.6, 5, 6], japanese: [33.7, 55.6, 5, 6], travel: [79.4, 62.4, 7, 21], movie: [55.8, 63.4, 11, 13],
+  hangul: [33.9, 27.2, 5, 8], hanja: [32.4, 41.4, 5, 8], japanese: [33.7, 53.9, 5, 8], travel: [79.4, 62.4, 7, 21], movie: [55.8, 63.4, 11, 13],
   wax: [44, 48, 5.5, 8.5], gacha: [7.1, 47.4, 10.5, 30], color: [32.5, 69, 13, 22], rainbow: [16.3, 47.6, 7.5, 19],
 };
 // HomeOutro의 gameLinks가 돌려주는 순서와 같다
@@ -26,7 +26,9 @@ const EXTRA: Record<"en" | "ja", [string, string][]> = {
 };
 // 서랍 이야기가 있는 네 게임은 어느 언어에서든 그 서랍 페이지로 간다 (서랍 페이지는 한국어만 있다)
 const DRAWER: Record<string, string> = { hangul: "/games/hangulpop", wax: "/games/wakppop", gacha: "/games/gachapop", color: "/games/color-sense" };
-// 왁뿌볼 겉에 가는 금: 가끔 꿈틀댈 때 그 사이로 무지갯빛이 샌다
+// 책꽂이의 글자 친구: 큰 그림에 묻히면 흐려져서, 원래 캐릭터 그림을 같은 자리에 따로 얹는다. [왼쪽 %, 위 %, 폭 %, 높이 %]
+const FRIENDS: Record<string, number[]> = {"hangul": [30.892, 27.116, 5.43, 9.728], "hanja": [29.897, 41.569, 4.494, 8.052], "japanese": [31.115, 53.613, 4.813, 8.622]};
+// 왁뿌볼 겉에 가는 금: 가끔 떨릴 때만 그 사이로 무지갯빛이 살짝 비친다
 const CRACKS = ["M50 14 46 27 54 36 47 48 56 58 49 70 53 84", "M54 36 66 31 72 38", "M47 48 33 52 27 45", "M56 58 69 63 74 74", "M49 70 38 76"];
 const HINT = { ko: "방 안의 친구를 눌러 보세요.", en: "Tap a friend in the room.", ja: "部屋の友だちをタップしてね。" };
 const SWIPE = { ko: "옆으로 넘기면 방이 더 보여요.", en: "Swipe sideways to see more of the room.", ja: "横にスワイプすると部屋がもっと見えます。" };
@@ -59,6 +61,7 @@ export default function GamesRoom({ locale, links }: { locale: Locale; links: [s
           <Image src="/games-room/room.webp" alt="" fill priority sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={`${styles.lookBack} ${looking ? styles.on : ""}`} src="/games-room/look-back.webp" alt="" />
+          {Object.entries(FRIENDS).map(([name, [l, t, w, h]]) => <Image key={name} className={styles.friend} src={`/home/${name}.webp`} alt="" width={720} height={720} sizes="(max-aspect-ratio: 16/9) 36svh, 20vw" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }} />)}
           <div className={styles.ball} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/games-room/ball.webp" alt="" />

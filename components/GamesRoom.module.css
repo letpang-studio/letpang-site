@@ -4,20 +4,20 @@
 .scroller { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .scroller::-webkit-scrollbar { display: none; }
 .room { position: relative; height: max(56.25vw, calc(100svh - 70px)); aspect-ratio: 16 / 9; margin: 0 auto; container-type: size; }
-.room > img { object-fit: cover; }
+.room > img:first-child { object-fit: cover; }
 /* 소파의 두 친구가 돌아보는 조각: 큰 그림의 같은 자리에 겹친다 */
 .lookBack { position: absolute; left: 46.51%; top: 46.22%; width: 19.26%; height: 36.46%; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 .lookBack.on { opacity: 1; }
 
-/* 책상 위 왁뿌볼: 평소엔 가만히 있다가 가끔 꿈틀대고, 금 사이로 무지갯빛이 샌다 */
-.ball { position: absolute; left: 41.33%; top: 47.36%; width: 5.451%; height: 9.766%; pointer-events: none; }
-.ball::before { content: ""; position: absolute; inset: -28%; border-radius: 50%; background: conic-gradient(#ff8ac4, #ffe27a, #9dffbf, #7fd6ff, #c59bff, #ff8ac4); -webkit-mask: radial-gradient(circle, transparent 50%, #000 58%, transparent 72%); mask: radial-gradient(circle, transparent 50%, #000 58%, transparent 72%); filter: blur(.5cqw); mix-blend-mode: screen; opacity: 0; animation: aura 7s ease-in-out infinite; }
-.ball img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: radial-gradient(circle, #000 79%, transparent 83%); mask: radial-gradient(circle, #000 79%, transparent 83%); animation: squirm 7s ease-in-out infinite; }
-.ball svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; mix-blend-mode: screen; animation: seep 7s ease-in-out infinite, squirm 7s ease-in-out infinite; }
-.ball path { fill: none; stroke: url(#room-rainbow); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px #ff9be0) drop-shadow(0 0 7px #8fd8ff); }
-@keyframes squirm { 0%, 58%, 92%, 100% { transform: none; } 63% { transform: rotate(-5deg) scale(1.03); } 68% { transform: rotate(4deg) scale(1.05, .98); } 73% { transform: rotate(-3deg) scale(.99, 1.05); } 79% { transform: rotate(3deg) scale(1.04); } 85% { transform: rotate(-1deg) scale(1.01); } }
-@keyframes seep { 0%, 56%, 100% { opacity: 0; } 66%, 82% { opacity: 1; } 74% { opacity: .7; } }
-@keyframes aura { 0%, 56%, 100% { opacity: 0; transform: scale(.9); } 70%, 82% { opacity: .9; transform: scale(1.08) rotate(40deg); } }
+.room > img.friend { position: absolute; object-fit: contain; filter: sepia(.2) saturate(1.12) brightness(.97); pointer-events: none; }
+/* 책상 위 왁뿌볼: 평소엔 가만히 있다가 가끔 진동이 오듯 아주 조금 떨리고, 그때만 금 사이로 무지갯빛이 살짝 비친다.
+   아래쪽은 가려서 접시는 함께 움직이지 않는다 */
+.ball { position: absolute; left: 41.33%; top: 47.36%; width: 5.451%; height: 9.766%; pointer-events: none; -webkit-mask: linear-gradient(#000 72%, transparent 80%); mask: linear-gradient(#000 72%, transparent 80%); }
+.ball img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: radial-gradient(circle, #000 78%, transparent 81%); mask: radial-gradient(circle, #000 78%, transparent 81%); animation: buzz 8s linear infinite; }
+.ball svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; mix-blend-mode: screen; animation: seep 8s ease-in-out infinite, buzz 8s linear infinite; }
+.ball path { fill: none; stroke: url(#room-rainbow); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px #ff9be0); }
+@keyframes buzz { 0%, 70%, 88%, 100% { transform: none; } 72%, 76%, 80%, 84% { transform: translate(-.6%, .2%) rotate(-.5deg); } 74%, 78%, 82%, 86% { transform: translate(.6%, -.2%) rotate(.5deg); } }
+@keyframes seep { 0%, 70%, 90%, 100% { opacity: 0; } 76%, 84% { opacity: .55; } }
 
 .spot { position: absolute; translate: -50% -100%; display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 10px 10px 2px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 /* 이름표 아래의 물건이나 친구 그림도 함께 눌린다 */
@@ -37,4 +37,4 @@
   .room { height: max(56.25vw, calc(100svh - 64px)); }
   .spot span { font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .spot i, .ball img, .ball svg, .ball::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spot i, .ball img, .ball svg { animation: none; } }
