@@ -2,6 +2,7 @@
 /* 장면 조각은 % 위치에 정확히 얹어야 해서 next/image 대신 그냥 img를 쓴다 */
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
+import { DrawerPicker } from "./MemoryDrawers";
 import { SITE } from "@/lib/site";
 import "./WakppopDrawer.css";
 
@@ -16,6 +17,7 @@ const game = SITE.games.wakppop;
 
 export default function WakppopDrawer() {
   const root = useRef<HTMLDivElement>(null);
+  const back = useRef(() => {});
 
   useEffect(() => {
     const r = root.current;
@@ -135,7 +137,7 @@ export default function WakppopDrawer() {
       const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo(0, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); else settle(); };
       requestAnimationFrame(step);
     });
-    // 다른 서랍: 열린 서랍이 도로 닫힌다. 아직 다음 서랍이 없으니 한마디 남기고 이 서랍을 다시 연다
+    // 다른 서랍: 열린 서랍이 도로 닫히고, 닫힌 책상 위에 서랍 고르기 판이 뜬다(가챠팝 서랍 페이지와 같다)
     on($("toDrawer"), "click", () => {
       m.classList.remove("ask"); m.classList.add("dark");
       timers.forEach(clearTimeout); timers = [];
@@ -144,11 +146,9 @@ export default function WakppopDrawer() {
         m.classList.remove("scene", "playing", "dark"); m.classList.add("closing"); film.currentTime = 0;
       }, 450);
     });
-    on(closeFilm, "ended", () => {
-      m.classList.add("soon-on");
-      later(() => m.classList.remove("soon-on"), 2600);
-      later(() => { m.classList.remove("closing"); busy = false; dive(); }, 3600);
-    });
+    on(closeFilm, "ended", () => m.classList.add("pick"));
+    // 이 서랍 다시 열기: 고르기 판을 닫고 서랍을 다시 연다
+    back.current = () => { m.classList.remove("pick", "closing"); busy = false; dive(); };
     // 세계관 페이지의 서랍에서 왔으면 1편은 이미 본 것: 서랍부터 연다
     // 세계관 페이지에서 소리를 켜 두었으면 여기서도 켠 채로 시작한다(서랍을 누른 손길이 있어 소리 재생이 허락된다)
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
@@ -233,11 +233,11 @@ export default function WakppopDrawer() {
         <p className="top">두 번째 기억</p>
         <p className="note">놀이공원 다녀온 날, 주머니에 있었어.</p>
         <div className="night" aria-hidden="true" />
-        <p className="soon">다음 서랍은 곧 열려요.</p>
         <div className="choice" role="group" aria-label="다음으로">
           <button type="button" id="wpd-toDrawer">다른 서랍 열어 보기</button>
           <button type="button" id="wpd-toClues">서랍 속 단서 찾기</button>
         </div>
+        <DrawerPicker current={2} onBack={() => back.current()} />
         <audio id="wpd-doorSound" src={`${P}drawer-sound.mp3`} preload="auto" />
         <p className="links"><a href="#wpd-about">왁뿌팝</a><span aria-hidden="true">·</span>{store}</p>
         <div className="bar">
@@ -277,7 +277,7 @@ export default function WakppopDrawer() {
           <p className="fine">무료 · 광고와 선택형 인앱 구매가 있어요</p>
         </div>
         <div className="outside">
-          <h2>서랍 밖에서</h2>
+          <h2>게임 소개</h2>
           <p>왁뿌팝은 왁뿌볼(왁스볼)을 깨고, 말랑이를 누르고, 슬라임을 늘리고, 키캡 소리를 듣는 ASMR 장난감 게임이에요. 미니게임도 함께 들어 있어요. iPhone과 Android에서 무료로 받을 수 있어요.</p>
         </div>
       </section>

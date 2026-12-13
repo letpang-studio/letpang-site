@@ -1,0 +1,47 @@
+import type React from "react";
+import Link from "next/link";
+import styles from "./MemoryDrawers.module.css";
+
+/**
+ * 기억의 서랍 줄. 세계관 페이지와 서랍 페이지(왁뿌팝·가챠팝)가 같은 줄을 쓴다.
+ * 일곱 칸 가운데 열린 서랍은 빛나고 누르면 그 기억으로 간다. 지금 보고 있는 서랍은 고리로 표시한다.
+ * 서랍 페이지는 한국어만 있어서, open이 false면(다른 언어) 첫 서랍만 빛난다.
+ */
+const DRAWERS = [
+  { href: "/about", tag: "첫 기억", label: "첫 번째 서랍, 첫 번째 기억" },
+  { href: "/games/wakppop?from=about", tag: "왁뿌팝", label: "두 번째 서랍, 왁뿌팝" },
+  { href: "/games/gachapop", tag: "가챠팝", label: "세 번째 서랍, 가챠팝" },
+];
+const TOTAL = 7;
+
+export default function MemoryDrawers({ current, open = true, awake = true, onCurrent }: { current: number; open?: boolean; awake?: boolean; onCurrent?: () => void }) {
+  const lit = open ? DRAWERS : DRAWERS.slice(0, 1);
+  return (
+    <div className={`${styles.drawers} ${awake ? styles.awake : ""}`}>
+      {lit.map((d, i) => {
+        const n = i + 1, here = n === current;
+        const inner = <span className={styles.tag} aria-hidden="true">{d.tag}</span>;
+        if (here) return onCurrent
+          ? <button key={n} type="button" className={`${styles.lit} ${styles.here}`} onClick={onCurrent} aria-current="page" aria-label={`${d.label} (지금 보는 서랍)`}>{inner}</button>
+          : <i key={n} className={`${styles.lit} ${styles.here}`} aria-hidden="true">{open && inner}</i>;
+        return <Link key={n} className={`${styles.lit} ${styles.open}`} style={{ "--d": `${2.2 + 1.6 * i}s` } as React.CSSProperties} href={d.href} aria-label={d.label}>{inner}</Link>;
+      })}
+      {Array.from({ length: TOTAL - lit.length }, (_, i) => <i key={`c${i}`} aria-hidden="true" />)}
+    </div>
+  );
+}
+
+/**
+ * 서랍 페이지에서 "다른 서랍 열어 보기"를 누르면, 서랍이 닫힌 책상 위에 이 판이 뜬다(왁뿌팝·가챠팝이 똑같이 쓴다).
+ * 부모 장면(.wpd-m, .gpd-m)에 pick 클래스가 붙으면 보인다. 지금 서랍을 누르거나 "이 서랍 다시 열기"를 누르면 onBack.
+ */
+export function DrawerPicker({ current, onBack }: { current: number; onBack: () => void }) {
+  return (
+    <div className={styles.picker} role="dialog" aria-label="서랍 고르기">
+      <p className={styles.ask}>어느 서랍을 열어 볼까요?</p>
+      <MemoryDrawers current={current} onCurrent={onBack} />
+      <p className={styles.soon}>나머지 서랍은 곧 열려요.</p>
+      <button type="button" className={styles.back} onClick={onBack}>이 서랍 다시 열기</button>
+    </div>
+  );
+}

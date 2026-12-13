@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import type { GamePage } from "@/lib/gamePages";
+import { DrawerPicker } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 
 /**
@@ -14,12 +15,13 @@ const P = "/gachapop-drawer/";
 
 export default function GachapopDrawer({ page }: { page: GamePage }) {
   const root = useRef<HTMLDivElement>(null);
+  const back = useRef(() => {});
 
   useEffect(() => {
     const r = root.current;
     if (!r) return;
     const $ = <T extends HTMLElement>(id: string) => r.querySelector<T>(`#gpd-${id}`)!;
-    const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"),
+    const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"), closeFilm = $<HTMLVideoElement>("closeFilm"),
       capsule = $<HTMLButtonElement>("capsule"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again"),
       about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper");
     let timers: number[] = [], muted = true, busy = false, alive = true;
@@ -43,7 +45,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     const start = () => {
       timers.forEach(clearTimeout); timers = []; busy = false;
       window.scrollTo(0, 0); m.className = "gpd-m";
-      for (const v of [film, night, day]) { v.pause(); v.currentTime = 0; }
+      for (const v of [film, night, day, closeFilm]) { v.pause(); v.currentTime = 0; }
       play(day);
     };
     const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
@@ -70,11 +72,18 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo(0, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); else settle(); };
       requestAnimationFrame(step);
     });
-    // 다른 서랍: 아직 다음 서랍이 없으니 불을 낮추고 한마디 남긴 뒤 캡슐 장면으로 돌아온다
+    // 다른 서랍: 장면이 어두워지고 책상 서랍이 닫힌 뒤, 서랍 고르기 판이 뜬다(왁뿌팝 서랍 페이지와 같다)
     on($("toDrawer"), "click", () => {
-      m.classList.remove("ask"); m.classList.add("dark", "soon-on");
-      later(() => { settle(); m.classList.remove("dark", "soon-on"); }, 3200);
+      m.classList.remove("ask"); m.classList.add("dark");
+      timers.forEach(clearTimeout); timers = [];
+      later(() => {
+        closeFilm.currentTime = 0; closeFilm.play().catch(() => m.classList.add("pick"));
+        settle(); m.classList.remove("scene", "dark"); m.classList.add("closing");
+      }, 450);
     });
+    on(closeFilm, "ended", () => m.classList.add("pick"));
+    // 이 서랍 다시 열기: 고르기 판을 닫고, 빛이 번지며 캡슐 장면으로 돌아온다
+    back.current = () => { m.classList.remove("pick", "closing"); busy = false; arrive(); };
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
     play(day);
 
@@ -89,23 +98,46 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       capsule: "빈 캡슐. 하나는 아직 어딘가에.",
       dent: "동그랗게 눌린 자리. 뭐가 있었을까.",
     };
-    const glow = (kind: string, k: number) => {
+    // 물건마다 어울리는 움직임. 오려 낸 물건 밑에는 원래 그림이 있어서, 움직이는 동안 조금 커진 채로 원래 모양을 덮는다
+    type Kind = "clock" | "fur" | "star" | "puppy" | "ball" | "capsule" | "dent";
+    const moves: Record<Kind, (k: number) => Keyframe[]> = {
+      // 시계: 자명종처럼 따르릉 떤다(살짝일 때는 째깍 한 번)
+      clock: (k) => (k > 1 ? [0, -4, 4, -4, 3.5, -3, 2.5, -1.5, 0] : [0, -1.2, 1, 0]).map((r) => ({ transform: `scale(${1 + .03 * Math.min(k, 1.2)}) rotate(${r * Math.min(k, 1)}deg)` })),
+      // 털 뭉치: 숨 쉬듯 부풀었다 가라앉는다
+      fur: (k) => [{ transform: "none", filter: "none" }, { transform: `scale(${1 + .07 * k}, ${1 + .05 * k})`, filter: `brightness(${1 + .08 * k})`, offset: .4 }, { transform: `scale(${1 + .02 * k})`, offset: .75 }, { transform: "none", filter: "none" }],
+      // 별: 반짝이며 살짝 돈다
+      star: (k) => [{ transform: "none", filter: "none" }, { transform: `scale(${1 + .1 * k}) rotate(${-10 * k}deg)`, filter: `brightness(${1 + .25 * k}) drop-shadow(0 0 ${8 * k}px rgba(255,170,80,.9))`, offset: .35 }, { transform: `scale(${1 + .04 * k}) rotate(${6 * k}deg)`, offset: .7 }, { transform: "none", filter: "none" }],
+      // 푸딩 강아지: 푸딩처럼 말랑 출렁인다(아래가 붙어 있다)
+      puppy: (k) => [[1, 1], [1 + .07 * k, 1], [1, 1 + .06 * k], [1 + .035 * k, 1 + .01 * k], [1, 1 + .02 * k], [1, 1]].map(([x, y]) => ({ transform: `scale(${x}, ${y})` })),
+      // 금 간 볼: 별이 반짝일 때 움찔 떤다(왁뿌팝 서랍과 같다)
+      ball: (k) => [[0, 0], [.03, 1.2], [.035, -1], [.03, .7], [.025, -.3], [0, 0]].map(([g, rot]) => ({ transform: `scale(${1 + g * Math.min(k, 1.5)}) rotate(${rot * k}deg)` })),
+      // 빈 캡슐: 바닥을 축으로 데구르 흔들린다
+      capsule: (k) => [0, -6, 4.5, -2.5, 1, 0].map((r) => ({ transform: `scale(1.03) rotate(${r * k}deg)` })),
+      dent: () => [{ opacity: 1 }, { opacity: 1 }],
+    };
+    const time: Record<Kind, number> = { clock: 700, fur: 1400, star: 1100, puppy: 900, ball: 520, capsule: 1200, dent: 1 };
+    const glow = (kind: Kind, k: number) => {
       if (still) return;
-      about.querySelectorAll<HTMLElement>(`.clue.${kind} i`).forEach((el) =>
-        el.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" }));
+      about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => {
+        const t = kind === "clock" && k <= 1 ? 400 : time[kind];
+        el.animate(moves[kind](k), { duration: t * (k > 1 ? 1.15 : 1), easing: "ease-in-out" });
+        el.querySelector("i")?.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
+      });
     };
     let hush = 0;
     about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
-      const kind = b.dataset.kind!;
-      glow(kind, 1.6);
+      const kind = b.dataset.kind as Kind;
+      glow(kind, 1.8);
       whisper.textContent = words[kind]; whisper.classList.add("show");
       clearTimeout(hush); hush = window.setTimeout(() => whisper.classList.remove("show"), 3800);
     }));
-    const every = (kind: string, first: number, gap: number) => {
-      const go = () => { if (!alive) return; glow(kind, .8); loops.push(window.setTimeout(go, gap + Math.random() * 1500)); };
+    const every = (kind: Kind, k: number, first: number, gap: number) => {
+      const go = () => { if (!alive) return; glow(kind, k); loops.push(window.setTimeout(go, gap + Math.random() * 1500)); };
       loops.push(window.setTimeout(go, first));
     };
-    every("star", 1500, 6500); every("clock", 4200, 7000); every("fur", 9000, 13000); every("capsule", 14000, 15000);
+    // 저절로: 별과 시계는 자주, 강아지와 털은 가끔, 볼과 캡슐은 드물게
+    every("star", .8, 1500, 6500); every("clock", .6, 4200, 7000); every("puppy", .6, 7000, 11000);
+    every("fur", .7, 9500, 13000); every("ball", .8, 12000, 14000); every("capsule", .5, 16000, 17000);
     // 2시 22분이면 시계가 계속 밝다
     const tick = () => { const d = new Date(); about.classList.toggle("now", d.getHours() % 12 === 2 && d.getMinutes() === 22); };
     tick(); const clock = window.setInterval(tick, 20000);
@@ -113,7 +145,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     return () => {
       alive = false; ac.abort();
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
-      for (const v of [day, night, film]) v.pause();
+      for (const v of [day, night, film, closeFilm]) v.pause();
     };
   }, []);
 
@@ -129,6 +161,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       <section className="gpd-m" id="gpd-m" aria-label="가챠팝 서랍">
         <video className="day" id="gpd-day" src={`${P}day.mp4`} poster={`${P}day-poster.jpg`} muted playsInline preload="auto" />
         <video className="night" id="gpd-night" src={`${P}night.mp4`} muted playsInline preload="auto" />
+        <video className="close" id="gpd-closeFilm" src="/wakppop-drawer/drawer-close.mp4" muted playsInline preload="none" />
         <div className="blur" aria-hidden="true" />
         <div className="box">
           <img className="plate" src={`${P}plate.jpg`} alt="" />
@@ -139,11 +172,11 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
         <p className="top">세 번째 기억</p>
         <p className="note">아직, 접혀 있어요.</p>
         <div className="dim" aria-hidden="true" />
-        <p className="soon">다음 서랍은 곧 열려요.</p>
         <div className="choice" role="group" aria-label="다음으로">
           <button type="button" id="gpd-toDrawer">다른 서랍 열어 보기</button>
           <button type="button" id="gpd-toClues">서랍 속 단서 찾기</button>
         </div>
+        <DrawerPicker current={3} onBack={() => back.current()} />
         <p className="links"><a href="#gpd-about">가챠팝</a><span aria-hidden="true">·</span>{store}</p>
         <div className="bar">
           <button type="button" id="gpd-sound">소리 켜기</button>
@@ -159,22 +192,22 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
               <img src={`${P}shelf-wide.webp`} alt="밤에 열린 서랍. 벨벳 칸마다 시계, 털 뭉치, 별, 푸딩 강아지, 금 간 볼, 빈 캡슐이 놓여 있고, 가운데 한 칸은 비어 있다" loading="lazy" />
             </picture>
             <div className="clues w">
-              <Clue kind="clock" label="시계" box="30 13 9 17" />
-              <Clue kind="fur" label="회색 털" box="43.5 15 12 14" />
-              <Clue kind="star" label="주황 별" box="61.5 15 7.5 12" />
-              <Clue kind="puppy" label="푸딩 강아지" box="29 37 11 21" />
+              <Clue kind="clock" label="시계" box="30 13 9 17" src="w-clock.webp" />
+              <Clue kind="fur" label="회색 털" box="43.5 15 12 14" src="w-fur.webp" />
+              <Clue kind="star" label="주황 별" box="61.5 15 7.5 12" src="w-star.webp" />
+              <Clue kind="puppy" label="푸딩 강아지" box="29 37 11 21" src="w-puppy.webp" />
               <Clue kind="dent" label="빈 칸" box="45 40 11 18" />
-              <Clue kind="ball" label="금 간 볼" box="59.5 38 11 19" />
-              <Clue kind="capsule" label="빈 캡슐" box="59 65 14 19" />
+              <Clue kind="ball" label="금 간 볼" box="59.5 38 11 19" src="w-ball.webp" />
+              <Clue kind="capsule" label="빈 캡슐" box="59 65 14 19" src="w-capsule.webp" />
             </div>
             <div className="clues t">
-              <Clue kind="clock" label="시계" box="12.5 17 15.5 16.5" />
-              <Clue kind="fur" label="회색 털" box="37.5 21 23 11.5" />
-              <Clue kind="star" label="주황 별" box="73.5 21.5 12 9.5" />
-              <Clue kind="puppy" label="푸딩 강아지" box="10.5 39 18.5 17.5" />
+              <Clue kind="clock" label="시계" box="12.5 17 15.5 16.5" src="t-clock.webp" />
+              <Clue kind="fur" label="회색 털" box="37.5 21 23 11.5" src="t-fur.webp" />
+              <Clue kind="star" label="주황 별" box="73.5 21.5 12 9.5" src="t-star.webp" />
+              <Clue kind="puppy" label="푸딩 강아지" box="10.5 39 18.5 17.5" src="t-puppy.webp" />
               <Clue kind="dent" label="빈 칸" box="41.5 41.5 17 15" />
-              <Clue kind="ball" label="금 간 볼" box="69 40.5 20 15" />
-              <Clue kind="capsule" label="빈 캡슐" box="67.5 62.5 25 15" />
+              <Clue kind="ball" label="금 간 볼" box="69 40.5 20 15" src="t-ball.webp" />
+              <Clue kind="capsule" label="빈 캡슐" box="67.5 62.5 25 15" src="t-capsule.webp" />
             </div>
           </div>
         </div>
@@ -186,7 +219,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
           <p className="fine">{page.fineprint}</p>
         </div>
         <div className="outside">
-          <h2>서랍 밖에서</h2>
+          <h2>게임 소개</h2>
           <p>가챠팝은 캡슐 뽑기로 30개 시리즈 360종의 친구를 모으고, 겹친 친구를 반짝이로 합성해 도감 720종을 채우는 수집 게임이에요. 머지 주문, 스티커북, 피규어 진열장 꾸미기도 함께 들어 있어요. iPhone과 Android에서 무료로 받을 수 있어요.</p>
         </div>
       </section>
@@ -194,10 +227,11 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
   );
 }
 
-function Clue({ kind, label, box }: { kind: string; label: string; box: string }) {
+function Clue({ kind, label, box, src }: { kind: string; label: string; box: string; src?: string }) {
   const [left, top, width, height] = box.split(" ");
   return (
     <button type="button" className={`clue ${kind}`} data-kind={kind} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }} aria-label={label}>
+      {src && <img src={P + src} alt="" draggable={false} />}
       <i />
     </button>
   );

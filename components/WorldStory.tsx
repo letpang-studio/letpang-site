@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FaVolumeHigh, FaVolumeXmark } from "react-icons/fa6";
 import type { Locale } from "@/lib/home-copy";
+import MemoryDrawers from "./MemoryDrawers";
 import styles from "./WorldStory.module.css";
 
 /** 세계관: 화면을 채우는 영상 하나. 끝나면 한마디와, 아직 닫혀 있는 서랍들이 남는다 */
@@ -39,14 +40,10 @@ export default function WorldStory({ locale }: { locale: Locale }) {
       <button type="button" className={styles.sound} onClick={toggleSound} aria-label={muted ? c.soundOn : c.soundOff}>{muted ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}</button>
       <div className={styles.after}>
         <h1>{c.line}</h1>
-        <div className={styles.drawers}>
-          <i className={styles.lit} aria-hidden="true" />
-          {/* 둘째 서랍: 왁뿌팝. 한국어 서랍 페이지만 있어서 한국어에서만 열린다. 1편은 방금 봤으니 서랍부터 */}
-          {locale === "ko" ? <Link className={`${styles.lit} ${styles.open}`} href="/games/wakppop?from=about" aria-label="둘째 서랍, 왁뿌팝"><span className={styles.tag} aria-hidden="true">왁뿌팝</span></Link> : <i aria-hidden="true" />}
-          <i aria-hidden="true" /><i aria-hidden="true" />
-        </div>
+        {/* 기억의 서랍 줄: 열린 서랍(첫 기억·왁뿌팝·가챠팝)을 누르면 그 기억으로 간다. 서랍 페이지는 한국어만 있다 */}
+        <div className={styles.row}><MemoryDrawers current={1} open={locale === "ko"} awake={ended} /></div>
         {/* 한국어는 둘째 서랍이 열려 있으니, 그 서랍으로 가는 한 줄. 다른 언어는 아직 "곧 열려요" */}
-        {locale === "ko" ? <p><Link className={styles.nextLink} href="/games/wakppop?from=about">두 번째 서랍이 열려 있어요 →</Link></p> : <p>{c.next}</p>}
+        {locale === "ko" ? <p><Link className={styles.nextLink} href="/games/wakppop?from=about">서랍 세 개가 열려 있어요. 두 번째 서랍부터 →</Link></p> : <p>{c.next}</p>}
       </div>
     </article>
   );
