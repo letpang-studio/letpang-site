@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./MemoryDrawers.module.css";
 
 /**
- * 기억의 서랍 줄. 세계관 페이지와 서랍 페이지(왁뿌팝·가챠팝·한글팝·컬러냥·약속한 밤)가 같은 줄을 쓴다.
+ * 기억의 서랍 줄. 세계관 페이지와 서랍 페이지(왁뿌팝·가챠팝·한글팝·컬러냥·약속한 밤·다시 만나)가 같은 줄을 쓴다.
  * 일곱 칸 가운데 열린 서랍은 빛나고 누르면 그 기억으로 간다. 지금 보고 있는 서랍은 고리로 표시한다.
  * 서랍 위 이름은 앱 이름이 아니라 서랍 제목(세계관 설정서 8-3). 앱 이름은 읽어 주는 이름에만 둔다.
  * 서랍 페이지는 한국어만 있어서, open이 false면(다른 언어) 첫 서랍만 빛난다.
@@ -15,6 +15,7 @@ const DRAWERS = [
   { href: "/games/hangulpop", tag: "한 글자", label: "네 번째 서랍, 한 글자 (한글팝)" },
   { href: "/games/color-sense", tag: "고양이", label: "다섯 번째 서랍, 고양이 (컬러냥)" },
   { href: "/about/promise", tag: "약속한 밤", label: "여섯 번째 서랍, 약속한 밤" },
+  { href: "/about/reunion", tag: "다시 만나", label: "일곱 번째 서랍, 다시 만나" },
 ];
 const TOTAL = 7;
 
@@ -44,7 +45,6 @@ export function DrawerPicker({ current, onBack }: { current: number; onBack: () 
     <div className={styles.picker} role="dialog" aria-label="서랍 고르기">
       <p className={styles.ask}>어느 서랍을 열어 볼까요?</p>
       <MemoryDrawers current={current} onCurrent={onBack} />
-      <p className={styles.soon}>나머지 서랍은 곧 열려요.</p>
       <button type="button" className={styles.back} onClick={onBack}>이 서랍 다시 열기</button>
     </div>
   );
