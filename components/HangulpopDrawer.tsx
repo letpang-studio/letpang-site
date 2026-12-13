@@ -11,7 +11,7 @@ import "./HangulpopDrawer.css";
  * 한글팝 소개(한국어). 책상 서랍이 열리는 영상 → 네 번째 기억: 책꽂이 영상(글자 친구 셋이 책에서 나온다) → 창턱 영상(쪽지의 한 글자를 고쳐 쓴다)
  * → 창턱 위 쪽지 장면. 쪽지를 누르면 고쳐 쓰는 영상을 다시 본다. 끝나면 "다른 서랍 / 단서 찾기" 두 갈래.
  * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따르고, 이 서랍만 다른 것은 HangulpopDrawer.css에 둔다.
- * 장면 그림은 창턱 영상의 마지막 장면이다. 서랍 속 진열장(단서)은 그림이 준비되면 넣는다.
+ * 장면 그림은 창턱 영상의 마지막 장면이다. 아래는 서랍 속 진열장과 단서(물건을 오려 내지 않아 빛만 반짝인다).
  */
 const P = "/hangulpop-drawer/";
 
@@ -25,7 +25,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
     const $ = <T extends HTMLElement>(id: string) => r.querySelector<T>(`#gpd-${id}`)!;
     const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"), closeFilm = $<HTMLVideoElement>("closeFilm"), open = $<HTMLVideoElement>("open"), openSound = $<HTMLAudioElement>("openSound"),
       capsule = $<HTMLButtonElement>("capsule"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again"),
-      about = $<HTMLElement>("about");
+      about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper");
     let timers: number[] = [], muted = true, busy = false, alive = true;
     const later = (f: () => void, ms: number) => { timers.push(window.setTimeout(f, ms)); };
     const ac = new AbortController();
@@ -103,9 +103,41 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
     begin();
 
+    // 서랍 속 단서: 손이 닿으면 그 자리가 잠깐 밝아지고 한마디만 남긴다. 가끔은 저절로 반짝인다(물건은 움직이지 않는다)
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const words: Record<string, string> = {
+      clock: "2시 22분. 그 밤에도 이 시각이었어.",
+      fur: "회색 털. 책 사이에 끼어 있었어.",
+      star: "주황 별. 어디서 봤더라.",
+      pencil: "몽당연필. 누가 이렇게 오래 썼을까.",
+      dent: "동그랗게 눌린 자리. 뭐가 있었을까.",
+      hat: "글자 모자. 책에서 떨어졌나 봐.",
+      eraser: "지우개 가루. 딱 한 글자만큼.",
+    };
+    const glow = (kind: string, k: number) => {
+      if (still) return;
+      about.querySelectorAll<HTMLElement>(`.clue.${kind} i`).forEach((el) => el.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" }));
+    };
+    let hush = 0;
+    about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
+      const kind = b.dataset.kind!;
+      glow(kind, 1.8);
+      whisper.textContent = words[kind]; whisper.classList.add("show");
+      clearTimeout(hush); hush = window.setTimeout(() => whisper.classList.remove("show"), 3800);
+    }));
+    const loops: number[] = [];
+    const every = (kind: string, k: number, first: number, gap: number) => {
+      const go = () => { if (!alive) return; glow(kind, k); loops.push(window.setTimeout(go, gap + Math.random() * 1500)); };
+      loops.push(window.setTimeout(go, first));
+    };
+    every("star", .9, 1500, 6500); every("clock", .7, 4200, 7000); every("hat", .7, 7000, 11000); every("eraser", .6, 10000, 13000);
+    // 2시 22분이면 시계가 계속 밝다
+    const tick = () => { const d = new Date(); about.classList.toggle("now", d.getHours() % 12 === 2 && d.getMinutes() === 22); };
+    tick(); const clock = window.setInterval(tick, 20000);
+
     return () => {
       alive = false; ac.abort();
-      timers.forEach(clearTimeout);
+      timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
       for (const v of [open, openSound, day, night, film, closeFilm]) v.pause();
     };
   }, []);
@@ -148,9 +180,36 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
       </section>
 
       <section className="about" id="gpd-about" aria-labelledby="gpd-about-title">
+        <div className="stage">
+          <div className="frame">
+            <picture>
+              <source media="(max-aspect-ratio: 4/5)" srcSet={`${P}shelf-tall.webp`} />
+              <img src={`${P}shelf-wide.webp`} alt="밤에 열린 서랍. 벨벳 칸마다 시계, 털 뭉치, 별, 몽당연필, 글자 모자, 지우개가 놓여 있고, 가운데 한 칸은 비어 있다" loading="lazy" />
+            </picture>
+            <div className="clues w">
+              <Clue kind="clock" label="시계" box="30 13 9.5 18" />
+              <Clue kind="fur" label="회색 털" box="43 15.5 13 14" />
+              <Clue kind="star" label="주황 별" box="61.5 14.5 8 14" />
+              <Clue kind="pencil" label="몽당연필" box="29.5 38 10 20" />
+              <Clue kind="dent" label="빈 칸" box="45 39 10.5 20" />
+              <Clue kind="hat" label="글자 모자" box="59.5 38 11.5 18" />
+              <Clue kind="eraser" label="지우개 가루" box="60 65 10 16" />
+            </div>
+            <div className="clues t">
+              <Clue kind="clock" label="시계" box="13.5 17.5 16.5 16.5" />
+              <Clue kind="fur" label="회색 털" box="37 22.5 24.5 11" />
+              <Clue kind="star" label="주황 별" box="71.5 22 12.5 10" />
+              <Clue kind="pencil" label="몽당연필" box="13.5 41 16.5 15.5" />
+              <Clue kind="dent" label="빈 칸" box="41 42 18 14.5" />
+              <Clue kind="hat" label="글자 모자" box="67.5 41 20 14" />
+              <Clue kind="eraser" label="지우개 가루" box="68 61.5 18.5 13.5" />
+            </div>
+          </div>
+        </div>
         <div className="copy">
           <h1 id="gpd-about-title">한글팝</h1>
           <p className="hint">한글팝 어딘가에, 이 서랍의 이야기가 숨어 있어요.</p>
+          <p className="whisper" id="gpd-whisper" aria-live="polite" />
           <div className="stores">{store}</div>
           <p className="fine">{page.fineprint}</p>
         </div>
@@ -160,5 +219,14 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
         </div>
       </section>
     </div>
+  );
+}
+
+function Clue({ kind, label, box }: { kind: string; label: string; box: string }) {
+  const [left, top, width, height] = box.split(" ");
+  return (
+    <button type="button" className={`clue ${kind}`} data-kind={kind} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }} aria-label={label}>
+      <i />
+    </button>
   );
 }
