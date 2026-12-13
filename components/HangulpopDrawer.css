@@ -4,3 +4,7 @@
 .gpd.hpd .blur{background-image:url(/hangulpop-drawer/plate.jpg)}
 /* 쪽지 자리 */
 .gpd.hpd .capsule{left:30%;top:60%;width:44%;height:30%}
+/* 움직이는 조각: 모자는 바닥에 닿은 쪽이 축이다 */
+.gpd.hpd .clue.hat>img{transform-origin:55% 88%}
+/* 지우개 가루: 평소엔 안 보이고, 지우개가 떨 때만 튀어 오른다 */
+.gpd.hpd .clue.eraser b{position:absolute;left:46%;top:58%;width:5%;aspect-ratio:1;border-radius:30%;background:#d9627f;opacity:0;pointer-events:none}

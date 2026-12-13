@@ -11,7 +11,7 @@ import "./HangulpopDrawer.css";
  * 한글팝 소개(한국어). 책상 서랍이 열리는 영상 → 네 번째 기억: 책꽂이 영상(글자 친구 셋이 책에서 나온다) → 창턱 영상(쪽지의 한 글자를 고쳐 쓴다)
  * → 창턱 위 쪽지 장면. 쪽지를 누르면 고쳐 쓰는 영상을 다시 본다. 끝나면 "다른 서랍 / 단서 찾기" 두 갈래.
  * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따르고, 이 서랍만 다른 것은 HangulpopDrawer.css에 둔다.
- * 장면 그림은 창턱 영상의 마지막 장면이다. 아래는 서랍 속 진열장과 단서(물건을 오려 내지 않아 빛만 반짝인다).
+ * 장면 그림은 창턱 영상의 마지막 장면이다. 아래는 서랍 속 진열장과 단서.
  */
 const P = "/hangulpop-drawer/";
 
@@ -103,7 +103,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
     begin();
 
-    // 서랍 속 단서: 손이 닿으면 그 자리가 잠깐 밝아지고 한마디만 남긴다. 가끔은 저절로 반짝인다(물건은 움직이지 않는다)
+    // 서랍 속 단서: 손이 닿으면 그 자리가 잠깐 밝아지고 한마디만 남긴다. 가끔은 저절로 반짝인다
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const words: Record<string, string> = {
       clock: "2시 22분. 그 밤에도 이 시각이었어.",
@@ -114,9 +114,24 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
       hat: "글자 모자. 책에서 떨어졌나 봐.",
       eraser: "지우개 가루. 딱 한 글자만큼.",
     };
+    // 새로 나온 물건 셋은 오려 낸 조각이라 움직인다(바탕 그림에서는 지워 두었다). 나머지는 빛만 반짝인다
+    const moves: Record<string, (k: number) => Keyframe[]> = {
+      // 몽당연필: 옆으로 데구르르 조금 굴렀다가 제자리로 돌아온다
+      pencil: (k) => [[0, 0, 0], [7, 5, 4], [9, 6.5, 5], [3, 2, 1.5], [-1.5, -1, -1], [0, 0, 0]].map(([x, y, r]) => ({ transform: `translate(${x * k}%, ${y * k}%) rotate(${r * k}deg)` })),
+      // 글자 모자: 바닥에 닿은 쪽을 축으로 오뚝이처럼 흔들린다
+      hat: (k) => [0, -9, 7, -5, 3, -1.5, 0].map((r) => ({ transform: `rotate(${r * k}deg)` })),
+      // 지우개: 지우듯 부르르 떤다
+      eraser: (k) => [[0, 0], [-3, 1], [3, -1.5], [-3, 1.5], [2.5, -1], [-2, 1], [1, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x * k}%, ${y * k}%)` })),
+    };
+    const time: Record<string, number> = { pencil: 1300, hat: 1500, eraser: 600 };
     const glow = (kind: string, k: number) => {
       if (still) return;
-      about.querySelectorAll<HTMLElement>(`.clue.${kind} i`).forEach((el) => el.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" }));
+      about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => {
+        if (moves[kind]) el.querySelector("img")?.animate(moves[kind](Math.min(k, 1.5)), { duration: time[kind], easing: "ease-in-out" });
+        // 지우개 가루가 톡톡 튀어 오른다
+        el.querySelectorAll<HTMLElement>("b").forEach((c, n) => c.animate([{ opacity: 0, translate: "0 0" }, { opacity: 1, translate: `${(n - 1) * 60 * k}% ${-320 * k}%`, offset: .4, easing: "ease-in" }, { opacity: 0, translate: `${(n - 1) * 110 * k}% 0` }], { duration: 620, delay: 120 + n * 90, easing: "ease-out" }));
+        el.querySelector("i")?.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
+      });
     };
     let hush = 0;
     about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
@@ -130,7 +145,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
       const go = () => { if (!alive) return; glow(kind, k); loops.push(window.setTimeout(go, gap + Math.random() * 1500)); };
       loops.push(window.setTimeout(go, first));
     };
-    every("star", .9, 1500, 6500); every("clock", .7, 4200, 7000); every("hat", .7, 7000, 11000); every("eraser", .6, 10000, 13000);
+    every("star", .9, 1500, 6500); every("clock", .7, 4200, 7000); every("hat", .6, 7000, 11000); every("eraser", .6, 10000, 13000); every("pencil", .6, 13000, 15000);
     // 2시 22분이면 시계가 계속 밝다
     const tick = () => { const d = new Date(); about.classList.toggle("now", d.getHours() % 12 === 2 && d.getMinutes() === 22); };
     tick(); const clock = window.setInterval(tick, 20000);
@@ -190,19 +205,19 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
               <Clue kind="clock" label="시계" box="30 13 9.5 18" />
               <Clue kind="fur" label="회색 털" box="43 15.5 13 14" />
               <Clue kind="star" label="주황 별" box="61.5 14.5 8 14" />
-              <Clue kind="pencil" label="몽당연필" box="29.5 38 10 20" />
+              <Clue kind="pencil" label="몽당연필" box="29.5 38 10 20" src="w-pencil.webp" />
               <Clue kind="dent" label="빈 칸" box="45 39 10.5 20" />
-              <Clue kind="hat" label="글자 모자" box="59.5 38 11.5 18" />
-              <Clue kind="eraser" label="지우개 가루" box="60 65 10 16" />
+              <Clue kind="hat" label="글자 모자" box="59.5 38 11.5 18" src="w-hat.webp" />
+              <Clue kind="eraser" label="지우개 가루" box="60 65 10 16" src="w-eraser.webp" />
             </div>
             <div className="clues t">
               <Clue kind="clock" label="시계" box="13.5 17.5 16.5 16.5" />
               <Clue kind="fur" label="회색 털" box="37 22.5 24.5 11" />
               <Clue kind="star" label="주황 별" box="71.5 22 12.5 10" />
-              <Clue kind="pencil" label="몽당연필" box="13.5 41 16.5 15.5" />
+              <Clue kind="pencil" label="몽당연필" box="13.5 41 16.5 15.5" src="t-pencil.webp" />
               <Clue kind="dent" label="빈 칸" box="41 42 18 14.5" />
-              <Clue kind="hat" label="글자 모자" box="67.5 41 20 14" />
-              <Clue kind="eraser" label="지우개 가루" box="68 61.5 18.5 13.5" />
+              <Clue kind="hat" label="글자 모자" box="67.5 41 20 14" src="t-hat.webp" />
+              <Clue kind="eraser" label="지우개 가루" box="68 61.5 18.5 13.5" src="t-eraser.webp" />
             </div>
           </div>
         </div>
@@ -222,10 +237,12 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
   );
 }
 
-function Clue({ kind, label, box }: { kind: string; label: string; box: string }) {
+function Clue({ kind, label, box, src }: { kind: string; label: string; box: string; src?: string }) {
   const [left, top, width, height] = box.split(" ");
   return (
     <button type="button" className={`clue ${kind}`} data-kind={kind} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }} aria-label={label}>
+      {src && <img src={P + src} alt="" draggable={false} />}
+      {kind === "eraser" && <><b /><b /><b /></>}
       <i />
     </button>
   );
