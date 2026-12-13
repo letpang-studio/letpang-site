@@ -45,10 +45,12 @@ export default function WakppopDrawer() {
         door.muted = true; door.play().then(() => m.classList.add("dive")).catch(() => { if (alive) arrive(); });
       });
     };
+    // 영상이 끝나고 볼 장면이 자리 잡으면 두 갈래(다른 서랍 / 단서 찾기)를 띄운다. 볼은 그대로 눌러 볼 수 있다
+    const offer = () => { if (!busy && m.classList.contains("scene")) m.classList.add("ask"); };
     const arrive = () => {
       if (!alive) return;
       m.classList.add("flash");
-      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("dive", "flash"); m.classList.add("scene"); later(knocking, 2600); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("dive", "flash"); m.classList.add("scene"); later(knocking, 2600); later(offer, 4500); }));
     };
     // 안에서 막대사탕이 껍질을 톡톡 두드린다. 두드린 자리가 잠깐 하얗게 비친다
     // 짧은 소리는 Web Audio로 낸다. 아이폰은 손길 없이(타이머로) 새 audio 요소를 재생하지 못하고 음량도 바꿀 수 없어서,
@@ -120,7 +122,7 @@ export default function WakppopDrawer() {
     // 한 번 누르면 바로 영상
     on(ball, "click", () => {
       if (busy) return;
-      busy = true; film.currentTime = 0; film.muted = false;
+      busy = true; m.classList.remove("ask"); film.currentTime = 0; film.muted = false;
       muted = false; world.muted = false; sound.textContent = "소리 끄기"; remember();
       film.play().then(() => m.classList.add("playing")).catch(() => {
         film.muted = true; film.play().then(() => m.classList.add("playing")).catch(() => { busy = false; });
@@ -136,7 +138,8 @@ export default function WakppopDrawer() {
       const from = scrollY, to = about.getBoundingClientRect().top + scrollY - header, t0 = performance.now(), D = 1700;
       m.animate([{ filter: "none", transform: "none" }, { filter: "brightness(.35) blur(4px)", transform: "scale(1.04)" }], { duration: D, easing: "ease-in" });
       const ease = (x: number) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo(0, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); else settle(); };
+      // 페이지의 부드러운 스크롤 설정이 매 프레임 끼어들지 않게 즉시 옮긴다
+      const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo({ top: from + (to - from) * ease(x), behavior: "instant" }); if (x < 1) requestAnimationFrame(step); else settle(); };
       requestAnimationFrame(step);
     });
     // 다른 서랍: 열린 서랍이 도로 닫히고, 닫힌 책상 위에 서랍 고르기 판이 뜬다(가챠팝 서랍 페이지와 같다)
