@@ -10,10 +10,20 @@ import "./PromiseDrawer.css";
 /**
  * 여섯 번째 서랍 '약속한 밤'(한국어). 책상 서랍이 열리는 영상 → 2시 22분, 아이 손이 스탠드를 켜는 영상
  * → 쪽지를 쓰고("같이"만 보인다) 캡슐에 넣는 영상 → 그 마지막 장면. 캡슐을 누르면 쪽지 쓰는 영상을 다시 본다.
+ * 장면의 물건(시계·스탠드·장난감·크레파스)을 누르면 앞 서랍들과 이어지는 속삭임이 뜬다.
  * 앱이 없는 칸이라 아래에 진열장이 없고, 갈래는 "다른 서랍 열어 보기" 하나다.
  * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따른다.
  */
 const P = "/promise-drawer/";
+// 마지막 장면에서 누르는 자리: 앞 서랍들과 이어지는 속삭임. 자리는 장면 상자(.box)의 % (왼쪽 위 너비 높이)
+const SPOTS = [
+  { at: "76 33 19 12", label: "시계", say: "2시 22분. 그때부터였어." },
+  { at: "8 14 23 25", label: "스탠드", say: "이 불을 처음 켠 밤." },
+  { at: "35 59 14 13", label: "푸딩 강아지", say: "낮에 이 애가 가져갔어." },
+  { at: "55 62 14 10", label: "솜사탕 볼", say: "놀이공원에서 온 애." },
+  { at: "26 71 10 11", label: "무지개 공", say: "선반 위에 있던 그 공." },
+  { at: "58 87 22 8", label: "크레파스", say: "글자 하나가 틀렸대." },
+];
 
 export default function PromiseDrawer() {
   const root = useRef<HTMLDivElement>(null);
@@ -69,10 +79,18 @@ export default function PromiseDrawer() {
     // 캡슐을 누르면 쪽지를 쓰고 캡슐에 넣는 영상을 다시 본다
     on(capsule, "click", () => {
       if (busy) return;
-      busy = true; m.classList.remove("ask"); muted = false; sound.textContent = "소리 끄기"; remember();
+      busy = true; say.classList.remove("show"); m.classList.remove("ask"); muted = false; sound.textContent = "소리 끄기"; remember();
       film.currentTime = 0;
       play(film).then(() => { if (!film.paused) m.classList.add("playing"); else busy = false; });
     });
+    // 물건을 누르면 속삭임이 잠깐 뜬다
+    const say = $<HTMLElement>("say");
+    let hush = 0;
+    r.querySelectorAll<HTMLButtonElement>(".spot").forEach((b) => on(b, "click", () => {
+      if (busy) return;
+      say.textContent = b.dataset.say ?? ""; say.classList.add("show");
+      clearTimeout(hush); hush = window.setTimeout(() => say.classList.remove("show"), 3600);
+    }));
     on(film, "ended", () => later(() => { m.classList.remove("playing"); film.currentTime = 0; busy = false; m.classList.add("ask", "seen"); }, 900));
     // 다른 서랍: 장면이 어두워지고 책상 서랍이 닫힌 뒤, 서랍 고르기 판이 뜬다
     on($("toDrawer"), "click", () => {
@@ -88,7 +106,7 @@ export default function PromiseDrawer() {
     back.current = start;
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
     begin();
-    return () => { alive = false; ac.abort(); timers.forEach(clearTimeout); };
+    return () => { alive = false; ac.abort(); timers.forEach(clearTimeout); clearTimeout(hush); };
   }, []);
 
   return (
@@ -103,6 +121,11 @@ export default function PromiseDrawer() {
         <div className="box">
           <img className="plate" src={`${P}plate.jpg`} alt="" />
           <video className="film" id="gpd-film" src={`${P}note.mp4`} playsInline preload="auto" />
+          {SPOTS.map((sp) => {
+            const [l, t, w, h] = sp.at.split(" ");
+            return <button key={sp.label} className="spot" type="button" aria-label={sp.label} data-say={sp.say} style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }}><i aria-hidden="true" /></button>;
+          })}
+          <p className="say" id="gpd-say" aria-live="polite" />
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지가 든 캡슐"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
