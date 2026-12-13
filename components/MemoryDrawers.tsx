@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./MemoryDrawers.module.css";
 
 /**
- * 기억의 서랍 줄. 세계관 페이지와 서랍 페이지(왁뿌팝·가챠팝)가 같은 줄을 쓴다.
+ * 기억의 서랍 줄. 세계관 페이지와 서랍 페이지(왁뿌팝·가챠팝·한글팝)가 같은 줄을 쓴다.
  * 일곱 칸 가운데 열린 서랍은 빛나고 누르면 그 기억으로 간다. 지금 보고 있는 서랍은 고리로 표시한다.
  * 서랍 위 이름은 앱 이름이 아니라 서랍 제목(세계관 설정서 8-3). 앱 이름은 읽어 주는 이름에만 둔다.
  * 서랍 페이지는 한국어만 있어서, open이 false면(다른 언어) 첫 서랍만 빛난다.
@@ -12,6 +12,7 @@ const DRAWERS = [
   { href: "/about", tag: "서랍을 닫다", label: "첫 번째 서랍, 서랍을 닫다" },
   { href: "/games/wakppop?from=about", tag: "솜사탕", label: "두 번째 서랍, 솜사탕 (왁뿌팝)" },
   { href: "/games/gachapop", tag: "접힌 쪽지", label: "세 번째 서랍, 접힌 쪽지 (가챠팝)" },
+  { href: "/games/hangulpop", tag: "한 글자", label: "네 번째 서랍, 한 글자 (한글팝)" },
 ];
 const TOTAL = 7;
 

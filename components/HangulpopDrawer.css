@@ -1,0 +1,9 @@
+/* 한글팝 서랍: 모양은 가챠팝 서랍(GachapopDrawer.css의 .gpd)을 그대로 쓰고, 이 서랍만 다른 것만 여기 둔다 */
+.gpd.hpd .gpd-m{background-image:url(/hangulpop-drawer/shelf-poster.jpg)}
+.gpd.hpd .gpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.gpd.hpd .blur{background-image:url(/hangulpop-drawer/plate.jpg)}
+/* 쪽지 자리 */
+.gpd.hpd .capsule{left:30%;top:60%;width:44%;height:30%}
+/* 서랍 속 진열장 그림이 없는 동안의 여백 */
+.gpd.hpd .about{padding-top:clamp(56px,12vh,110px)}
+.gpd.hpd .copy{margin-top:0}
