@@ -16,22 +16,22 @@ const COPY = {
   ko: {
     alt: "말랑한 색색 글자로 빚은 letpang 로고", title: "같이 놀자, 팡!",
     lead: ["렛팡은 ", ", ‘같이 놀자, 팡!’ 하고 친구를 부르는 말입니다."],
-    body: ["렛팡 스튜디오는 작고 따뜻한 게임을 만듭니다. 잠깐 쉬고, 조금 배우고, 누군가와 같이 웃을 수 있는 게임을요.", "오래 붙잡아 두는 게임보다 문득 다시 꺼내 보고 싶은 게임을 만들고 싶습니다."],
-    values: [["작게", "한 손에, 잠깐의 틈에 들어오도록."], ["따뜻하게", "이기는 것보다 기분 좋게 끝나도록."], ["같이", "혼자 해도 누군가가 떠오르도록."]],
+    body: ["불이 꺼지면 책상 위 작은 것들이 눈을 떠요. 우리는 그 애들이 노는 걸 지켜보다가 게임으로 옮겨 적습니다.", "깨 보고, 뽑아 보고, 맞혀 보고. 대단한 건 없는데 자꾸 손이 가요."],
+    values: [["설명서는 없어요", "눌러 보면 알아요."], ["져도 괜찮아요", "어차피 내일 또 놀 거니까."], ["혼자 와도 돼요", "여기엔 늘 누가 있어요."]],
     games: "게임 보러 가기", world: "세계관",
   },
   en: {
     alt: "The letpang logo shaped from soft, colourful letters", title: "Let’s play. Pang!",
     lead: ["Letpang is ", ": a call to a friend, “Let’s play. Pang!”"],
-    body: ["Letpang Studio makes small, warm games. Games for a short break, for learning a little, for laughing with someone.", "Not games that hold on to you, but games you want to take out again."],
-    values: [["Small", "To fit in one hand, in a spare moment."], ["Warm", "To end feeling good, more than to win."], ["Together", "So someone comes to mind, even playing alone."]],
+    body: ["When the lights go out, the little things on the desk open their eyes. We watch them play, then write it down as games.", "Crack one, pull one, guess one. Nothing grand, yet your hand keeps coming back."],
+    values: [["No manual", "Tap it and you’ll know."], ["Losing is fine", "We’re playing again tomorrow anyway."], ["Come alone", "Someone’s always here."]],
     games: "See the games", world: "World",
   },
   ja: {
     alt: "やわらかい色とりどりの文字で作った letpang のロゴ", title: "いっしょに遊ぼう、パン！",
     lead: ["レットパンは ", "、「いっしょに遊ぼう、パン！」と友だちを呼ぶ言葉です。"],
-    body: ["レットパンスタジオは、小さくてあたたかいゲームを作ります。少し休んで、少し学んで、だれかといっしょに笑えるゲームを。", "長く引きとめるゲームより、ふとまた取り出したくなるゲームを作りたいと思っています。"],
-    values: [["小さく", "片手に、ちょっとしたすきまに入るように。"], ["あたたかく", "勝つことより、気持ちよく終われるように。"], ["いっしょに", "ひとりで遊んでも、だれかを思い出すように。"]],
+    body: ["明かりが消えると、机の上の小さなものたちが目を覚まします。わたしたちはその遊びをながめて、ゲームに書きうつします。", "割ってみて、引いてみて、当ててみて。たいしたことはないのに、つい手がのびます。"],
+    values: [["説明書はありません", "押してみればわかります。"], ["負けても大丈夫", "どうせ明日も遊ぶから。"], ["ひとりで来てもいい", "ここにはいつもだれかがいます。"]],
     games: "ゲームを見る", world: "世界観",
   },
 };
