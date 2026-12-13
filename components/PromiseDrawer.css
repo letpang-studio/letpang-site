@@ -1,0 +1,6 @@
+/* 여섯 번째 서랍(약속한 밤): 가챠팝 서랍의 모양(.gpd)을 그대로 쓰고, 이 서랍만 다른 것만 여기에 둔다 */
+.gpd.ppd .gpd-m{background-image:url(/promise-drawer/light-poster.jpg)}
+.gpd.ppd .gpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.gpd.ppd .blur{background-image:url(/promise-drawer/plate.jpg)}
+/* 누르는 자리: 책상 가운데, 쪽지가 든 캡슐 */
+.gpd.ppd .capsule{left:38%;top:62%;width:24%;height:17%}

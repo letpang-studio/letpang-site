@@ -1,0 +1,124 @@
+"use client";
+/* 장면 그림은 영상과 같은 자리에 겹쳐야 해서 next/image 대신 그냥 img를 쓴다 */
+/* eslint-disable @next/next/no-img-element */
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { DrawerPicker } from "./MemoryDrawers";
+import "./GachapopDrawer.css";
+import "./PromiseDrawer.css";
+
+/**
+ * 여섯 번째 서랍 '약속한 밤'(한국어). 책상 서랍이 열리는 영상 → 2시 22분, 아이 손이 스탠드를 켜는 영상
+ * → 쪽지를 쓰고("같이"만 보인다) 캡슐에 넣는 영상 → 그 마지막 장면. 캡슐을 누르면 쪽지 쓰는 영상을 다시 본다.
+ * 앱이 없는 칸이라 아래에 진열장이 없고, 갈래는 "다른 서랍 열어 보기" 하나다.
+ * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따른다.
+ */
+const P = "/promise-drawer/";
+
+export default function PromiseDrawer() {
+  const root = useRef<HTMLDivElement>(null);
+  const back = useRef(() => {});
+
+  useEffect(() => {
+    const r = root.current;
+    if (!r) return;
+    const $ = <T extends HTMLElement>(id: string) => r.querySelector<T>(`#gpd-${id}`)!;
+    const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"), closeFilm = $<HTMLVideoElement>("closeFilm"), open = $<HTMLVideoElement>("open"), openSound = $<HTMLAudioElement>("openSound"),
+      capsule = $<HTMLButtonElement>("capsule"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again");
+    let timers: number[] = [], muted = true, busy = false, alive = true;
+    const later = (f: () => void, ms: number) => { timers.push(window.setTimeout(f, ms)); };
+    const ac = new AbortController();
+    const on = (el: EventTarget, type: string, f: EventListener) => el.addEventListener(type, f, { signal: ac.signal });
+    const play = (v: HTMLVideoElement) => { v.muted = muted; return v.play().catch(() => { v.muted = true; return v.play().catch(() => {}); }); };
+    m.className = "gpd-m";
+
+    // 불 켜는 영상이 끝나면 쪽지 영상으로, 그 영상이 끝나면 빛이 번지며 마지막 장면이 남는다
+    const toNight = () => { if (!alive) return; night.currentTime = 0; m.classList.add("night-on"); play(night); };
+    const offer = () => { if (!busy && m.classList.contains("scene")) m.classList.add("ask"); };
+    const arrive = () => {
+      if (!alive || m.classList.contains("scene")) return;
+      m.classList.add("flash");
+      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("flash", "night-on"); m.classList.add("scene"); later(offer, 4500); }));
+    };
+    // 처음: 책상 서랍이 열리고(다른 서랍 페이지와 같은 영상), 그 빛 속에서 2시 22분의 책상이 이어진다
+    const toDay = () => {
+      if (!alive || !m.classList.contains("opening")) return;
+      m.classList.remove("opening"); day.currentTime = 0; play(day);
+    };
+    const begin = () => {
+      m.classList.add("opening"); open.currentTime = 0;
+      open.play().then(() => { if (!muted) { openSound.currentTime = 0; openSound.play().catch(() => {}); } }).catch(toDay);
+    };
+    on(open, "ended", toDay);
+    on(day, "ended", toNight);
+    on(night, "ended", arrive);
+    on(day, "click", () => { if (day.ended) toNight(); });
+    const start = () => {
+      timers.forEach(clearTimeout); timers = []; busy = false;
+      window.scrollTo(0, 0); m.className = "gpd-m";
+      for (const v of [film, night, day, closeFilm]) { v.pause(); v.currentTime = 0; }
+      open.pause(); openSound.pause();
+      begin();
+    };
+    const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
+    on(sound, "click", () => {
+      muted = !muted; day.muted = night.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
+      if (muted) openSound.pause();
+    });
+    on(again, "click", start);
+    // 캡슐을 누르면 쪽지를 쓰고 캡슐에 넣는 영상을 다시 본다
+    on(capsule, "click", () => {
+      if (busy) return;
+      busy = true; m.classList.remove("ask"); muted = false; sound.textContent = "소리 끄기"; remember();
+      film.currentTime = 0;
+      play(film).then(() => { if (!film.paused) m.classList.add("playing"); else busy = false; });
+    });
+    on(film, "ended", () => later(() => { m.classList.remove("playing"); film.currentTime = 0; busy = false; m.classList.add("ask", "seen"); }, 900));
+    // 다른 서랍: 장면이 어두워지고 책상 서랍이 닫힌 뒤, 서랍 고르기 판이 뜬다
+    on($("toDrawer"), "click", () => {
+      m.classList.remove("ask"); m.classList.add("dark");
+      timers.forEach(clearTimeout); timers = [];
+      later(() => {
+        closeFilm.currentTime = 0; closeFilm.play().catch(() => m.classList.add("pick"));
+        m.classList.remove("playing", "scene", "dark"); film.currentTime = 0; busy = false; m.classList.add("closing");
+      }, 450);
+    });
+    on(closeFilm, "ended", () => m.classList.add("pick"));
+    // 이 서랍 다시 열기: 고르기 판을 닫고 서랍 열리는 영상부터 다시 본다
+    back.current = start;
+    try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
+    begin();
+    return () => { alive = false; ac.abort(); timers.forEach(clearTimeout); };
+  }, []);
+
+  return (
+    <div className="gpd ppd" ref={root}>
+      <section className="gpd-m" id="gpd-m" aria-label="약속한 밤 서랍">
+        <video className="day" id="gpd-day" src={`${P}light.mp4`} poster={`${P}light-poster.jpg`} muted playsInline preload="auto" />
+        <video className="night" id="gpd-night" src={`${P}note.mp4`} muted playsInline preload="auto" />
+        <video className="open" id="gpd-open" src="/wakppop-drawer/drawer.mp4" poster="/wakppop-drawer/drawer-poster.jpg" muted playsInline preload="auto" />
+        <audio id="gpd-openSound" src="/wakppop-drawer/drawer-sound.mp3" preload="auto" />
+        <video className="close" id="gpd-closeFilm" src="/wakppop-drawer/drawer-close.mp4" muted playsInline preload="none" />
+        <div className="blur" aria-hidden="true" />
+        <div className="box">
+          <img className="plate" src={`${P}plate.jpg`} alt="" />
+          <video className="film" id="gpd-film" src={`${P}note.mp4`} playsInline preload="auto" />
+          <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지가 든 캡슐"><i aria-hidden="true" /></button>
+        </div>
+        <div className="light" aria-hidden="true" />
+        <p className="top">여섯 번째 기억</p>
+        <p className="note">그날, 약속했어요.</p>
+        <div className="dim" aria-hidden="true" />
+        <div className="choice" role="group" aria-label="다음으로">
+          <button type="button" id="gpd-toDrawer">다른 서랍 열어 보기</button>
+        </div>
+        <DrawerPicker current={6} onBack={() => back.current()} />
+        <p className="links"><Link href="/about">세계관</Link></p>
+        <div className="bar">
+          <button type="button" id="gpd-sound">소리 켜기</button>
+          <button type="button" id="gpd-again">처음부터</button>
+        </div>
+      </section>
+    </div>
+  );
+}
