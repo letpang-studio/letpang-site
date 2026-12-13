@@ -6,5 +6,8 @@
 .gpd.hpd .capsule{left:30%;top:60%;width:44%;height:30%}
 /* 움직이는 조각: 모자는 바닥에 닿은 쪽이 축이다 */
 .gpd.hpd .clue.hat>img{transform-origin:55% 88%}
-/* 지우개 가루: 평소엔 안 보이고, 지우개가 떨 때만 튀어 오른다 */
-.gpd.hpd .clue.eraser b{position:absolute;left:46%;top:58%;width:5%;aspect-ratio:1;border-radius:30%;background:#d9627f;opacity:0;pointer-events:none}
+/* 바닥의 지우개 가루: 지우개 조각과 같은 자리에 겹쳐 둔다 */
+.gpd.hpd .clue.eraser .crumbs{position:absolute;inset:0}
+/* 연필은 굴러가니 바탕 그림에서 그림자를 지우고, 조각에 바닥에 붙은 그림자를 달았다 */
+.gpd.hpd .clue.pencil>img{filter:drop-shadow(-.12vw .22vw .14vw rgba(38,14,52,.7))}
+@media (max-aspect-ratio:4/5){.gpd.hpd .clue.pencil>img{filter:drop-shadow(-.3vw .55vw .35vw rgba(38,14,52,.7))}}

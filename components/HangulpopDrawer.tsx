@@ -117,7 +117,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
     // 새로 나온 물건 셋은 오려 낸 조각이라 움직인다(바탕 그림에서는 지워 두었다). 나머지는 빛만 반짝인다
     const moves: Record<string, (k: number) => Keyframe[]> = {
       // 몽당연필: 옆으로 데구르르 조금 굴렀다가 제자리로 돌아온다
-      pencil: (k) => [[0, 0, 0], [7, 5, 4], [9, 6.5, 5], [3, 2, 1.5], [-1.5, -1, -1], [0, 0, 0]].map(([x, y, r]) => ({ transform: `translate(${x * k}%, ${y * k}%) rotate(${r * k}deg)` })),
+      pencil: (k) => [[0, 0, 0], [4, 3, 2.5], [5.5, 4, 3.5], [2, 1.5, 1], [-1, -.7, -.6], [0, 0, 0]].map(([x, y, r]) => ({ transform: `translate(${x * k}%, ${y * k}%) rotate(${r * k}deg)` })),
       // 글자 모자: 바닥에 닿은 쪽을 축으로 오뚝이처럼 흔들린다
       hat: (k) => [0, -9, 7, -5, 3, -1.5, 0].map((r) => ({ transform: `rotate(${r * k}deg)` })),
       // 지우개: 지우듯 부르르 떤다
@@ -127,9 +127,9 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
     const glow = (kind: string, k: number) => {
       if (still) return;
       about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => {
-        if (moves[kind]) el.querySelector("img")?.animate(moves[kind](Math.min(k, 1.5)), { duration: time[kind], easing: "ease-in-out" });
-        // 지우개 가루가 톡톡 튀어 오른다
-        el.querySelectorAll<HTMLElement>("b").forEach((c, n) => c.animate([{ opacity: 0, translate: "0 0" }, { opacity: 1, translate: `${(n - 1) * 60 * k}% ${-320 * k}%`, offset: .4, easing: "ease-in" }, { opacity: 0, translate: `${(n - 1) * 110 * k}% 0` }], { duration: 620, delay: 120 + n * 90, easing: "ease-out" }));
+        if (moves[kind]) el.querySelector(".piece")?.animate(moves[kind](Math.min(k, 1.5)), { duration: time[kind], easing: "ease-in-out" });
+        // 바닥에 흩어진 지우개 가루가 지우개를 따라 살짝 들썩인다
+        el.querySelector(".crumbs")?.animate([[0, 0], [1.5, -2.5], [-1, 0], [1, -1.5], [-.5, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x * k}%, ${y * k}%)` })), { duration: 700, delay: 120, easing: "ease-out" });
         el.querySelector("i")?.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
       });
     };
@@ -241,8 +241,8 @@ function Clue({ kind, label, box, src }: { kind: string; label: string; box: str
   const [left, top, width, height] = box.split(" ");
   return (
     <button type="button" className={`clue ${kind}`} data-kind={kind} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }} aria-label={label}>
-      {src && <img src={P + src} alt="" draggable={false} />}
-      {kind === "eraser" && <><b /><b /><b /></>}
+      {kind === "eraser" && src && <img className="crumbs" src={P + src.replace("eraser", "crumbs")} alt="" draggable={false} />}
+      {src && <img className="piece" src={P + src} alt="" draggable={false} />}
       <i />
     </button>
   );
