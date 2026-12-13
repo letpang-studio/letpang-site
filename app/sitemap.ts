@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/studio`,
+      lastModified: new Date("2026-12-14T00:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/games/hanja-explorer`,
       lastModified: new Date("2026-10-24T00:00:00+09:00"),
       changeFrequency: "monthly",
@@ -66,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return Object.values(languages).map(url => ({ ...page, url, images: toyArt.map(toy => `${baseUrl}${toy.image}`), alternates: { languages: { ...languages, "x-default": `${baseUrl}${wakppopPaths.en}` } } }));
     }
     const englishUrl = `${baseUrl}/en${path}`;
-    if (["", "/about", "/support"].includes(path)) {
+    if (["", "/about", "/studio", "/support"].includes(path)) {
       const japaneseUrl = `${baseUrl}/ja${path}`;
       const alternates = { languages: { ko: page.url, en: englishUrl, ja: japaneseUrl, "x-default": englishUrl } };
       return [page.url, englishUrl, japaneseUrl].map(url => ({ ...page, url, alternates }));

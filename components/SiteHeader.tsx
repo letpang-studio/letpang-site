@@ -19,7 +19,7 @@ export default function SiteHeader() {
   ];
   const hasTranslation = (code: string) => {
     if (code === "ko") return true;
-    if (["/", "/about", "/support", "/games/wakppop"].includes(pagePath)) return true;
+    if (["/", "/about", "/studio", "/support", "/games/wakppop"].includes(pagePath)) return true;
     return code === "en" && ["/privacy", "/terms", "/games/hanja-explorer", "/games/hanja-explorer/privacy"].includes(pagePath);
   };
   useEffect(() => { document.documentElement.lang = japanese ? "ja" : english ? "en" : "ko"; }, [english, japanese]);

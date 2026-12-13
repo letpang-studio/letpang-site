@@ -9,8 +9,8 @@ export default function TermsPage() {
     <div className="doc-page">
       <header className="page-header">
         <div className="page-icon">📜</div>
-        <h1 className="page-title">이용약관</h1>
-        <p className="page-subtitle">Terms of Use · 시행일 {effectiveDate}</p>
+        <h1 className="page-title"><span className="doc-ko">이용약관</span><span className="doc-en">Terms of Use</span></h1>
+        <p className="page-subtitle"><span className="doc-ko">Terms of Use · 시행일 {effectiveDate}</span><span className="doc-en">이용약관 · Effective: {effectiveDate}</span></p>
       </header>
 
       <div className="content-card">

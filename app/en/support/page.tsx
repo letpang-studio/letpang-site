@@ -7,7 +7,7 @@ export const metadata = {
 };
 export default function SupportPage() {
   return (
-    <div className="studio-subpage about-page">
+    <div className="studio-subpage about-page doc-page">
       <StudioSupport locale="en" />
     </div>
   );

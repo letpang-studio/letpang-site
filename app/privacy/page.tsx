@@ -9,8 +9,8 @@ export default function PrivacyPage() {
     <div className="doc-page">
       <header className="page-header">
         <div className="page-icon">🔒</div>
-        <h1 className="page-title">개인정보 처리방침</h1>
-        <p className="page-subtitle">Privacy Policy · 시행일 {effectiveDate}</p>
+        <h1 className="page-title"><span className="doc-ko">개인정보 처리방침</span><span className="doc-en">Privacy Policy</span></h1>
+        <p className="page-subtitle"><span className="doc-ko">Privacy Policy · 시행일 {effectiveDate}</span><span className="doc-en">개인정보 처리방침 · Effective: {effectiveDate}</span></p>
       </header>
 
       <div className="content-card">

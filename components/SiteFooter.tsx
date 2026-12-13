@@ -13,8 +13,8 @@ export default function SiteFooter() {
   const en = pathname === "/en" || pathname.startsWith("/en/");
   const ja = pathname === "/ja" || pathname.startsWith("/ja/");
   const base = ja ? "/ja" : en ? "/en" : "";
-  const t = ja ? { about: "世界観", support: "サポート", docs: "Letpang Docs", privacy: "プライバシーポリシー（英語）", terms: "利用規約（英語）", say: "いっしょに遊ぼう、パン！" }
-    : en ? { about: "World", support: "Support", docs: "Letpang Docs", privacy: "Privacy policy", terms: "Terms of use", say: "Let's play. Pang!" }
+  const t = ja ? { about: "スタジオ紹介", support: "サポート", docs: "Letpang Docs", privacy: "プライバシーポリシー（英語）", terms: "利用規約（英語）", say: "いっしょに遊ぼう、パン！" }
+    : en ? { about: "About the studio", support: "Support", docs: "Letpang Docs", privacy: "Privacy policy", terms: "Terms of use", say: "Let's play. Pang!" }
     : { about: "스튜디오 소개", support: "고객지원", docs: "렛팡독스", privacy: "개인정보 처리방침", terms: "이용약관", say: "같이 놀자, 팡!" };
   const legal = ja ? "/en" : base;
   return (
@@ -25,7 +25,7 @@ export default function SiteFooter() {
           <p>{t.say}</p>
         </div>
         <nav className="sf-col">
-          <Link href={base ? `${base}/about` : "/studio"}>{t.about}</Link>
+          <Link href={`${base}/studio`}>{t.about}</Link>
           <Link href={`${base}/support`}>{t.support}</Link>
           <a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">{t.docs}</a>
         </nav>
