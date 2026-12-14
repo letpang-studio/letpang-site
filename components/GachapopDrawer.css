@@ -43,16 +43,16 @@
 .gpd .top{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4svh,40px);margin:0;text-align:center;font-size:clamp(14px,1.3vw,16px);font-weight:600;letter-spacing:.08em;color:#fff;text-shadow:0 1px 2px rgba(30,18,40,.55),0 0 16px rgba(30,18,40,.6);pointer-events:none;animation:gpd-in 2s ease both .6s}
 @keyframes gpd-in{from{opacity:0}}
 /* 영상이 끝나면 남는 한마디: 세계관 페이지의 '아직, 여기 있어요.'와 같은 모양으로, 갈래 단추 위에 머문다 */
-.gpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 252px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
-.gpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-16svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
+.gpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 118px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,1.8vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
+.gpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-7svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
 .gpd-m.scene p.note{opacity:1;translate:0 0;transition:opacity 1.6s ease .5s,translate 1.6s ease .5s}
-.gpd-m.playing p.note{opacity:0}
+.gpd-m.playing:not(.ask) p.note{opacity:0}
 .gpd .dim{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .6s}
 .gpd-m.dark .dim{opacity:.9}
 .gpd-m.ask.seen .dim{opacity:.45;transition:opacity 1.2s}
-.gpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.gpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 58px);display:flex;justify-content:center;gap:8px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
 .gpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
-.gpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.gpd .choice button{font:inherit;font-size:15px;color:#fff;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .gpd .choice button:hover,.gpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
 .gpd-m.ask .links,.gpd-m.dark .links,.gpd-m.dark p.note{opacity:0!important;pointer-events:none}
 /* 다른 서랍: 책상 서랍이 닫히는 영상(왁뿌팝 서랍 페이지와 같은 영상) 뒤에 서랍 고르기 판이 뜬다 */

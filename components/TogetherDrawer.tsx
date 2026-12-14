@@ -82,7 +82,7 @@ export default function TogetherDrawer() {
         )}
         {(stage === "done" || stage === "opened") && (
           <div className="end">
-            <p className="line">같이 놀자.</p>
+            <p className="line">같이 놀자 팡!</p>
             <div className="go">
               <button type="button" onClick={play}>{stage === "opened" ? "열어 보기" : "다시 보기"}</button>
               <Link href="/about">세계관으로</Link>

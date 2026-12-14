@@ -47,17 +47,17 @@
 .wpd-m.scene .top.first{opacity:0}
 @keyframes wpd-in{from{opacity:0}}
 /* 영상이 끝나면 남는 한마디: 세계관 페이지의 '아직, 여기 있어요.'와 같은 모양으로, 갈래 단추 위에 머문다 */
-.wpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 252px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
-.wpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-16svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
+.wpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 118px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,1.8vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
+.wpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-7svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
 .wpd-m.scene .top{opacity:1}
 .wpd-m.scene p.note{opacity:1;translate:0 0;transition:opacity 1.6s ease .5s,translate 1.6s ease .5s}
-.wpd-m.playing p.note,.wpd-m.dark p.note{opacity:0}
+.wpd-m.playing:not(.ask) p.note,.wpd-m.dark p.note{opacity:0}
 .wpd .night{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .4s}
 .wpd-m.dark .night{opacity:.95}
 .wpd-m.ask.seen .night{opacity:.45;transition:opacity 1.2s}
-.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 58px);display:flex;justify-content:center;gap:8px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
 .wpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
-.wpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.wpd .choice button{font:inherit;font-size:15px;color:#fff;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .wpd .choice button:hover,.wpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
 .wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none}
 .wpd .close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
