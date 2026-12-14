@@ -73,14 +73,15 @@
 .wpd .links span{color:var(--dim);padding:10px 0}
 .wpd-m.seen .links{opacity:1;pointer-events:auto}
 .wpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
-.wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
-.wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
+.wpd .about{--room:190px}
+.wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(calc(100svh - var(--room)),68.6vw)}
+.wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,calc((100svh - var(--room))*2.2));aspect-ratio:16/9;translate:-50% -50%}
 .wpd .frame>picture img{display:block;width:100%;height:100%}
 .wpd .stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07060c);pointer-events:none}
 .wpd .clues{position:absolute;inset:0}
 .wpd .clues.t{display:none}
 @media (max-aspect-ratio:4/5){.wpd .stage{height:auto}
-.wpd .frame{position:relative;left:auto;top:auto;translate:none;width:100%;aspect-ratio:3/4}
+.wpd .frame{position:relative;left:auto;top:auto;translate:none;margin:0 auto;width:min(100%,calc((100svh - var(--room))*.75));aspect-ratio:3/4}
 .wpd .clues.w{display:none}
 .wpd .clues.t{display:block}}
 .wpd .clue{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -95,12 +96,12 @@
 .wpd .clue .spark{translate:-50% -50%;width:34%;aspect-ratio:1;background:radial-gradient(closest-side,#fff,#ffb35c 35%,rgba(255,120,40,.35) 65%,transparent)}
 .wpd .clue .halo{inset:4%;background:radial-gradient(closest-side,rgba(255,244,220,.75),rgba(255,214,240,.35) 55%,transparent);mix-blend-mode:screen}
 .wpd .about.now .note .halo{opacity:.6}
-.wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px}
+.wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px;display:flex;flex-direction:column;align-items:center}
 .wpd .copy h1{margin:0 0 8px;font-weight:400;font-size:clamp(24px,3vw,30px);letter-spacing:.12em}
 .wpd .hint{margin:0;color:var(--ink)}
 /* 찾은 단서 수: 여섯·일곱 번째 서랍의 '단서 n / N'과 같은 셈 */
-.wpd .count{margin:10px 0 0;font-size:14px;color:var(--dim)}
-.wpd .whisper{min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
+.wpd .count{order:-2;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.wpd .whisper{order:-1;min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
 .wpd .whisper.show{opacity:1}
 .wpd .stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .wpd .stores a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,16,.45)}

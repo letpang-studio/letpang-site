@@ -19,8 +19,8 @@
 /* 무지개 공과 이름표는 그 구역에 색이 돌아온 뒤에만 눌린다 */
 .gpd.cpd .about:not(.on-b) .clue.ball,.gpd.cpd .about:not(.on-p) .clue.tag{pointer-events:none}
 /* 다른 서랍은 진열장 양옆을 잘라 크게 보여 주지만, 이 방은 왼쪽 문틀 눈금과 오른쪽 뽑기 기계까지 다 보여야 한다 */
-@media (min-aspect-ratio:4/5){.gpd.cpd .stage{height:min(100vh,56.25vw);height:min(100svh,56.25vw)}
-.gpd.cpd .frame{width:min(100%,177.8vh);width:min(100%,177.8svh)}}
+@media (min-aspect-ratio:4/5){.gpd.cpd .stage{height:min(100vh,56.25vw);height:min(calc(100svh - var(--room)),56.25vw)}
+.gpd.cpd .frame{width:min(100%,177.8vh);width:min(100%,calc((100svh - var(--room))*1.778))}}
 /* 세로 화면은 병이 그림 맨 아래에 있어서, 아래쪽 어둠을 얕게 둔다 */
 @media (max-aspect-ratio:4/5){.gpd.cpd .stage::after{height:7%}
 .gpd.cpd .copy{margin-top:14px}}
