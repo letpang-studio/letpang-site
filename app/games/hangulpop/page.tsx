@@ -1,4 +1,5 @@
 import HangulpopDrawer from "@/components/HangulpopDrawer";
+import { fourthDrawerGames } from "@/lib/fourthDrawer";
 import { findGamePage, gamePageMetadata, gamePageStructuredData } from "@/lib/gamePages";
 const page = findGamePage("hangulpop")!;
 export const metadata = gamePageMetadata(page);
@@ -6,6 +7,6 @@ export const metadata = gamePageMetadata(page);
 export default function Page() {
   return <div className="studio-subpage about-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gamePageStructuredData(page)).replace(/</g, "\\u003c") }} />
-    <HangulpopDrawer page={page} />
+    <HangulpopDrawer games={fourthDrawerGames} current="hangulpop" />
   </div>;
 }

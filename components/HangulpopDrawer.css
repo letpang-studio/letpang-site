@@ -11,3 +11,8 @@
 /* 연필은 굴러가니 바탕 그림에서 그림자를 지우고, 조각에 바닥에 붙은 그림자를 달았다 */
 .gpd.hpd .clue.pencil>img{filter:drop-shadow(-.12vw .22vw .14vw rgba(38,14,52,.7))}
 @media (max-aspect-ratio:4/5){.gpd.hpd .clue.pencil>img{filter:drop-shadow(-.3vw .55vw .35vw rgba(38,14,52,.7))}}
+/* 이 서랍을 함께 쓰는 게임 이름 줄: 누르면 아래 이름·스토어·소개만 그 게임으로 바뀐다 */
+.gpd.hpd .games{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;margin:14px 0 16px}
+.gpd.hpd .games button{font:inherit;font-size:14px;color:var(--dim);background:none;border:0;min-height:44px;padding:10px 10px;cursor:pointer}
+.gpd.hpd .games button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.gpd.hpd .games button:hover,.gpd.hpd .games button:focus-visible{color:var(--ink)}

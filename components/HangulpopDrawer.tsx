@@ -1,8 +1,8 @@
 "use client";
 /* 장면 그림은 영상과 같은 자리에 겹쳐야 해서 next/image 대신 그냥 img를 쓴다 */
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef } from "react";
-import type { GamePage } from "@/lib/gamePages";
+import { useEffect, useRef, useState } from "react";
+import type { DrawerGame } from "@/lib/fourthDrawer";
 import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 import "./HangulpopDrawer.css";
@@ -12,10 +12,13 @@ import "./HangulpopDrawer.css";
  * → 창턱 위 쪽지 장면. 쪽지를 누르면 고쳐 쓰는 영상을 다시 본다. 끝나면 "다른 서랍 / 단서 찾기" 두 갈래.
  * 흐름과 화면 규칙, 모양(GachapopDrawer.css의 .gpd)은 가챠팝 서랍을 그대로 따르고, 이 서랍만 다른 것은 HangulpopDrawer.css에 둔다.
  * 장면 그림은 창턱 영상의 마지막 장면이다. 아래는 서랍 속 진열장과 단서.
+ * 한글팝·한자팝·일어팝·한글팝 트래블이 이 서랍을 함께 쓴다: 들어온 주소의 게임(current)이 먼저 보이고, 이름 줄에서 바꿔 볼 수 있다.
  */
 const P = "/hangulpop-drawer/";
 
-export default function HangulpopDrawer({ page }: { page: GamePage }) {
+export default function HangulpopDrawer({ games, current }: { games: DrawerGame[]; current: string }) {
+  const [cur, setCur] = useState(current);
+  const game = games.find((g) => g.key === cur)!;
   const root = useRef<HTMLDivElement>(null);
   const back = useRef(() => {});
 
@@ -164,8 +167,8 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
 
   const store = (
     <>
-      <a href={page.appStoreUrl} target="_blank" rel="noopener noreferrer">App Store</a>
-      <a href={page.playStoreUrl} target="_blank" rel="noopener noreferrer">Google Play</a>
+      <a href={game.appStoreUrl} target="_blank" rel="noopener noreferrer">App Store</a>
+      <a href={game.playStoreUrl} target="_blank" rel="noopener noreferrer">Google Play</a>
     </>
   );
 
@@ -192,7 +195,7 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
           <button type="button" id="gpd-toClues">서랍 속 단서 찾기</button>
         </div>
         <DrawerPicker current={4} onBack={() => back.current()} />
-        <p className="links"><a href="#gpd-about">한글팝</a><span aria-hidden="true">·</span>{store}</p>
+        <p className="links"><a href="#gpd-about">{game.name}</a><span aria-hidden="true">·</span>{store}</p>
         <div className="bar">
           <button type="button" id="gpd-sound">소리 켜기</button>
           <button type="button" id="gpd-again">처음부터</button>
@@ -227,16 +230,20 @@ export default function HangulpopDrawer({ page }: { page: GamePage }) {
           </div>
         </div>
         <div className="copy">
-          <h1 id="gpd-about-title">한글팝</h1>
-          <p className="hint">한글팝 어딘가에, 이 서랍의 이야기가 숨어 있어요.</p>
+          <h1 id="gpd-about-title">{game.name}</h1>
+          {/* 이야기 조각이 숨어 있는 앱은 한글팝뿐이다 */}
+          {cur === "hangulpop" && <p className="hint">한글팝 어딘가에, 이 서랍의 이야기가 숨어 있어요.</p>}
+          <div className="games" role="group" aria-label="이 서랍의 게임">
+            {games.map((g) => <button key={g.key} type="button" aria-pressed={g.key === cur} onClick={() => setCur(g.key)}>{g.name}</button>)}
+          </div>
           <p className="count" id="gpd-count" aria-live="polite" />
           <p className="whisper" id="gpd-whisper" aria-live="polite" />
           <div className="stores">{store}</div>
-          <p className="fine">{page.fineprint}</p>
+          <p className="fine">{game.fine}</p>
         </div>
         <div className="outside">
           <h2>게임 소개</h2>
-          <p>한글팝은 쉬운 한국어를 게임으로 배우는 앱이에요. 우리 동네 장소에서 쓰는 생활 대화를 익히고, 단어 줄다리기와 문장 만들기, 생활 게임 6종을 즐기고, 모은 코인으로 마이룸을 꾸며요. iPhone과 Android에서 무료로 받을 수 있어요.</p>
+          <p>{game.intro}</p>
         </div>
       </section>
     </div>

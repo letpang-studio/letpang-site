@@ -3,8 +3,9 @@ import GameDetailPage from "@/components/GameDetailPage";
 import { findGamePage, gamePageMetadata, gamePages } from "@/lib/gamePages";
 
 export const dynamicParams = false;
-// 가챠팝, 한글팝, Color Sense는 서랍 연출 페이지(app/games/gachapop, hangulpop, color-sense)가 따로 있다
-export function generateStaticParams() { return gamePages.filter(({ slug }) => slug !== "gachapop" && slug !== "hangulpop" && slug !== "color-sense").map(({ slug }) => ({ slug })); }
+// 가챠팝, 한글팝, 일어팝, 한글팝 트래블, Color Sense는 서랍 연출 페이지(app/games/<slug>)가 따로 있다
+const DRAWER = ["gachapop", "hangulpop", "japanese-pop", "hangulpop-travel", "color-sense"];
+export function generateStaticParams() { return gamePages.filter(({ slug }) => !DRAWER.includes(slug)).map(({ slug }) => ({ slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const page = findGamePage((await params).slug);
