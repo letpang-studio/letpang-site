@@ -22,33 +22,26 @@ const ALL: Actor["poses"] = ["side", "back", "blink"];
 export const WIDE: Cast = {
   actors: [
     // 한자팝·한글팝·일어팝: 맨 앞 가운데에서 셋이 퀴즈 (한글팝이 가운데). 이 셋의 순서가 QUIZ의 번호다.
-    { img: "hangul.webp",   poses: ALL, x: 0.50,  d: 0.92, s: 0.26, role: "quiz", talk: 1 },
-    { img: "japanese.webp", poses: ALL, x: 0.628, d: 0.90, s: 0.26, role: "quiz", talk: 1 },
-    { img: "hanja.webp",    poses: ALL, x: 0.372, d: 0.90, s: 0.26, role: "quiz", talk: 1 },
+    { img: "hangul.webp",   poses: ALL, x: 0.50,  d: 0.92, s: 0.23, role: "quiz", talk: 1 },
+    { img: "japanese.webp", poses: ALL, x: 0.615, d: 0.90, s: 0.23, role: "quiz", talk: 1 },
+    { img: "hanja.webp",    poses: ALL, x: 0.385, d: 0.90, s: 0.23, role: "quiz", talk: 1 },
     // 한글팝 트래블: 앞 언덕 능선을 따라 오르내리며 지나가고, 조연들이 졸졸 따라감
     { img: "travel.webp", poses: ALL, x: -0.12, d: 0.40, s: 0.30, role: "leader", talk: 1 },
-    { img: S + "lemon-duck.webp",       x: -0.2, d: 0.41, s: 0.15, role: "follower", poses: ["side"], gap: 0.07 },
-    { img: S + "penguin-soft.webp",     x: -0.3, d: 0.43, s: 0.16, role: "follower", poses: ["side"], gap: 0.125 },
-    { img: S + "strawberry-bunny.webp", x: -0.4, d: 0.42, s: 0.16, role: "follower", poses: ["side"], gap: 0.18 },
+    { img: "room-rabbit.webp", x: -0.2, d: 0.41, s: 0.16, role: "follower", poses: ["side"], gap: 0.07 },
+    { img: "room-panda.webp",  x: -0.3, d: 0.43, s: 0.16, role: "follower", poses: ["side"], gap: 0.125 },
+    { img: "room-slime.webp",  x: -0.4, d: 0.42, s: 0.14, role: "follower", gap: 0.18 },
     // 가챠팝 푸딩: 뽑기 기계를 돌려 캡슐에서 친구를 뽑음
     { img: "gacha-machine.webp", x: 0.085, d: 0.74, s: 0.30, role: "machine", fixed: 1 },
     { img: "gacha.webp", poses: ALL, x: 0.205, d: 0.76, s: 0.24, role: "gacha" },
     // 고양이: 초록 언덕 위에서 왁뿌볼을 톡 쳐서 굴림(공은 비탈을 따라 굴러 내려감)
     { img: "cat.webp", poses: ALL, x: 0.62, d: 0.2, s: 0.25, role: "explorer", range: [0.54, 0.84] },
-    { img: "ball-real-perlite-peach.webp", x: 0.70, d: 0.21, s: 0.12, role: "ball", range: [0.54, 0.84] },
-    // 시바: 초록 언덕 자락에서 말랑이를 코로 콕콕
-    { img: S + "shiba-bun.webp",   x: 0.30,  d: 0.18, s: 0.20, role: "poker" },
-    { img: S + "marshmallow.webp", x: 0.352, d: 0.2,  s: 0.12, role: "squish" },
+    { img: "ball-room-rainbow.webp", x: 0.70, d: 0.21, s: 0.12, role: "ball", range: [0.54, 0.84] },
     // 영퀴방 포포·코니: 소파에 나란히 앉아 정면을 보다가 서로 기댐(소파는 가만히)
     { img: "sofa-duo.webp", x: 0.845, d: 0.74, s: 0.50, role: "duo", fixed: 1 },
-    // 조연
-    { img: S + "panda-mochi.webp", x: 0.2,  d: 0.04, s: 0.20, role: "sway" },
-    { img: S + "frog-mochi.webp",  x: 0.93, d: 0.16, s: 0.19, role: "leaper", range: [0.9, 0.96] },
   ],
   floaters: [
     ["ball-real-perlite-lemon.webp", 0.12, 0.14, 0.075, 0], ["ball-real-cotton-candy.webp", 0.88, 0.12, 0.065, 0],
-    ["wakppu-shapes--star-v2.webp", 0.95, 0.30, 0.05, 0], [S + "cloud-soft.webp", 0.26, 0.07, 0.07, 0.004],
-    [S + "whale-soft.webp", 0.6, 0.1, 0.09, 0.012],   // 고래는 하늘을 천천히 헤엄침
+    [S + "cloud-soft.webp", 0.26, 0.07, 0.07, 0.004],
   ],
 };
 
@@ -59,12 +52,15 @@ export const NARROW: Cast = {
     { img: "japanese.webp", poses: ALL, x: 0.81, d: 0.94, s: 0.25, role: "quiz", talk: 1 },
     { img: "hanja.webp",    poses: ALL, x: 0.19, d: 0.94, s: 0.25, role: "quiz", talk: 1 },
     { img: "travel.webp", poses: ALL, x: -0.2, d: 0.34, s: 0.30, role: "leader", talk: 1 },
-    { img: S + "lemon-duck.webp",       x: -0.4, d: 0.35, s: 0.15, role: "follower", poses: ["side"], gap: 0.16 },
-    { img: S + "penguin-soft.webp",     x: -0.6, d: 0.36, s: 0.16, role: "follower", poses: ["side"], gap: 0.29 },
-    { img: S + "strawberry-bunny.webp", x: -0.8, d: 0.35, s: 0.16, role: "follower", poses: ["side"], gap: 0.42 },
+    { img: "room-rabbit.webp", x: -0.4, d: 0.35, s: 0.16, role: "follower", poses: ["side"], gap: 0.16 },
+    { img: "room-panda.webp",  x: -0.6, d: 0.36, s: 0.16, role: "follower", poses: ["side"], gap: 0.29 },
+    { img: "room-slime.webp",  x: -0.8, d: 0.35, s: 0.14, role: "follower", gap: 0.42 },
     { img: "gacha-machine.webp", x: 0.12, d: 0.55, s: 0.27, role: "machine", fixed: 1 },
     { img: "gacha.webp", poses: ALL, x: 0.32, d: 0.57, s: 0.22, role: "gacha" },
     { img: "sofa-duo.webp", x: 0.73, d: 0.56, s: 0.44, role: "duo", fixed: 1 },
+    // 고양이(컬러냥): 먼 언덕 위에서 왁뿌볼을 굴림
+    { img: "cat.webp", poses: ALL, x: 0.6, d: 0.14, s: 0.24, role: "explorer", range: [0.42, 0.86] },
+    { img: "ball-room-rainbow.webp", x: 0.74, d: 0.15, s: 0.11, role: "ball", range: [0.42, 0.86] },
   ],
   floaters: [["ball-real-perlite-lemon.webp", 0.14, 0.09, 0.09, 0], [S + "cloud-soft.webp", 0.78, 0.07, 0.1, 0.004]],
 };
@@ -77,7 +73,7 @@ export const QUIZ: [asker: number, question: string, answerer: number, answer: s
 export const CHEER = ["딩동댕!", "ピンポン!", "正解!"];
 export const GREET = ["안녕하세요!", "반가워요!", "좋은 하루예요!", "또 만나요!"];
 /** 뽑기에서 차례로 나오는 친구들 */
-export const PRIZES = [S + "peach-hamster.webp", S + "baby-seal.webp", "wakppu-new-20261025--starlight-unicorn.webp", "wakppu-shapes--bear-v1.webp", S + "strawberry-mushroom.webp"];
+export const PRIZES = ["room-slime.webp", "room-rabbit.webp", "ball-room-rainbow.webp", "room-panda.webp", "ball-real-cotton-candy.webp"];
 /** 소파 그림 위에 따로 얹는 두 캐릭터: [이름, 기울 때 축이 되는 엉덩이 위치(%), 기우는 방향] */
 export const SITTERS: [name: string, origin: string, lean: number][] = [["popo", "35.3% 76.1%", 1], ["coni", "64.4% 76.1%", -1]];
 

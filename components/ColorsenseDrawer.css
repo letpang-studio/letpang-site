@@ -1,0 +1,43 @@
+/* 컬러냥 서랍: 모양은 가챠팝 서랍(GachapopDrawer.css의 .gpd)을 그대로 쓰고, 이 서랍만 다른 것만 여기 둔다 */
+.gpd.cpd .gpd-m{background-image:url(/colorsense-drawer/grow-poster.jpg)}
+.gpd.cpd .gpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.gpd.cpd .blur{background-image:url(/colorsense-drawer/plate.jpg)}
+/* 고양이 자리 */
+.gpd.cpd .capsule{left:49%;top:45%;width:38%;height:25%}
+/* 색이 돌아오는 구역: 색 방 그림을 구역 모양으로 오려 둔 층. 셋이 다 켜지면 온전한 그림(all)이 이음매를 덮는다 */
+.gpd.cpd .zone{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.gpd.cpd .about.on-p .zone.p,.gpd.cpd .about.on-y .zone.y,.gpd.cpd .about.on-b .zone.b,.gpd.cpd .about.on-p.on-y.on-b .zone.all{opacity:1}
+/* 병은 셋 다 분홍 구역(창가)에 있다. 방이 아직 차가운데 누른 병은 빈 병 조각을, 창가가 따뜻해졌는데 아직 안 누른 병은 찬 병 조각을 덮는다 */
+.gpd.cpd .patch{position:absolute;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.gpd.cpd .about.on-y:not(.on-p) .patch.y.e,.gpd.cpd .about.on-b:not(.on-p) .patch.b.e,
+.gpd.cpd .about.on-p:not(.on-y) .patch.y.f,.gpd.cpd .about.on-p:not(.on-b) .patch.b.f{opacity:1}
+/* 병마다 제 색으로 반짝인다 */
+.gpd.cpd .clue.p,.gpd.cpd .clue.y,.gpd.cpd .clue.b{border-radius:50%}
+.gpd.cpd .clue.p i{background:radial-gradient(closest-side,#fff,#ff8f9c 40%,rgba(255,110,130,.3) 68%,transparent)}
+.gpd.cpd .clue.y i{background:radial-gradient(closest-side,#fff,#ffe07a 40%,rgba(255,200,60,.3) 68%,transparent)}
+.gpd.cpd .clue.b i{background:radial-gradient(closest-side,#fff,#7cc4ff 40%,rgba(70,160,255,.3) 68%,transparent)}
+/* 무지개 공과 이름표는 그 구역에 색이 돌아온 뒤에만 눌린다 */
+.gpd.cpd .about:not(.on-b) .clue.ball,.gpd.cpd .about:not(.on-p) .clue.tag{pointer-events:none}
+/* 다른 서랍은 진열장 양옆을 잘라 크게 보여 주지만, 이 방은 왼쪽 문틀 눈금과 오른쪽 뽑기 기계까지 다 보여야 한다 */
+@media (min-aspect-ratio:4/5){.gpd.cpd .stage{height:min(100vh,56.25vw);height:min(calc(100svh - var(--room)),56.25vw)}
+.gpd.cpd .frame{width:min(100%,177.8vh);width:min(100%,calc((100svh - var(--room))*1.778))}}
+/* 세로 화면은 병이 그림 맨 아래에 있어서, 아래쪽 어둠을 얕게 둔다 */
+@media (max-aspect-ratio:4/5){.gpd.cpd .stage::after{height:7%}
+.gpd.cpd .copy{margin-top:14px}}
+/* 오려 낸 무지개 공(공만 담긴 조각): 파란 구역에 색이 돌아오면 선반에 놓이고, 선반에 닿은 점을 축으로 살짝 기우뚱거린다 */
+.gpd.cpd .piece{position:absolute;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.gpd.cpd .about.on-b .piece.ball{opacity:1}
+/* 키 눈금을 훑는 빛, 이름표의 별빛 */
+.gpd.cpd .clue.marks{border-radius:8px;overflow:hidden}
+.gpd.cpd .clue.marks i{inset:30% -40%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,214,.95),rgba(255,214,150,.4) 60%,transparent)}
+.gpd.cpd .clue.tag i{inset:-60%;border-radius:0;background:radial-gradient(closest-side,#fff 0,rgba(255,226,140,.9) 18%,transparent 60%),linear-gradient(transparent 46%,rgba(255,240,190,.95) 50%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(255,240,190,.95) 50%,transparent 54%);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.gpd.cpd .clue.p,.gpd.cpd .clue.y,.gpd.cpd .clue.b{transform-origin:50% 95%}
+/* 위 장면과 방 사이에 검은 틈이 보이지 않게, 방 그림을 구역 맨 위에 붙이고 바탕도 방의 밤 색으로 둔다 */
+.gpd.cpd .about{background:linear-gradient(#8e86a3 0,#8e86a3 30vh,#07060c 60vh)}
+.gpd.cpd .stage{background:#8e86a3}
+@media (min-aspect-ratio:4/5){.gpd.cpd .frame{top:0;translate:-50% 0}}
+/* 무지개 공이 터지는 영상(세로). 세로 화면에서는 방 그림을 덮고, 가로 화면에서는 가운데에 뜨고 둘레가 어두워진다 */
+.gpd.cpd .burst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .6s ease;cursor:pointer}
+.gpd.cpd .about.bursting .burst{opacity:1;pointer-events:auto}
+@media (min-aspect-ratio:4/5){.gpd.cpd .burst{inset:0 auto 0 50%;width:auto;aspect-ratio:3/4;translate:-50% 0;box-shadow:0 0 0 100vmax rgba(7,6,12,.86)}}

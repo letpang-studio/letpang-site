@@ -13,11 +13,11 @@ export default function HanjaPrivacyPage() {
   const effectiveDate = "2026-12-08";
 
   return (
-    <div className="page-container">
+    <div className="doc-page">
       <header className="page-header">
         <div className="page-icon">🔒</div>
-        <h1 className="page-title">Privacy Policy</h1>
-        <p className="page-subtitle">{game.titleKr} · Effective: {effectiveDate}</p>
+        <h1 className="page-title"><span className="doc-ko">개인정보 처리방침</span><span className="doc-en">Privacy Policy</span></h1>
+        <p className="page-subtitle"><span className="doc-ko">{game.titleKr} · 시행일 {effectiveDate}</span><span className="doc-en">{game.title} · Effective: {effectiveDate}</span></p>
       </header>
 
       <div className="content-card">

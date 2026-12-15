@@ -10,7 +10,7 @@ export default function WakppopAccountDeletionPage() {
   const deletionEmail = "mailto:hello@letpang.com?subject=Wakppop%20account%20deletion%20request";
 
   return (
-    <div className="page-container">
+    <div className="doc-page">
       <header className="page-header">
         <h1 className="page-title">왁뿌팝 계정 삭제</h1>
         <p className="page-subtitle">Wakppop account deletion · Letpang Studio</p>

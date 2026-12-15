@@ -1,0 +1,6 @@
+/* 일곱 번째 서랍(다시 만나): 여섯 번째 서랍의 모양(.gpd.ppd)을 그대로 쓰고, 그림과 누르는 자리만 바꾼다 */
+.gpd.ppd.rud .gpd-m{background-image:url(/reunion-drawer/light-poster.jpg)}
+.gpd.ppd.rud .gpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.gpd.ppd.rud .blur{background-image:url(/reunion-drawer/plate.jpg)}
+/* 누르는 자리: 손 밑의 쪽지 */
+.gpd.ppd.rud .capsule{left:28%;top:80%;width:40%;height:14%}

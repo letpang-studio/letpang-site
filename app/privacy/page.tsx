@@ -6,11 +6,11 @@ export default function PrivacyPage() {
   const effectiveDate = "2026-11-30";
 
   return (
-    <div className="page-container">
+    <div className="doc-page">
       <header className="page-header">
         <div className="page-icon">🔒</div>
-        <h1 className="page-title">Privacy Policy</h1>
-        <p className="page-subtitle">개인정보 처리방침 · Effective: {effectiveDate}</p>
+        <h1 className="page-title"><span className="doc-ko">개인정보 처리방침</span><span className="doc-en">Privacy Policy</span></h1>
+        <p className="page-subtitle"><span className="doc-ko">Privacy Policy · 시행일 {effectiveDate}</span><span className="doc-en">개인정보 처리방침 · Effective: {effectiveDate}</span></p>
       </header>
 
       <div className="content-card">

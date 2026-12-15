@@ -4,8 +4,12 @@
 .wpd{color-scheme:dark;--bg:#120e18;--ink:#f6eff8;--dim:#c3b6cf}
 .wpd *{box-sizing:border-box;min-width:0}
 .wpd{background:var(--bg);color:var(--ink);font-size:16px}
-.wpd .wpd-m{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-.wpd .world,.wpd .door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wpd .wpd-m{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:url(/wakppop-drawer/park-poster.jpg) center/cover}
+/* 세로 영상(3:4)은 넓은 화면에서 잘리지 않게 가운데 두고, 둘레는 흐린 같은 그림으로 채운다(가챠팝 서랍 페이지와 같다) */
+.wpd .wpd-m::before{content:"";position:absolute;inset:-6%;background:inherit;filter:blur(40px) brightness(.55)}
+.wpd-m.scene::before,.wpd-m.closing::before{display:none}
+.wpd .world,.wpd .door{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-aspect-ratio:4/5){.wpd .world,.wpd .door{object-fit:cover}}
 .wpd .door{opacity:0}
 .wpd-m.dive .door{opacity:1}
 .wpd .light{position:absolute;inset:0;pointer-events:none;opacity:0;background:#f7e9f4}
@@ -16,6 +20,12 @@
   -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .wpd-m.scene .blur,.wpd-m.scene .box{opacity:1}
 .wpd-m.scene .world,.wpd-m.scene .door{display:none}
+.wpd .open{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s;pointer-events:none}
+@media (max-aspect-ratio:4/5){.wpd .open{object-fit:cover}}
+/* 처음 책상 서랍이 열리는 동안: 영상이 맨 위에 있고, 둘레의 흐린 그림도 서랍 장면으로 바뀐다 */
+.wpd-m.opening .open{opacity:1;transition:none}
+.wpd .wpd-m.opening{background-image:url(/wakppop-drawer/drawer-poster.jpg)}
+.wpd-m.scene .open{display:none}
 .wpd .box>*{position:absolute}
 .wpd .plate,.wpd .shadow,.wpd .film{inset:0;width:100%;height:100%;object-fit:cover}
 .wpd .shadow,.wpd .contact{mix-blend-mode:multiply}
@@ -30,25 +40,26 @@
 .wpd-m.playing .ball,.wpd-m.playing .shadow,.wpd-m.playing .contact{visibility:hidden}
 .wpd-m.scene .ball img{animation:wpd-breathe 3.6s ease-in-out infinite}
 @keyframes wpd-breathe{50%{scale:1.012}}
-/* 장 제목: 세계관 페이지의 '첫 번째 기억'과 같은 모양. 1편이 나오는 동안은 첫 번째 기억, 볼 장면에서는 두 번째 기억 */
+/* 장 제목: 세계관 페이지의 '첫 번째 기억'과 같은 모양. 영상이 나오는 동안과 볼 장면 모두 두 번째 기억 */
 .wpd .top{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4svh,40px);margin:0;text-align:center;font-size:clamp(14px,1.3vw,16px);font-weight:600;letter-spacing:.08em;color:#fff;text-shadow:0 1px 2px rgba(30,18,40,.55),0 0 16px rgba(30,18,40,.6);opacity:0;transition:opacity 1s 1.2s;pointer-events:none}
 .wpd .top.first{color:rgba(255,255,255,.75);text-shadow:0 1px 12px rgba(0,0,0,.5);transition:opacity .6s;animation:wpd-in 2s ease both .6s}
-.wpd-m:not(.dive):not(.scene):not(.closing) .top.first{opacity:1}
+.wpd-m:not(.scene):not(.closing) .top.first{opacity:1}
 .wpd-m.scene .top.first{opacity:0}
 @keyframes wpd-in{from{opacity:0}}
-.wpd p.note{position:absolute;bottom:max(80px,11svh);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 14px rgba(40,20,50,.8);opacity:0}
+/* 영상이 끝나면 남는 한마디: 세계관 페이지의 '아직, 여기 있어요.'와 같은 모양으로, 갈래 단추 위에 머문다 */
+.wpd p.note{position:absolute;isolation:isolate;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 118px);left:16px;right:16px;margin:0;text-align:center;font-size:clamp(17px,1.8vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(20,12,28,.8);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .5s}
+.wpd p.note::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-7svh;height:100svh;background:linear-gradient(transparent,rgba(12,9,16,.8) 34%)}
 .wpd-m.scene .top{opacity:1}
-.wpd-m.scene p.note{animation:wpd-whisper 7s ease-in-out 2.5s infinite}
-.wpd-m.playing p.note{animation:none;opacity:0}
-@keyframes wpd-whisper{0%,58%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.wpd-m.scene p.note{opacity:1;translate:0 0;transition:opacity 1.6s ease .5s,translate 1.6s ease .5s}
+.wpd-m.playing:not(.ask) p.note,.wpd-m.dark p.note{opacity:0}
 .wpd .night{position:absolute;inset:0;background:#07050a;opacity:0;pointer-events:none;transition:opacity .4s}
 .wpd-m.dark .night{opacity:.95}
-.wpd-m.ask .night{opacity:.45;transition:opacity 1.2s}
-.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 120px);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
+.wpd-m.ask.seen .night{opacity:.45;transition:opacity 1.2s}
+.wpd .choice{position:absolute;left:0;right:0;bottom:calc(max(30px,calc(env(safe-area-inset-bottom) + 16px)) + 58px);display:flex;justify-content:center;gap:8px;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .9s .3s,translate .9s .3s}
 .wpd-m.ask .choice{opacity:1;pointer-events:auto;translate:0 0}
-.wpd .choice button{font:inherit;font-size:16px;color:#fff;min-width:230px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.wpd .choice button{font:inherit;font-size:15px;color:#fff;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .wpd .choice button:hover,.wpd .choice button:focus-visible{background:rgba(255,255,255,.16)}
-.wpd-m.ask p.note,.wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none}
+.wpd-m.ask .links,.wpd-m.closing .links,.wpd-m.dive .links,.wpd-m.closing .top{opacity:0!important;pointer-events:none!important}
 .wpd .close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .wpd-m.closing .close{opacity:1}
 .wpd .bar{transition:opacity .6s}
@@ -61,16 +72,16 @@
 .wpd .links a:hover,.wpd .links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .wpd .links span{color:var(--dim);padding:10px 0}
 .wpd-m.seen .links{opacity:1;pointer-events:auto}
-.wpd-m.seen p.note{bottom:calc(max(80px,11svh) + 48px)}
 .wpd .about{background:#07060c;text-align:center;padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
-.wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(100svh,68.6vw)}
-.wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,220svh);aspect-ratio:16/9;translate:-50% -50%}
+.wpd .about{--room:190px}
+.wpd .stage{position:relative;overflow:hidden;height:min(100vh,68.6vw);height:min(calc(100svh - var(--room)),68.6vw)}
+.wpd .frame{position:absolute;left:50%;top:51%;width:min(122%,220vh);width:min(122%,calc((100svh - var(--room))*2.2));aspect-ratio:16/9;translate:-50% -50%}
 .wpd .frame>picture img{display:block;width:100%;height:100%}
 .wpd .stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07060c);pointer-events:none}
 .wpd .clues{position:absolute;inset:0}
 .wpd .clues.t{display:none}
 @media (max-aspect-ratio:4/5){.wpd .stage{height:auto}
-.wpd .frame{position:relative;left:auto;top:auto;translate:none;width:100%;aspect-ratio:3/4}
+.wpd .frame{position:relative;left:auto;top:auto;translate:none;margin:0 auto;width:min(100%,calc((100svh - var(--room))*.75));aspect-ratio:3/4}
 .wpd .clues.w{display:none}
 .wpd .clues.t{display:block}}
 .wpd .clue{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -85,10 +96,12 @@
 .wpd .clue .spark{translate:-50% -50%;width:34%;aspect-ratio:1;background:radial-gradient(closest-side,#fff,#ffb35c 35%,rgba(255,120,40,.35) 65%,transparent)}
 .wpd .clue .halo{inset:4%;background:radial-gradient(closest-side,rgba(255,244,220,.75),rgba(255,214,240,.35) 55%,transparent);mix-blend-mode:screen}
 .wpd .about.now .note .halo{opacity:.6}
-.wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px}
+.wpd .copy{position:relative;z-index:1;margin-top:-2.5%;padding:0 16px;display:flex;flex-direction:column;align-items:center}
 .wpd .copy h1{margin:0 0 8px;font-weight:400;font-size:clamp(24px,3vw,30px);letter-spacing:.12em}
 .wpd .hint{margin:0;color:var(--ink)}
-.wpd .whisper{min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
+/* 찾은 단서 수: 여섯·일곱 번째 서랍의 '단서 n / N'과 같은 셈 */
+.wpd .count{order:-2;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.wpd .whisper{order:-1;min-height:1.6em;margin:6px 0 22px;color:#e9c79a;font-size:15px;opacity:0;transition:opacity .5s}
 .wpd .whisper.show{opacity:1}
 .wpd .stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .wpd .stores a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,16,.45)}
@@ -97,8 +110,7 @@
 .wpd .outside{max-width:34em;margin:clamp(56px,10vh,96px) auto 0;padding:0 20px;font-size:14px;line-height:1.75;color:#8f829c}
 .wpd .outside h2{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--dim)}
 .wpd .outside p{margin:0}
-@media (prefers-reduced-motion:reduce){.wpd-m.scene .ball img{animation:none}
-.wpd-m.scene p.note{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.wpd-m.scene .ball img{animation:none}}
 /* 사이트 머리글 아래 화면을 채운다 */
 .wpd .wpd-m{height:calc(100vh - 70px);height:calc(100svh - 70px);min-height:520px}
 @media (max-aspect-ratio:3/4),(max-width:760px){.wpd{margin-top:-24px}.wpd .wpd-m{height:calc(100svh - 64px)}}

@@ -3,11 +3,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import type { GamePage } from "@/lib/gamePages";
-import { DrawerPicker } from "./MemoryDrawers";
+import { DrawerPicker, DrawerStep } from "./MemoryDrawers";
 import "./GachapopDrawer.css";
 
 /**
- * 가챠팝 소개(한국어). 세 번째 기억: 낮 영상(아이가 푸딩 강아지를 데려간다) → 밤 영상(고양이 꼬리가 손잡이를 건드려 쪽지 캡슐이 나온다)
+ * 가챠팝 소개(한국어). 책상 서랍이 열리는 영상 → 세 번째 기억: 낮 영상(아이가 푸딩 강아지를 데려간다) → 밤 영상(고양이 꼬리가 손잡이를 건드려 쪽지 캡슐이 나온다)
  * → 창턱 위 빛나는 캡슐. 캡슐을 누르면 열리는 영상, 끝나면 "다른 서랍 / 단서 찾기" 두 갈래. 아래는 서랍 속 진열장과 단서.
  * 흐름과 화면 규칙은 왁뿌팝 서랍(WakppopDrawer)을 따른다. 캡슐 장면 그림은 여는 영상의 첫 장면이라 영상과 어긋나지 않는다.
  */
@@ -21,7 +21,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     const r = root.current;
     if (!r) return;
     const $ = <T extends HTMLElement>(id: string) => r.querySelector<T>(`#gpd-${id}`)!;
-    const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"), closeFilm = $<HTMLVideoElement>("closeFilm"),
+    const m = $<HTMLElement>("m"), day = $<HTMLVideoElement>("day"), night = $<HTMLVideoElement>("night"), film = $<HTMLVideoElement>("film"), closeFilm = $<HTMLVideoElement>("closeFilm"), open = $<HTMLVideoElement>("open"), openSound = $<HTMLAudioElement>("openSound"),
       capsule = $<HTMLButtonElement>("capsule"), sound = $<HTMLButtonElement>("sound"), again = $<HTMLButtonElement>("again"),
       about = $<HTMLElement>("about"), whisper = $<HTMLElement>("whisper");
     let timers: number[] = [], muted = true, busy = false, alive = true;
@@ -34,11 +34,23 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
 
     // 낮 영상이 끝나면 밤 영상으로, 밤 영상이 끝나면 빛이 번지며 창턱 위 캡슐 장면이 남는다
     const toNight = () => { if (!alive) return; night.currentTime = 0; m.classList.add("night-on"); play(night); };
+    // 영상이 끝나고 캡슐 장면이 자리 잡으면 두 갈래(다른 서랍 / 단서 찾기)를 띄운다. 캡슐은 그대로 눌러 볼 수 있다
+    const offer = () => { if (!busy && m.classList.contains("scene")) m.classList.add("ask"); };
     const arrive = () => {
       if (!alive || m.classList.contains("scene")) return;
       m.classList.add("flash");
-      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("flash", "night-on"); m.classList.add("scene"); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("flash", "night-on"); m.classList.add("scene"); later(offer, 4500); }));
     };
+    // 처음: 책상 서랍이 열리고(왁뿌팝 서랍과 같은 영상), 그 빛 속에서 낮 영상이 이어진다
+    const toDay = () => {
+      if (!alive || !m.classList.contains("opening")) return;
+      m.classList.remove("opening"); day.currentTime = 0; play(day);
+    };
+    const begin = () => {
+      m.classList.add("opening"); open.currentTime = 0;
+      open.play().then(() => { if (!muted) { openSound.currentTime = 0; openSound.play().catch(() => {}); } }).catch(toDay);
+    };
+    on(open, "ended", toDay);
     on(day, "ended", toNight);
     on(night, "ended", arrive);
     on(day, "click", () => { if (day.ended) toNight(); });
@@ -46,17 +58,19 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       timers.forEach(clearTimeout); timers = []; busy = false;
       window.scrollTo(0, 0); m.className = "gpd-m";
       for (const v of [film, night, day, closeFilm]) { v.pause(); v.currentTime = 0; }
-      play(day);
+      open.pause(); openSound.pause();
+      begin();
     };
     const remember = () => { try { sessionStorage.setItem("letpang-sound", muted ? "off" : "on"); } catch {} };
     on(sound, "click", () => {
       muted = !muted; day.muted = night.muted = muted; sound.textContent = muted ? "소리 켜기" : "소리 끄기"; remember();
+      if (muted) openSound.pause();
     });
     on(again, "click", start);
     // 캡슐을 한 번 누르면 바로 열리는 영상
     on(capsule, "click", () => {
       if (busy) return;
-      busy = true; muted = false; sound.textContent = "소리 끄기"; remember();
+      busy = true; m.classList.remove("ask"); muted = false; sound.textContent = "소리 끄기"; remember();
       film.currentTime = 0;
       play(film).then(() => { if (!film.paused) m.classList.add("playing"); else busy = false; });
     });
@@ -69,7 +83,8 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       const from = scrollY, to = about.getBoundingClientRect().top + scrollY - header, t0 = performance.now(), D = 1700;
       m.animate([{ filter: "none", transform: "none" }, { filter: "brightness(.35) blur(4px)", transform: "scale(1.04)" }], { duration: D, easing: "ease-in" });
       const ease = (x: number) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo(0, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); else settle(); };
+      // 페이지의 부드러운 스크롤 설정이 매 프레임 끼어들지 않게 즉시 옮긴다
+      const step = (now: number) => { if (!alive) return; const x = Math.min(1, (now - t0) / D); scrollTo({ top: from + (to - from) * ease(x), behavior: "instant" }); if (x < 1) requestAnimationFrame(step); else settle(); };
       requestAnimationFrame(step);
     });
     // 다른 서랍: 장면이 어두워지고 책상 서랍이 닫힌 뒤, 서랍 고르기 판이 뜬다(왁뿌팝 서랍 페이지와 같다)
@@ -82,10 +97,10 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       }, 450);
     });
     on(closeFilm, "ended", () => m.classList.add("pick"));
-    // 이 서랍 다시 열기: 고르기 판을 닫고, 빛이 번지며 캡슐 장면으로 돌아온다
-    back.current = () => { m.classList.remove("pick", "closing"); busy = false; arrive(); };
+    // 이 서랍 다시 열기: 고르기 판을 닫고 서랍 열리는 영상부터 다시 본다
+    back.current = start;
     try { if (sessionStorage.getItem("letpang-sound") === "on") { muted = false; sound.textContent = "소리 끄기"; } } catch {}
-    play(day);
+    begin();
 
     // 서랍 속 단서: 손이 닿으면 그 자리가 잠깐 밝아지고 한마디만 남긴다. 가끔은 저절로 반짝인다
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -111,8 +126,8 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       puppy: (k) => [[1, 1], [1 + .07 * k, 1], [1, 1 + .06 * k], [1 + .035 * k, 1 + .01 * k], [1, 1 + .02 * k], [1, 1]].map(([x, y]) => ({ transform: `scale(${x}, ${y})` })),
       // 금 간 볼: 별이 반짝일 때 움찔 떤다(왁뿌팝 서랍과 같다)
       ball: (k) => [[0, 0], [.03, 1.2], [.035, -1], [.03, .7], [.025, -.3], [0, 0]].map(([g, rot]) => ({ transform: `scale(${1 + g * Math.min(k, 1.5)}) rotate(${rot * k}deg)` })),
-      // 빈 캡슐: 바닥을 축으로 데구르 흔들린다
-      capsule: (k) => [0, -6, 4.5, -2.5, 1, 0].map((r) => ({ transform: `scale(1.03) rotate(${r * k}deg)` })),
+      // 빈 캡슐: 투명한 플라스틱이라 오려 낸 조각에 바탕이 함께 들어 있다. 움직이면 바탕까지 움직이니, 제자리에서 불빛이 스치듯 반짝인다
+      capsule: (k) => [{ filter: "none" }, { filter: `brightness(${1 + .22 * Math.min(k, 1.5)}) saturate(${1 + .2 * Math.min(k, 1.5)})`, offset: .45 }, { filter: "none" }],
       dent: () => [{ opacity: 1 }, { opacity: 1 }],
     };
     const time: Record<Kind, number> = { clock: 700, fur: 1400, star: 1100, puppy: 900, ball: 520, capsule: 1200, dent: 1 };
@@ -121,12 +136,19 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       about.querySelectorAll<HTMLElement>(`.clue.${kind}`).forEach((el) => {
         const t = kind === "clock" && k <= 1 ? 400 : time[kind];
         el.animate(moves[kind](k), { duration: t * (k > 1 ? 1.15 : 1), easing: "ease-in-out" });
+        // 캡슐은 비스듬한 빛줄기가 플라스틱 위를 지나간다
+        if (kind === "capsule") el.animate([{ backgroundPosition: "130% 0" }, { backgroundPosition: "-30% 0" }], { duration: time.capsule * (k > 1 ? 1.3 : 1.6), easing: "ease-in-out", pseudoElement: "::after" });
         el.querySelector("i")?.animate([{ opacity: 0, scale: .7 }, { opacity: Math.min(1, .6 * k), scale: 1, offset: .25 }, { opacity: 0, scale: 1.1 }], { duration: 1300, easing: "ease-out" });
       });
     };
     let hush = 0;
+    // 찾은 단서 수: 가로·세로 그림에 같은 단서가 하나씩 있어 종류로 센다
+    const count = $<HTMLElement>("count"), found = new Set<string>(), total = new Set(Array.from(about.querySelectorAll<HTMLElement>(".clue"), (c) => c.dataset.kind)).size;
+    const tally = () => { count.textContent = found.size === total ? "다 찾았어요" : `단서 ${found.size} / ${total}`; };
+    tally();
     about.querySelectorAll<HTMLElement>(".clue").forEach((b) => on(b, "click", () => {
       const kind = b.dataset.kind as Kind;
+      found.add(kind); tally();
       glow(kind, 1.8);
       whisper.textContent = words[kind]; whisper.classList.add("show");
       clearTimeout(hush); hush = window.setTimeout(() => whisper.classList.remove("show"), 3800);
@@ -145,7 +167,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     return () => {
       alive = false; ac.abort();
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
-      for (const v of [day, night, film, closeFilm]) v.pause();
+      for (const v of [open, openSound, day, night, film, closeFilm]) v.pause();
     };
   }, []);
 
@@ -161,6 +183,8 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
       <section className="gpd-m" id="gpd-m" aria-label="가챠팝 서랍">
         <video className="day" id="gpd-day" src={`${P}day.mp4`} poster={`${P}day-poster.jpg`} muted playsInline preload="auto" />
         <video className="night" id="gpd-night" src={`${P}night.mp4`} muted playsInline preload="auto" />
+        <video className="open" id="gpd-open" src="/wakppop-drawer/drawer.mp4" poster="/wakppop-drawer/drawer-poster.jpg" muted playsInline preload="auto" />
+        <audio id="gpd-openSound" src="/wakppop-drawer/drawer-sound.mp3" preload="auto" />
         <video className="close" id="gpd-closeFilm" src="/wakppop-drawer/drawer-close.mp4" muted playsInline preload="none" />
         <div className="blur" aria-hidden="true" />
         <div className="box">
@@ -169,7 +193,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
           <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지 캡슐"><i aria-hidden="true" /></button>
         </div>
         <div className="light" aria-hidden="true" />
-        <p className="top">세 번째 기억</p>
+        <div className="top"><DrawerStep current={3} /></div>
         <p className="note">아직, 접혀 있어요.</p>
         <div className="dim" aria-hidden="true" />
         <div className="choice" role="group" aria-label="다음으로">
@@ -214,6 +238,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
         <div className="copy">
           <h1 id="gpd-about-title">가챠팝</h1>
           <p className="hint">가챠팝 어딘가에, 이 서랍의 이야기가 숨어 있어요.</p>
+          <p className="count" id="gpd-count" aria-live="polite" />
           <p className="whisper" id="gpd-whisper" aria-live="polite" />
           <div className="stores">{store}</div>
           <p className="fine">{page.fineprint}</p>

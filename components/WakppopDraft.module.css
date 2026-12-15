@@ -1,0 +1,82 @@
+/* 왁뿌팝 소개 페이지 시안: 세계관 페이지의 밤 책상에서 시작해, 빛나는 서랍 안으로 들어간다. */
+.page { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-top: -56px; margin-bottom: -90px; min-height: calc(100svh - 70px); overflow: hidden; background: #120e18; color: #fff; text-align: center; word-break: keep-all; }
+
+/* 책상 사진. 서랍(사진 가로 69%, 세로 57.5%)을 중심으로 다가간다. */
+.desk { position: absolute; left: 0; right: 0; top: 0; height: calc(100svh - 70px); transform-origin: 50% 57.5%; transition: transform 1.9s cubic-bezier(.6, 0, .3, 1), opacity 1.2s ease .8s, filter 1.9s ease; }
+.blur { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(40px) saturate(1.15); opacity: .85; }
+.photo { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 3 / 4; translate: -50% 0; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.zoom .desk, .play .desk { transform: scale(7) translateX(calc((100svh - 70px) * -.1425)); opacity: 0; filter: brightness(1.6); }
+.play .desk { visibility: hidden; }
+
+.dust { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(circle, rgba(255,226,190,.9) 0 1.2px, transparent 2.4px), radial-gradient(circle, rgba(214,196,255,.8) 0 1px, transparent 2.2px), radial-gradient(circle, rgba(255,255,255,.7) 0 .8px, transparent 2px);
+  background-size: 397px 463px, 613px 349px, 281px 587px; background-position: 40px 60px, 230px 140px, 120px 300px; animation: drift 70s linear infinite; }
+@keyframes drift { to { background-position: 40px -403px, 230px -209px, 120px -287px; } }
+
+/* 서랍 안: 보랏빛이 도는 어둠 */
+.scene { position: relative; padding: clamp(48px, 8svh, 84px) 24px clamp(48px, 7svh, 80px); background: radial-gradient(ellipse 80% 55% at 50% 42%, rgba(190,140,240,.28), transparent 70%); opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.play .scene { opacity: 1; pointer-events: auto; }
+.eyebrow { margin: 0 0 12px; font-size: clamp(14px, 1.3vw, 16px); font-weight: 600; letter-spacing: .08em; color: rgba(255,255,255,.7); }
+.page h1 { margin: 0; font-size: clamp(26px, 3.6vw, 44px); font-weight: 600; letter-spacing: -.03em; line-height: 1.35; }
+
+.stage { position: relative; width: min(380px, 74vw); aspect-ratio: 1; margin: clamp(18px, 3.5svh, 40px) auto 0; }
+.lamp { position: absolute; inset: -40%; background: radial-gradient(closest-side, rgba(233,200,255,.34), rgba(205,160,255,.1) 55%, transparent); pointer-events: none; }
+.shadow { position: absolute; left: 18%; right: 18%; bottom: 3%; height: 7%; border-radius: 50%; background: rgba(6,4,10,.6); filter: blur(12px); }
+
+.item, .shards { position: absolute; inset: 8%; width: 84%; height: 84%; z-index: 1; }
+.item { animation: rise .9s cubic-bezier(.2, 1.5, .4, 1) both; -webkit-tap-highlight-color: transparent; }
+/* 불이 꺼지기 직전, 서랍 쪽으로 내려간다 */
+.leaving .item { animation: sink .4s ease-in both; }
+@keyframes sink { to { translate: 0 60%; scale: .25; opacity: 0; } }
+@keyframes rise { from { translate: 0 70%; scale: .2; opacity: 0; } }
+.ball { padding: 0; border: 0; background: none; cursor: pointer; }
+.ball img { width: 100%; height: 100%; object-fit: contain; animation: breathe 3.6s ease-in-out infinite; filter: drop-shadow(0 14px 22px rgba(8,5,14,.45)); }
+.ball svg { position: absolute; inset: 3%; width: 94%; height: 94%; overflow: visible; }
+.crack { fill: none; stroke: #1d1526; stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw .28s ease-out both; }
+/* 금의 한쪽 턱에 닿는 빛: 그린 선이 아니라 패인 틈처럼 보이게 */
+.edge { fill: none; stroke: rgba(255,255,255,.55); stroke-width: .35; stroke-linecap: round; stroke-linejoin: round; translate: .45px .45px; stroke-dasharray: 1; animation: draw .28s ease-out both; }
+.glow { fill: none; stroke: url(#draft-leak); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: blur(1.6px) drop-shadow(0 0 3px #fff); stroke-dasharray: 1; animation: draw .28s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes breathe { 50% { scale: 1.02; } }
+.soft { object-fit: contain; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; transform-origin: 50% 90%; filter: drop-shadow(0 14px 22px rgba(8,5,14,.45)); }
+
+/* 영상으로 연출하는 볼. 평소에는 첫 장면 그림이 숨 쉬고, 가끔 안에서 빛이 한 바퀴 돈다. 영상 바탕은 어두운 쪽이 버려지도록 섞는다. */
+.film { inset: -4%; width: 108%; height: 108%; padding: 0; border: 0; background: none; cursor: pointer; mix-blend-mode: lighten; -webkit-mask: radial-gradient(closest-side, #000 88%, transparent 100%); mask: radial-gradient(closest-side, #000 88%, transparent 100%); }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.film img { animation: breathe 3.6s ease-in-out infinite; }
+.film video { opacity: 0; }
+.playing img, .playing .shimmer { opacity: 0; animation: none; transition: opacity .15s .1s; }
+.playing video { opacity: 1; }
+.shimmer { position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; border-radius: 50%; opacity: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(14px);
+  background: conic-gradient(from 0deg, transparent 0 18%, rgba(255,110,190,.75) 28%, rgba(120,205,255,.75) 40%, rgba(255,240,170,.6) 50%, transparent 62%);
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 96%); mask: radial-gradient(closest-side, #000 55%, transparent 96%);
+  animation: swirl 7s ease-in-out 1.5s infinite; }
+@keyframes swirl { 0%, 55% { opacity: 0; rotate: 0deg; } 68% { opacity: .95; } 88% { opacity: .8; } 100% { opacity: 0; rotate: 330deg; } }
+/* 빛이 돌 때 문구가 떠올랐다 사라진다 */
+.whisper { opacity: 0; animation: whisper 7s ease-in-out 1.5s infinite; }
+.hush { animation: none; opacity: 0; }
+@keyframes whisper { 0%, 58% { opacity: 0; } 72%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+.shards { pointer-events: none; }
+.shards i { position: absolute; inset: 0; background-size: contain; background-position: center; background-repeat: no-repeat; animation: fly .75s cubic-bezier(.2, .7, .3, 1) both; }
+.shards::before { content: ""; position: absolute; inset: -20%; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(233,200,255,.5) 40%, transparent); animation: flash .5s ease-out both; }
+@keyframes fly { to { translate: var(--x) var(--y); rotate: var(--r); opacity: 0; scale: .7; } }
+@keyframes flash { from { opacity: .9; scale: .4; } to { opacity: 0; scale: 1.2; } }
+
+.note { min-height: 1.7em; margin: clamp(6px, 1.5svh, 16px) 0 0; font-size: clamp(15px, 1.5vw, 18px); font-style: italic; color: rgba(255,255,255,.78); }
+.drawers { display: inline-flex; gap: 10px; margin-top: 18px; padding: 8px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.drawers i { position: relative; width: 52px; height: 32px; border-radius: 6px; background: #2b2331; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.drawers i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; translate: -50% -50%; border-radius: 50%; background: rgba(255,255,255,.28); }
+.drawers .lit { background: linear-gradient(#e9c8ff, #b98cf0); box-shadow: 0 0 22px rgba(205,160,255,.85), 0 0 60px rgba(205,160,255,.4); animation: lit 3.2s ease-in-out infinite; }
+.drawers .lit::after { background: #fff; }
+@keyframes lit { 50% { box-shadow: 0 0 12px rgba(205,160,255,.6), 0 0 36px rgba(205,160,255,.25); } }
+.hint { margin: 8px 0 0; font-size: clamp(13px, 1.2vw, 15px); color: rgba(255,255,255,.55); }
+
+.store { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(26px, 5svh, 52px); }
+.store a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-size: 14px; font-weight: 600; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s; }
+.store a:hover { background: rgba(255,255,255,.24); }
+
+/* 불이 꺼지는 순간 */
+.night { position: absolute; inset: 0; z-index: 3; background: #07050b; opacity: 0; transition: opacity .32s ease; pointer-events: none; }
+.on { opacity: .94; }
+@media (prefers-reduced-motion: reduce) { .ball img, .film img, .shimmer, .dust, .drawers .lit { animation: none; } .whisper { animation: none; opacity: 1; } .desk { transition: opacity .6s; } }

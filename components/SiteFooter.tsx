@@ -3,64 +3,48 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { FaThreads, FaYoutube } from "react-icons/fa6";
 import { SITE } from "@/lib/site";
 
-const gameLinks: [string, string][] = [["한글팝", "/games/hangulpop"], ["일어팝", "/games/japanese-pop"], ["한글팝 트래블", "/games/hangulpop-travel"], ["한자팝", "/games/hanja-explorer"], ["영퀴방", "/games/younggwibang"], ["왁뿌팝", "/games/wakppop"], ["가챠팝", "/games/gachapop"], ["Color Sense", "/games/color-sense"], ["무지개다리", "/games/dasi-uri"]];
+const gameLinks: [string, string][] = [["한글팝", "/games/hangulpop"], ["일어팝", "/games/japanese-pop"], ["한글팝 트래블", "/games/hangulpop-travel"], ["한자팝", "/games/hanja-explorer"], ["영퀴방", "/games/younggwibang"], ["왁뿌팝", "/games/wakppop"], ["가챠팝", "/games/gachapop"], ["컬러냥", "/games/color-sense"], ["무지개다리", "/games/dasi-uri"]];
 
 export default function SiteFooter() {
   const pathname = usePathname();
   const en = pathname === "/en" || pathname.startsWith("/en/");
   const ja = pathname === "/ja" || pathname.startsWith("/ja/");
   const base = ja ? "/ja" : en ? "/en" : "";
+  const t = ja ? { about: "スタジオ紹介", support: "サポート", docs: "Letpang Docs", privacy: "プライバシーポリシー（英語）", terms: "利用規約（英語）", say: "いっしょに遊ぼう、パン！" }
+    : en ? { about: "About the studio", support: "Support", docs: "Letpang Docs", privacy: "Privacy policy", terms: "Terms of use", say: "Let's play. Pang!" }
+    : { about: "스튜디오 소개", support: "고객지원", docs: "렛팡독스", privacy: "개인정보 처리방침", terms: "이용약관", say: "같이 놀자, 팡!" };
+  const legal = ja ? "/en" : base;
   return (
-    <footer className="footer-content">
-      <div className="footer-grid">
-        <div className="footer-section">
-          <h3 className="footer-title">
-            <Image src="/art/letpang-logo-v3.webp" alt={SITE.name} width={696} height={237} className="footer-logo-img" />
-          </h3>
-          <p className="footer-desc">{ja ? "ゲームとアプリを作るインディースタジオです。" : en ? "A small indie studio making games with a little warmth." : "작지만 따뜻한 게임을 만드는 인디 스튜디오입니다."}</p>
+    <footer className="sf">
+      <div className="sf-top">
+        <div className="sf-me">
+          <Image src="/art/letpang-logo-v3.webp" alt={SITE.name} width={696} height={237} className="footer-logo-img" />
+          <p>{t.say}</p>
         </div>
-        
-        <div className="footer-section">
-          <h4 className="footer-heading">{ja ? "サイト案内" : en ? "Explore" : "바로가기"}</h4>
-          <nav className="footer-links">
-            <Link href={`${base}/about`}>{ja ? "スタジオ紹介" : en ? "About the studio" : "스튜디오 소개"}</Link>
-            <Link href={`${base}/support`}>{ja ? "サポート" : en ? "Support" : "고객지원"}</Link>
-          </nav>
-        </div>
-        
-        <div className="footer-section">
-          <h4 className="footer-heading">{ja ? "法的情報" : en ? "Legal" : "법적 고지"}</h4>
-          <nav className="footer-links">
-            <Link href={`${ja ? "/en" : base}/privacy`}>{ja ? "プライバシーポリシー（英語）" : en ? "Privacy policy" : "개인정보 처리방침"}</Link>
-            <Link href={`${ja ? "/en" : base}/terms`}>{ja ? "利用規約（英語）" : en ? "Terms of use" : "이용약관"}</Link>
-          </nav>
-        </div>
-        
-        <div className="footer-section">
-          <h4 className="footer-heading">{ja ? "お問い合わせ" : en ? "Get in touch" : "문의"}</h4>
-          <a href={`mailto:${SITE.email}`} className="footer-email">
-            {SITE.email}
-          </a>
+        <nav className="sf-col">
+          <Link href={`${base}/studio`}>{t.about}</Link>
+          <Link href={`${base}/support`}>{t.support}</Link>
+          <a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">{t.docs}</a>
+        </nav>
+        <nav className="sf-col">
+          <Link href={`${legal}/privacy`}>{t.privacy}</Link>
+          <Link href={`${legal}/terms`}>{t.terms}</Link>
+        </nav>
+        <div className="sf-col">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <div className="sf-sns">
+            <a href="https://www.youtube.com/@letpang" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FaYoutube aria-hidden="true" /></a>
+            <a href="https://www.threads.com/@let.pang" target="_blank" rel="noopener noreferrer" aria-label="Threads"><FaThreads aria-hidden="true" /></a>
+          </div>
         </div>
       </div>
-      
-      {!en && !ja && <nav className="footer-games" aria-label="렛팡 게임">
-        <span>GAMES</span>
+      {!en && !ja && <nav className="sf-games" aria-label="렛팡 게임">
         {gameLinks.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
       </nav>}
-
-      <nav className="footer-services" aria-label={ja ? "レットパンのその他のサービス" : en ? "Other Letpang services" : "렛팡의 다른 서비스"}>
-        <span>{ja ? "その他のサービス" : en ? "OTHER SERVICES" : "렛팡의 다른 서비스"}</span>
-        <a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">
-          {ja ? "Letpang Docs · HWPX文書変換" : en ? "Letpang Docs · HWPX Converter" : "렛팡독스 · HWPX 문서 변환기"}
-        </a>
-      </nav>
-
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
-      </div>
+      <p className="sf-copy">© {new Date().getFullYear()} {SITE.name}</p>
     </footer>
   );
 }
