@@ -1,6 +1,6 @@
 {
   "android": "2.9.44",
-  "ios": "2.9.41",
+  "ios": "2.9.43",
   "storeUrlIos": "https://apps.apple.com/app/id6762037956",
   "storeUrlAndroid": "https://play.google.com/store/apps/details?id=com.soujinne.hanjaexplorer",
   "forceUpdate": true,
@@ -80,8 +80,8 @@
     },
     "colorsense": {
       "ios": {
-        "latestVersion": "3.1.8",
-        "minimumVersion": "3.1.8",
+        "latestVersion": "3.1.10",
+        "minimumVersion": "3.1.10",
         "storeUrl": "https://apps.apple.com/app/id6756197799"
       },
       "android": {
