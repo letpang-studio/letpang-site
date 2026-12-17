@@ -39,7 +39,50 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     const arrive = () => {
       if (!alive || m.classList.contains("scene")) return;
       m.classList.add("flash");
-      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("flash", "night-on"); m.classList.add("scene"); later(offer, 4500); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { m.classList.remove("flash", "night-on"); m.classList.add("scene"); later(knocking, 2600); later(offer, 4500); }));
+    };
+    // 캡슐이 눌러 달라는 듯 저 혼자 달그락거린다(왁뿌팝 서랍의 볼과 같은 방식). 소리는 밤 영상에서 캡슐이 떨어질 때 나는 소리다
+    // 짧은 소리는 Web Audio로 낸다. 아이폰은 손길 없이 새 audio 요소를 재생하지 못해서, 손이 닿을 때 깨워 둔 소리 판에 얹는다
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) nav.audioSession.type = "playback";
+    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new Ctx();
+    let clacks: (AudioBuffer | null)[] = [];
+    Promise.all(["clack1.mp3", "clack2.mp3"].map((f) => fetch(P + f).then((res) => res.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).catch(() => null))).then((b) => { clacks = b; });
+    const wake = () => { if (ctx.state !== "running") ctx.resume().catch(() => {}); };
+    for (const type of ["pointerdown", "touchend", "keydown"]) on(document, type, wake);
+    wake();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const toy = capsule.querySelector<HTMLElement>(".toy")!, halo = capsule.querySelector<HTMLElement>("i")!;
+    // 단서 찾기로 내려가 장면이 화면에서 거의 벗어나면 멈추고, 다시 올라오면 이어진다
+    let away = false;
+    const seen = new IntersectionObserver(([e]) => { away = e.intersectionRatio < .35; }, { threshold: [0, .35, 1] });
+    seen.observe(m);
+    const hit = (power: number, light: boolean, roll = 0) => {
+      if (busy || away || !m.classList.contains("scene")) return;
+      if (!still) {
+        if (roll) {
+          const x = 1.4 * roll, rot = 5 * roll;
+          toy.animate([{ transform: "none" }, { transform: `translate(${x}%, ${-.5 * power}%) rotate(${rot}deg)`, offset: .3 }, { transform: `translate(${-x * .4}%, 0) rotate(${-rot * .4}deg)`, offset: .7 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
+        } else {
+          const tilt = (Math.random() < .5 ? -1 : 1) * 1.6 * power;
+          toy.animate([{ transform: "none" }, { transform: `translateY(${-1.8 * power}%) rotate(${tilt}deg)`, offset: .35 }, { transform: `translateY(0) rotate(${-tilt * .4}deg)`, offset: .75 }, { transform: "none" }], { duration: 240, easing: "ease-out" });
+        }
+        if (light) halo.animate([{ opacity: .4 }, { opacity: 1, offset: .25 }, { opacity: .4 }], { duration: 900, easing: "ease-out" });
+      }
+      const buf = clacks[Math.floor(Math.random() * clacks.length)];
+      if (muted || !buf || ctx.state !== "running") return;
+      const src = ctx.createBufferSource(), gain = ctx.createGain();
+      src.buffer = buf; src.playbackRate.value = .9 + Math.random() * .2; gain.gain.value = Math.min(1, .3 + .45 * power);
+      src.connect(gain).connect(ctx.destination); src.start();
+    };
+    // 달그락거리는 박자: 매번 조금씩 다르게, 가끔 한 번은 옆으로 살짝 구른다
+    const rhythms = [[0, 260], [0, 230, 470], [0, 900, 1150], [0, 320, 1350, 1580, 1820], [0, 600, 820, 1050]];
+    const knocking = () => {
+      const beats = rhythms[Math.floor(Math.random() * rhythms.length)], side = Math.random() < .5 ? -1 : 1;
+      const rollAt = Math.random() < .4 ? beats.length - 1 : -1;
+      beats.forEach((t, i) => later(() => hit(.65 + Math.random() * .4, i === beats.length - 1, i === rollAt ? side : 0), t + (i ? (Math.random() - .5) * 90 : 0)));
+      later(knocking, 5500 + Math.random() * 3000);
     };
     // 처음: 책상 서랍이 열리고(왁뿌팝 서랍과 같은 영상), 그 빛 속에서 낮 영상이 이어진다
     const toDay = () => {
@@ -103,7 +146,6 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     begin();
 
     // 서랍 속 단서: 손이 닿으면 그 자리가 잠깐 밝아지고 한마디만 남긴다. 가끔은 저절로 반짝인다
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const words: Record<string, string> = {
       clock: "2시 22분. 그 밤에도 이 시각이었어.",
       fur: "회색 털. 창틀에 걸려 있었어.",
@@ -165,7 +207,7 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
     tick(); const clock = window.setInterval(tick, 20000);
 
     return () => {
-      alive = false; ac.abort();
+      alive = false; ac.abort(); seen.disconnect(); ctx.close().catch(() => {});
       timers.forEach(clearTimeout); loops.forEach(clearTimeout); clearTimeout(hush); clearInterval(clock);
       for (const v of [open, openSound, day, night, film, closeFilm]) v.pause();
     };
@@ -190,7 +232,10 @@ export default function GachapopDrawer({ page }: { page: GamePage }) {
         <div className="box">
           <img className="plate" src={`${P}plate.jpg`} alt="" />
           <video className="film" id="gpd-film" src={`${P}open.mp4`} playsInline preload="auto" />
-          <button className="capsule" id="gpd-capsule" type="button" aria-label="쪽지 캡슐"><i aria-hidden="true" /></button>
+          <img className="under" src={`${P}capsule-under.webp`} alt="" />
+          <button className="capsule rattle" id="gpd-capsule" type="button" aria-label="쪽지 캡슐">
+            <img className="toy" src={`${P}capsule.webp`} alt="" draggable={false} /><i aria-hidden="true" />
+          </button>
         </div>
         <div className="light" aria-hidden="true" />
         <div className="top"><DrawerStep current={3} /></div>

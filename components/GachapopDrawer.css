@@ -36,6 +36,10 @@
 .gpd .capsule:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .gpd .capsule i{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
   background:radial-gradient(closest-side,rgba(255,226,170,.55),rgba(255,190,140,.22) 55%,transparent)}
+/* 달그락거리는 캡슐: 배경 그림에서 오려 낸 캡슐(960 그림의 340,460에서 320칸). 밑에는 캡슐을 지운 조각이 깔려 있다 */
+.gpd .capsule.rattle,.gpd .under{left:35.4167%;top:47.9167%;width:33.3333%;height:33.3333%}
+.gpd .toy{display:block;width:100%;height:100%;transform-origin:50% 96%}
+.gpd-m.playing .under{visibility:hidden}
 .gpd-m.scene .capsule i{animation:gpd-glow 3.6s ease-in-out infinite}
 .gpd-m.playing .capsule{visibility:hidden}
 @keyframes gpd-glow{0%,100%{opacity:.15}50%{opacity:.85}}
