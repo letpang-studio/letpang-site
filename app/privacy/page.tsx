@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = { title: "개인정보 처리방침", alternates: { canonical: "/privacy", languages: { ko: "/privacy", en: "/en/privacy" } } };
 
 export default function PrivacyPage() {
-  const effectiveDate = "2026-11-30";
+  const effectiveDate = "2026-12-19";
 
   return (
     <div className="doc-page">
@@ -84,6 +84,21 @@ export default function PrivacyPage() {
         </p>
       </div>
 
+      <div className="content-card" id="gachapop-invites">
+        <h2>가챠팝 친구 초대 · GachaPop Invitations</h2>
+        <p><span className="lang-tag">KR</span>
+          친구 초대는 선택 사항입니다. 코드 발급이나 등록에 동의하면 무작위 참여 ID, 초대 코드와 연결 관계, 최초 뽑기의 처리 상태 및 보상 지급·수령 내역을 서버에 저장합니다. 보상을 지급하고 중복을 방지하기 위해서만 사용합니다. 참여 키는 기기에 보관하며 연락처, 카카오톡 계정, 대화 내용, 수집 목록은 수집하지 않습니다. 공유할 앱과 상대방은 직접 선택합니다.
+        </p>
+        <p>Cloudflare Workers 및 D1을 통해 처리하며 서버 위치에 따라 국외에서 처리될 수 있습니다. 통신 보안과 요청 제한을 위해 IP 주소가 일시적으로 처리됩니다. 미완료 초대는 7일, 그 밖의 참여 기록은 마지막 활동 후 1년이 지나면 일일 정리 시 삭제합니다. 설정 → 친구 초대 · 코드 입력 → 초대 기록 삭제에서 직접 삭제할 수 있습니다. 수집 기록은 그대로 유지됩니다. 상대방이 이미 받은 보상 기록은 유지되며 삭제 문의는 hello@letpang.com으로 보내 주세요.</p>
+        <p><span className="lang-tag">EN</span>
+          Invitations are optional. When you agree to issue or redeem a code, we store a random participant ID, referral code and link between participants, first pull status and reward receipts solely to deliver rewards and prevent duplicates. The access key stays on your device. We do not collect your contacts, KakaoTalk account, chats or collection. You choose the app and recipient for sharing.
+        </p>
+        <p>Cloudflare Workers and D1 may process this data abroad. IP addresses are temporarily processed for network security and request limits. Daily cleanup removes incomplete invitations after 7 days and other records after one year of inactivity. Delete your data in Settings → Invite or enter code → Delete invite data. Your collection and rewards already received by others are preserved. For help, email hello@letpang.com.</p>
+        <p><span className="lang-tag">JA</span>
+          友達招待は任意です。同意してコードを発行・登録すると、報酬付与と重複防止のため、ランダムな参加ID、招待コード・招待関係、初回ガチャの処理状況と報酬記録を保存します。鍵は端末に保存し、連絡先、カカオトークのアカウント、会話、コレクションは取得しません。Cloudflare WorkersとD1により国外で処理される場合があります。IPアドレスは通信保護と回数制限のため一時的に処理されます。未完了の招待は7日後、その他は最終利用から1年後に毎日の処理で削除します。設定 → 友達招待・コード入力 → 招待記録を削除で削除できます。コレクションや相手の受取済み報酬は残ります。
+        </p>
+      </div>
+
       <div className="content-card" id="wakppop-ios-analytics">
         <h2>5. Wakppop iOS · Analytics and Privacy Choices</h2>
         <p><span className="lang-tag">EN</span>
@@ -93,7 +108,7 @@ export default function PrivacyPage() {
           iOS 왁뿌팝은 Google Analytics for Firebase로 최초 실행·세션·앱 이용과 연결된 Google Ads 계정의 설치 광고 성과를 측정합니다. SDK 기능과 동의 상태에 따라 앱 인스턴스 식별자, 기기·앱 정보, IP에서 추정한 대략적인 위치, 실행·화면·세션 정보 및 상품·가격 등 인앱 구매·구독 정보가 처리될 수 있습니다. 이번 연동 코드는 게임 닉네임이나 계정 ID를 Firebase에 전송하지 않습니다.
         </p>
         <p><span className="lang-tag">EN</span>
-          Google AdMob provides advertising and may process advertising identifiers, ad interactions and technical diagnostics in accordance with applicable privacy choices. Where required, Google's consent form lets you choose advertising and analytics purposes. You can revisit it in the app under My → Settings → Ad privacy choices when that option is required for your region. Analytics remains disabled while its consent status is missing, unknown, unconfigured or denied. Withdrawing analytics consent stops subsequent Analytics collection; it does not automatically delete data already processed. Apple's tracking permission is separate, and declining it does not prevent playing the game.
+          Google AdMob provides advertising and may process advertising identifiers, ad interactions and technical diagnostics in accordance with applicable privacy choices. Where required, Google&apos;s consent form lets you choose advertising and analytics purposes. You can revisit it in the app under My → Settings → Ad privacy choices when that option is required for your region. Analytics remains disabled while its consent status is missing, unknown, unconfigured or denied. Withdrawing analytics consent stops subsequent Analytics collection; it does not automatically delete data already processed. Apple&apos;s tracking permission is separate, and declining it does not prevent playing the game.
         </p>
         <p><span className="lang-tag">KR</span>
           Google AdMob은 광고를 제공하며 해당 개인정보 선택에 따라 광고 식별자, 광고 이용 정보와 기술 진단 정보를 처리할 수 있습니다. 필요한 지역에서는 Google 동의 화면에서 광고·분석 목적을 선택합니다. 지역에 따라 제공되는 마이 → 설정 → 광고 개인정보 설정에서 다시 선택할 수 있습니다. 분석 동의 값이 없거나 미정·미설정·거부 상태이면 분석 수집을 끄며, 분석 동의를 철회하면 이후 분석 수집을 중단합니다. 철회가 이미 처리된 데이터의 자동 삭제를 의미하지는 않습니다. Apple 추적 권한은 별도이며 거부해도 게임을 이용할 수 있습니다.
@@ -105,7 +120,7 @@ export default function PrivacyPage() {
           2026년 10월 23일 확인한 Analytics 속성의 보관 설정은 이벤트 수준 데이터 2개월, 사용자 수준 데이터 14개월이며 새 활동 시 사용자 데이터 보관 기간을 재설정합니다. 이 설정은 합산 데이터를 기반으로 하는 대부분의 표준 보고서에는 적용되지 않습니다.
         </p>
         <p><span className="lang-tag">EN</span>
-          Google processes this information through its Analytics and advertising services. For details, see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>. Contact hello@letpang.com for access, deletion or other privacy requests; we will handle requests subject to applicable requirements and available service controls.
+          Google processes this information through its Analytics and advertising services. For details, see <a href="https://policies.google.com/privacy">Google&apos;s Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>. Contact hello@letpang.com for access, deletion or other privacy requests; we will handle requests subject to applicable requirements and available service controls.
         </p>
         <p><span className="lang-tag">KR</span>
           Google의 분석·광고 서비스를 통해 위 정보가 처리됩니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>과 <a href="https://firebase.google.com/support/privacy?hl=ko">Firebase 개인정보 안내</a>에서 확인할 수 있습니다. 열람·삭제 등 개인정보 관련 요청은 hello@letpang.com으로 문의해 주세요. 관련 요건과 서비스에서 제공하는 제어 범위에 따라 처리합니다.
