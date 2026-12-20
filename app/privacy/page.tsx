@@ -84,6 +84,13 @@ export default function PrivacyPage() {
         </p>
       </div>
 
+      <div className="content-card" id="gachapop-ideas">
+        <h2>가챠팝 함께 만들어요 · GachaPop Ideas</h2>
+        <p><span className="lang-tag">KR</span> 선택 기능입니다. 기기에 무작위 게시판 키를 만들고 서버에는 그 해시와 제안 내용, 언어, 처리 상태, 시각, 하트·신고·차단 기록을 저장합니다. 게시판 운영과 중복 방지에 쓰이며 지갑과 연결하지 않습니다. 승인된 제안과 하트 수만 공개합니다. 연락처나 개인정보를 적지 마세요. 내 제안에서 글을 삭제할 수 있으며 중복 방지 기록은 남습니다. 앱 삭제 시 해당 기기의 관리 키를 잃을 수 있습니다. Supabase에서 처리하며 게시판 운영 기간 동안 보관합니다. 삭제 문의는 hello@letpang.com으로 보내 주세요.</p>
+        <p><span className="lang-tag">EN</span> Ideas is optional. Supabase stores a hashed random device key separate from your wallet, proposals, language, status, dates, hearts, reports and blocks for moderation and duplicate prevention while the board operates. Only approved posts and heart counts are public. Do not include personal details. You can remove text under My ideas. Duplicate prevention records remain. Uninstalling may remove your key. For deletion, contact hello@letpang.com.</p>
+        <p><span className="lang-tag">JA</span> 提案機能は任意です。運営と重複防止のため、ウォレットとは別のランダムキーのハッシュ、提案内容、言語、状態、日時、ハート、通報、ブロックを運営期間中にSupabaseで保管します。承認済みの投稿とハート数のみ公開します。個人情報を書かないでください。自分の提案から本文を削除できます。重複防止記録は残ります。アプリ削除でキーを失う場合があります。削除のご相談は hello@letpang.com まで。</p>
+      </div>
+
       <div className="content-card" id="gachapop-wallet">
         <h2>가챠팝 루비 지갑 · GachaPop Ruby Wallet</h2>
         <p><span className="lang-tag">KR</span>
@@ -220,4 +227,3 @@ export default function PrivacyPage() {
     </div>
   );
 }
-

@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./requests.module.css";
 
-const boards = { ko: "한국어", ja: "일본어" } as const;
+const boards = { ko: "한국어", ja: "일본어", en: "영어" } as const;
 type Board = keyof typeof boards;
 
-const categories = { wax: "왁뿌볼", squishy: "말랑이", slime: "슬라임", keycap: "키캡" };
+const categories = { friend: "친구", series: "시리즈", sticker: "이모티콘", scene: "스티커북", wax: "왁뿌볼", squishy: "말랑이", slime: "슬라임", keycap: "키캡" };
 const timestamp = new Intl.DateTimeFormat("ko-KR", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -23,6 +24,7 @@ type Request = {
   created_at: string;
   vote_ends_at?: string;
   hearts?: number;
+  reports?: number;
 };
 type Queue = {
   total: number;
@@ -30,6 +32,8 @@ type Queue = {
   candidates?: Request[];
   in_production?: Request[];
   hidden_requests?: Request[];
+  voting?: Request[];
+  released?: Request[];
 };
 type Decision = "open" | "hidden" | "making" | "released" | "restore";
 const decisionLabels: Record<Decision, string> = {
@@ -55,7 +59,7 @@ function connect() {
   );
 }
 
-export default function RequestQueue() {
+export default function RequestQueue({ gacha = false }: { gacha?: boolean }) {
   const client = useRef<ReturnType<typeof connect> | null>(null);
   const refreshController = useRef<AbortController | null>(null);
   const busyAction = useRef(false);
@@ -77,13 +81,18 @@ export default function RequestQueue() {
         setDenied(false);
         setNotice("");
       }
+      if (!gacha && next && event === "SIGNED_IN" && sessionStorage.getItem("returnToGacha") === "yes") {
+        sessionStorage.removeItem("returnToGacha");
+        window.location.replace("/games/gachapop/requests");
+        return;
+      }
       setSession(next);
     });
     return () => {
       data.subscription.unsubscribe();
       refreshController.current?.abort();
     };
-  }, []);
+  }, [gacha]);
 
   const load = useCallback(async (owner: string, board: Board) => {
     refreshController.current?.abort();
@@ -92,10 +101,10 @@ export default function RequestQueue() {
     setLoading(true);
     setDenied(false);
     const instance = client.current!;
-    let { data, error } = await instance.rpc("toy_request_moderation_queue_for_board", { p_board: board })
+    let { data, error } = await instance.rpc(gacha ? "gacha_queue" : "toy_request_moderation_queue_for_board", { p_board: board })
       .abortSignal(controller.signal);
     if (controller.signal.aborted) return;
-    if (error?.code === "PGRST202") {
+    if (!gacha && error?.code === "PGRST202") {
       ({ data, error } = await instance.rpc("toy_request_moderation_queue").abortSignal(controller.signal));
       if (!error && data) {
         const shared = data as Queue;
@@ -122,7 +131,7 @@ export default function RequestQueue() {
       return;
     }
     setQueue({ owner, board, data: data as Queue });
-  }, []);
+  }, [gacha]);
 
   const owner = session?.user.id;
   useEffect(() => {
@@ -131,10 +140,12 @@ export default function RequestQueue() {
 
   async function login() {
     setNotice("");
+    if (gacha) sessionStorage.setItem("returnToGacha", "yes");
+    else sessionStorage.removeItem("returnToGacha");
     const { error } = await client.current!.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: window.location.origin + window.location.pathname,
+        redirectTo: window.location.origin + "/games/wakppop/requests",
         queryParams: { prompt: "select_account" },
       },
     });
@@ -152,7 +163,7 @@ export default function RequestQueue() {
     setSelected(id);
     setNotice("");
     try {
-      const { data, error } = await client.current!.rpc("toy_request_moderate", {
+      const { data, error } = await client.current!.rpc(gacha ? "gacha_moderate" : "toy_request_moderate", {
         p_id: id,
         p_status: status === "restore" ? "open" : status,
       });
@@ -189,12 +200,21 @@ export default function RequestQueue() {
     { title: "숨긴 요청", requests: list.hidden_requests ?? [], decisions: ["restore"], empty: "숨긴 요청이 없어요.", collapsible: true },
   ] : [];
 
+  if (gacha && list) {
+    sections.splice(1, 0, {title: "투표 중", requests: list.voting ?? [], decisions: ["hidden"], empty: "투표 중인 요청이 없어요."});
+    sections.splice(4, 0, {title: "출시 완료", requests: list.released ?? [], decisions: ["hidden"], empty: "출시 완료된 요청이 없어요."});
+    for (const section of sections) {
+      if (section.decisions.includes("making") || section.decisions.includes("released")) section.decisions.unshift("hidden");
+    }
+  }
+
   return (
     <main className={styles.shell}>
       <header className={styles.header}>
         <div>
-          <p className={styles.brand}>왁뿌팝</p>
-          <h1>장난감 요청 관리</h1>
+          <p className={styles.brand}>{gacha ? "가챠팝" : "왁뿌팝"}</p>
+          <h1>{gacha ? "함께 만들어요 · 요청 관리" : "장난감 요청 관리"}</h1>
+          <Link href={gacha ? "/games/wakppop/requests" : "/games/gachapop/requests"}>{gacha ? "왁뿌팝" : "가챠팝"} 요청 관리로 이동 ›</Link>
         </div>
         {session && <button className={styles.secondary} type="button" disabled={!!selected} onClick={() => void logout()}>로그아웃</button>}
       </header>
@@ -214,7 +234,7 @@ export default function RequestQueue() {
       ) : (
         <section aria-labelledby="queue-heading">
           <div className={styles.boardTabs} role="group" aria-label="요청 언어">
-            {(Object.keys(boards) as Board[]).map(language => (
+            {(Object.keys(boards) as Board[]).filter(key => gacha || key !== "en").map(language => (
               <button key={language} type="button" aria-pressed={board === language} disabled={!!selected} onClick={() => {
                 if (language === board) return;
                 refreshController.current?.abort();
@@ -235,7 +255,7 @@ export default function RequestQueue() {
               <ul className={styles.list}>{section.requests.map(request => (
               <li className={styles.card} key={request.id}>
                 <div className={styles.meta}>
-                  <span>{categories[request.category]}{request.hearts !== undefined && ` · 하트 ${request.hearts}개`}</span>
+                  <span>{categories[request.category]}{request.reports ? ` · 신고 ${request.reports}건` : ""}{request.hearts !== undefined && ` · 하트 ${request.hearts}개`}</span>
                   <time dateTime={request.vote_ends_at ?? request.created_at}>{timestamp.format(new Date(request.vote_ends_at ?? request.created_at))}{request.vote_ends_at && " 마감"}</time>
                 </div>
                 <h4 lang={board}>{request.title}</h4>
