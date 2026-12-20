@@ -1,5 +1,6 @@
 "use client";
 
+import { Usage } from "../../gachapop/requests/usage";
 import Link from "next/link";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -213,11 +214,12 @@ export default function RequestQueue({ gacha = false }: { gacha?: boolean }) {
       <header className={styles.header}>
         <div>
           <p className={styles.brand}>{gacha ? "가챠팝" : "왁뿌팝"}</p>
-          <h1>{gacha ? "함께 만들어요 · 요청 관리" : "장난감 요청 관리"}</h1>
+          <h1>{gacha ? "이용 통계 · 요청 관리" : "장난감 요청 관리"}</h1>
           <Link href={gacha ? "/games/wakppop/requests" : "/games/gachapop/requests"}>{gacha ? "왁뿌팝" : "가챠팝"} 요청 관리로 이동 ›</Link>
         </div>
         {session && <button className={styles.secondary} type="button" disabled={!!selected} onClick={() => void logout()}>로그아웃</button>}
       </header>
+      {gacha && session && !denied && queue?.owner === session.user.id && <Usage key={session.user.id} token={session.access_token} />}
       <p className={styles.notice} role="status">{notice}</p>
       {session === undefined ? <section className={styles.card}>접속을 확인하고 있어요.</section> : !session ? (
         <section className={styles.card}>

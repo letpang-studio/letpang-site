@@ -91,6 +91,13 @@ export default function PrivacyPage() {
         <p><span className="lang-tag">JA</span> 提案機能は任意です。運営と重複防止のため、ウォレットとは別のランダムキーのハッシュ、提案内容、言語、状態、日時、ハート、通報、ブロックを運営期間中にSupabaseで保管します。承認済みの投稿とハート数のみ公開します。個人情報を書かないでください。自分の提案から本文を削除できます。重複防止記録は残ります。アプリ削除でキーを失う場合があります。削除のご相談は hello@letpang.com まで。</p>
       </div>
 
+      <div className="content-card" id="gachapop-usage">
+        <h2>가챠팝 선택적 이용 통계 · GachaPop Usage Statistics</h2>
+        <p><span className="lang-tag">KR</span> 설정에서 동의한 경우에만 서비스 개선을 위해 날짜, 운영체제, 앱 버전과 빌드, 실험 그룹, 화면별 이용 시간, 재방문 및 기능별 이용 횟수, 광고·결제 금액과 통화를 Cloudflare에서 처리합니다. 일별 합계는 90일 동안 보관하며 국외에서 처리될 수 있습니다. 접속 IP는 요청 제한에만 사용하며 집계에 저장하지 않습니다. 통계에 기기·지갑 식별자, 영수증, 직접 작성한 문구는 포함하지 않습니다. 설정의 개인정보·광고 안내에서 언제든 공유를 중지할 수 있습니다.</p>
+        <p><span className="lang-tag">EN</span> Only if you opt in, Cloudflare processes dates, OS, app version and build, test group, time per screen, repeat visits, feature counts and ad and purchase amounts and currencies to improve the app. Daily totals are kept for 90 days and may be processed abroad. IP addresses are used for rate limiting and excluded from totals. No device or wallet IDs, receipts or custom messages are sent for analytics. Turn sharing off anytime in Settings under Privacy and ads.</p>
+        <p><span className="lang-tag">JA</span> 同意した場合のみ、サービス改善のため、日付、OS、アプリのバージョンとビルド番号、テストグループ、画面別の利用時間、再訪や機能の利用回数、広告・購入金額と通貨をCloudflareで処理します。日別集計は90日間保存し、国外で処理する場合があります。IPアドレスはリクエスト制限にのみ使用し、集計には保存しません。端末やウォレットのID、領収書、入力した文言は統計に含みません。設定のプライバシー・広告案内からいつでも共有を停止できます。</p>
+      </div>
+
       <div className="content-card" id="gachapop-wallet">
         <h2>가챠팝 루비 지갑 · GachaPop Ruby Wallet</h2>
         <p><span className="lang-tag">KR</span>
