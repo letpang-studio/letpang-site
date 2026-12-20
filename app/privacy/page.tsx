@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = { title: "개인정보 처리방침", alternates: { canonical: "/privacy", languages: { ko: "/privacy", en: "/en/privacy" } } };
 
 export default function PrivacyPage() {
-  const effectiveDate = "2026-12-19";
+  const effectiveDate = "2026-12-20";
 
   return (
     <div className="doc-page">
@@ -82,6 +82,23 @@ export default function PrivacyPage() {
           <span className="lang-tag">KR</span>
           위 목적 달성에 필요한 기간 동안만 정보를 보관합니다.
         </p>
+      </div>
+
+      <div className="content-card" id="gachapop-wallet">
+        <h2>가챠팝 루비 지갑 · GachaPop Ruby Wallet</h2>
+        <p><span className="lang-tag">KR</span>
+          루비 지갑은 선택 사항입니다. 지갑을 만들면 무작위 지갑 ID와 복구 코드를 발급합니다. 복구 코드는 기기에 저장하며, 서버는 인증 시 전달된 코드를 확인하고 해시값만 보관합니다. 코드를 다른 사람에게 알려주지 마세요. 앱을 지우거나 기기를 바꾸기 전에 별도로 보관하지 않으면 복구가 어려울 수 있습니다.
+        </p>
+        <p>잔액 복구, 구매 검증, 중복 지급 방지를 위해 지갑 ID, 거래 식별자의 해시, 상품, 지급·차감 수량, 교환한 친구, 처리 시각과 테스트 여부를 지갑 이용 기간 동안 보관합니다. 결제 시 무작위 ID를 Apple 또는 Google에 전달합니다. 서버는 Apple의 서명된 거래 또는 Google Play 구매 토큰을 검증하고 원본을 거래 내역에 저장하지 않습니다. 카드 정보는 수집하지 않습니다. 복구 범위는 잔액과 루비로 선택한 친구입니다.</p>
+        <p>Cloudflare Workers와 D1에서 처리하며 국외에서 처리될 수 있습니다. 보안과 요청 제한을 위해 IP 주소를 일시적으로 처리합니다. 거래 확인과 지갑 삭제 문의는 hello@letpang.com으로 보내 주세요. 복구 코드는 보내지 마세요. 삭제 시 잔액과 복구 권한이 사라집니다. 법령에 따라 보관해야 하는 기록은 해당 기간 동안 보관합니다.</p>
+        <p><span className="lang-tag">EN</span>
+          The optional Ruby Wallet creates a random ID and a recovery code. The code is kept on your device and sent for authentication. Only its hash is stored on our server. Keep a separate private copy before uninstalling or switching devices. Without it you may lose access. Only your balance and friends selected with rubies are restored.
+        </p>
+        <p>For recovery, verification and duplicate prevention, we keep the wallet ID, hashed transaction references, products, amounts credited or spent, selected friends, times and test status while your wallet is active. The store receives your random ID. We verify signed Apple transactions or Google Play tokens without storing the originals in the ledger. We do not collect card details. Cloudflare Workers and D1 may process data abroad. IP addresses are used temporarily for security and rate limits. Contact hello@letpang.com for transaction support or deletion. Never send your code. Deleting a wallet removes its balance and recovery access. Records required by law are kept for the applicable period.</p>
+        <p><span className="lang-tag">JA</span>
+          ルビーウォレットの利用は任意です。ランダムなIDと復旧コードを発行します。コードは端末に保存し認証時に送信します。サーバーにはハッシュのみを保存します。機種変更やアプリ削除の前に他人に見られない場所に控えてください。コードがないと復旧できない場合があります。復旧対象は残高とルビーで選んだ仲間です。
+        </p>
+        <p>復旧、購入確認、重複付与防止のため、利用期間中はID、取引識別子のハッシュ、商品、増減数、選んだ仲間、処理日時とテスト区分を保存します。決済時にストアへランダムIDを送信します。Appleの署名済み取引またはGoogle Playの購入トークンを検証し、原本を台帳に保存しません。カード情報は取得しません。Cloudflare WorkersとD1で国外処理される場合があります。IPアドレスを安全管理とリクエスト制限に一時利用します。取引確認・削除のご相談はhello@letpang.comまで。コードは送らないでください。削除すると残高と復旧権限を失います。法定保存義務のある記録は所定の期間保存します。</p>
       </div>
 
       <div className="content-card" id="gachapop-invites">
