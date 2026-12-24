@@ -61,9 +61,10 @@
         "storeUrl": "https://apps.apple.com/app/id6829125344"
       },
       "android": {
-        "latestVersion": "1.5.5",
-        "minimumVersion": "1.5.5",
-        "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app"
+        "latestVersion": "1.5.6",
+        "minimumVersion": "1.5.6",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app",
+        "latestBuild": 18
       }
     },
     "japanesepop": {
@@ -88,6 +89,14 @@
         "latestVersion": "3.1.10",
         "minimumVersion": "3.1.10",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.chroma"
+      }
+    },
+    "beadssok": {
+      "android": {
+        "latestVersion": "1.0",
+        "minimumVersion": "1.0",
+        "latestBuild": 10,
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.letpang.beadssok"
       }
     }
   }
