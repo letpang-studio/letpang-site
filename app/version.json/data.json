@@ -37,8 +37,8 @@
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
-        "latestVersion": "2.6.30",
-        "minimumVersion": "2.6.30",
+        "latestVersion": "2.6.31",
+        "minimumVersion": "2.6.31",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
     },
@@ -61,8 +61,8 @@
         "storeUrl": "https://apps.apple.com/app/id6829125344"
       },
       "android": {
-        "latestVersion": "1.5.3",
-        "minimumVersion": "1.5.3",
+        "latestVersion": "1.5.5",
+        "minimumVersion": "1.5.5",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app"
       }
     },
