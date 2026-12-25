@@ -31,7 +31,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
   </div>;
 
   const screenshotGallery = <WakppopToyCatalog locale={locale} preview={12} moreHref={waxballSitePath(locale,"/toys")} />;
-  // 커뮤니티는 waxball.letpang.com으로 모았습니다. 승인 관리는 /games/wakppop/requests 에서 그대로 합니다.
+  // 커뮤니티는 waxball.letpang.com으로 모았습니다. 승인 관리는 dash.letpang.com/ops 에서 합니다.
   const readMoreText = { ko: { title: "실물 장난감이 궁금하다면", links: [["/articles/safety-2026", "왁뿌볼과 말랑이, 2026년 안전 조사에서 나온 것들"], ["/articles/buying-checklist", "사기 전 포장에서 확인할 다섯 가지"], ["/articles", "읽을거리 전체 보기"]] }, en: { title: "Curious about the physical toys?", links: [["/articles/safety-2026", "What Korea's 2026 safety tests found"], ["/articles/buying-checklist", "Five things to check before you buy"], ["/articles", "All articles"]] }, ja: { title: "実物のおもちゃが気になったら", links: [["/articles/safety-2026", "2026年の安全調査でわかったこと"], ["/articles/buying-checklist", "買う前に確かめたい5つのこと"], ["/articles", "読み物をすべて見る"]] } }[locale]; const readMore = <nav className={styles.readMore} aria-label={readMoreText.title}><strong>{readMoreText.title}</strong>{readMoreText.links.map(([path, label]) => <a key={path} href={waxballSitePath(locale, path)}>{label} →</a>)}</nav>;
   const communityCard = <Link href={waxballSitePath(locale,"/community")} className={styles.glossaryCard}>
     <span className={styles.glossaryMark} aria-hidden="true">💬</span>
