@@ -1,5 +1,5 @@
 {
-  "android": "2.9.49",
+  "android": "2.9.50",
   "ios": "2.9.48",
   "storeUrlIos": "https://apps.apple.com/app/id6762037956",
   "storeUrlAndroid": "https://play.google.com/store/apps/details?id=com.soujinne.hanjaexplorer",
@@ -32,13 +32,13 @@
     },
     "wakppop": {
       "ios": {
-        "latestVersion": "2.6.29",
-        "minimumVersion": "2.6.29",
+        "latestVersion": "2.6.32",
+        "minimumVersion": "2.6.32",
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
-        "latestVersion": "2.6.31",
-        "minimumVersion": "2.6.31",
+        "latestVersion": "2.6.33",
+        "minimumVersion": "2.6.33",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.dh.pastelothello"
       }
     },
@@ -61,8 +61,8 @@
         "storeUrl": "https://apps.apple.com/app/id6829125344"
       },
       "android": {
-        "latestVersion": "1.5.6",
-        "minimumVersion": "1.5.6",
+        "latestVersion": "1.5.8",
+        "minimumVersion": "1.5.8",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app",
         "latestBuild": 18
       }
@@ -93,8 +93,8 @@
     },
     "beadssok": {
       "android": {
-        "latestVersion": "1.0",
-        "minimumVersion": "1.0",
+        "latestVersion": "1.0.1",
+        "minimumVersion": "1.0.1",
         "latestBuild": 10,
         "storeUrl": "https://play.google.com/store/apps/details?id=com.letpang.beadssok"
       }
