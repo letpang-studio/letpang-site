@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = { title: "개인정보 처리방침", alternates: { canonical: "/privacy", languages: { ko: "/privacy", en: "/en/privacy" } } };
 
 export default function PrivacyPage() {
-  const effectiveDate = "2026-12-20";
+  const effectiveDate = "2026-12-25";
 
   return (
     <div className="doc-page">
@@ -93,9 +93,9 @@ export default function PrivacyPage() {
 
       <div className="content-card" id="gachapop-usage">
         <h2>가챠팝 선택적 이용 통계 · GachaPop Usage Statistics</h2>
-        <p><span className="lang-tag">KR</span> 설정에서 동의한 경우에만 서비스 개선을 위해 날짜, 운영체제, 앱 버전과 빌드, 실험 그룹, 화면별 이용 시간, 재방문 및 기능별 이용 횟수, 광고·결제 금액과 통화를 Cloudflare에서 처리합니다. 일별 합계는 90일 동안 보관하며 국외에서 처리될 수 있습니다. 접속 IP는 요청 제한에만 사용하며 집계에 저장하지 않습니다. 통계에 기기·지갑 식별자, 영수증, 직접 작성한 문구는 포함하지 않습니다. 설정의 개인정보·광고 안내에서 언제든 공유를 중지할 수 있습니다.</p>
-        <p><span className="lang-tag">EN</span> Only if you opt in, Cloudflare processes dates, OS, app version and build, test group, time per screen, repeat visits, feature counts and ad and purchase amounts and currencies to improve the app. Daily totals are kept for 90 days and may be processed abroad. IP addresses are used for rate limiting and excluded from totals. No device or wallet IDs, receipts or custom messages are sent for analytics. Turn sharing off anytime in Settings under Privacy and ads.</p>
-        <p><span className="lang-tag">JA</span> 同意した場合のみ、サービス改善のため、日付、OS、アプリのバージョンとビルド番号、テストグループ、画面別の利用時間、再訪や機能の利用回数、広告・購入金額と通貨をCloudflareで処理します。日別集計は90日間保存し、国外で処理する場合があります。IPアドレスはリクエスト制限にのみ使用し、集計には保存しません。端末やウォレットのID、領収書、入力した文言は統計に含みません。設定のプライバシー・広告案内からいつでも共有を停止できます。</p>
+        <p><span className="lang-tag">KR</span> 설정에서 동의한 경우에만 서비스 개선을 위해 날짜, 운영체제, 앱 버전과 빌드, 실험 그룹, 화면별 이용 시간, 재방문 및 기능별 이용 횟수, 광고·결제 금액과 통화를 Cloudflare에서 처리합니다. 검색 결과의 선택·미선택·결과 없음 횟수와 이모티콘 공유·재사용 횟수는 Supabase에서도 처리합니다. 검색어 처리를 안내하는 화면에서 새로 동의한 경우, 앱 사전에 없는 검색어를 찾았을 때 결과가 없거나 고르지 않으면 입력한 문구와 언어를 Cloudflare로 보내 날짜별 횟수와 함께 보관하고 새 이모티콘 제작에 참고합니다. 30자를 넘거나 이메일, 링크, 전화번호, 주소로 보이는 문구는 제외하지만 이름 등은 완전히 걸러지지 않을 수 있으니 검색창에 개인정보를 입력하지 마세요. 문구를 기기와 연결하지 않으므로 보낸 뒤에는 특정 이용자의 문구를 찾아 지울 수 없습니다. 이 통계는 90일 동안 보관하며 국외에서 처리될 수 있습니다. 접속 IP는 요청 제한에만 사용하며 집계에 저장하지 않습니다. 통계에 기기·지갑 식별자, 영수증, 이모티콘에 직접 쓴 문구는 포함하지 않습니다. 설정의 개인정보·광고 안내에서 언제든 공유를 중지할 수 있습니다.</p>
+        <p><span className="lang-tag">EN</span> Only if you opt in, Cloudflare processes dates, OS, app version and build, test group, time per screen, repeat visits, feature counts and ad and purchase amounts and currencies to improve the app. Supabase also processes search outcome, sticker share and reuse counts. If you newly agree on a screen that explains search wording, and a search missing from the app’s dictionary finds nothing or ends without a pick, its wording and language are sent to Cloudflare and kept with daily counts to plan new stickers. Text over 30 characters or resembling emails, links, phone numbers or addresses is excluded, but names may not be fully filtered, so please do not search for personal details. Wording is not linked to a device, so we cannot find and delete a particular person’s searches after they are sent. These statistics are kept for 90 days and may be processed abroad. IP addresses are used for rate limiting and excluded from totals. No device or wallet IDs, receipts or messages written on stickers are sent for analytics. Turn sharing off anytime in Settings under Privacy and ads.</p>
+        <p><span className="lang-tag">JA</span> 同意した場合のみ、サービス改善のため、日付、OS、アプリのバージョンとビルド番号、テストグループ、画面別の利用時間、再訪や機能の利用回数、広告・購入金額と通貨をCloudflareで処理します。検索結果の選択・未選択・該当なしの回数と、スタンプの共有・再利用の回数はSupabaseでも処理します。検索語の扱いを説明する画面で新たに同意した場合、アプリの辞書にない検索語で結果がない、または選ばなかったときは、入力した文字と言語をCloudflareに送り、日別の回数とともに保存して新しいスタンプ作りの参考にします。30文字を超えるものや、メールアドレス、リンク、電話番号、住所と思われるものは除外しますが、名前などは完全に除外できない場合があるため、個人情報を検索しないでください。端末とは結び付けないため、送信後に特定の方の検索語を探して削除することはできません。これらの統計は90日間保存し、国外で処理する場合があります。IPアドレスはリクエスト制限にのみ使用し、集計には保存しません。端末やウォレットのID、領収書、スタンプに書いた文言は統計に含みません。設定のプライバシー・広告案内からいつでも共有を停止できます。</p>
       </div>
 
       <div className="content-card" id="gachapop-wallet">
