@@ -19,3 +19,14 @@
 .table table {width:100%; text-align:right; white-space:nowrap; font-size:.8rem}
 .table td,.table th {padding:.45rem; border-bottom:1px solid #eee9f3}
 .table th {background:#f8f4fc}
+
+.report .search {margin-top:1rem; background:#f8f4fc; border-radius:.95rem; padding:1rem}
+.search h3 {margin:0 0 .65rem; color:#462d55}
+.search p {margin-bottom:0; font-size:.82rem}
+.links {display:flex; flex-wrap:wrap; gap:.55rem}
+.links a {display:inline-flex; align-items:center; padding:.55rem .8rem; min-height:42px; border-radius:.7rem; background:white; border:1px solid #d8c6e5; font-weight:700; color:#593577}
+.links a:hover,.links a:focus-visible {text-decoration:underline}
+.report .status {padding:.8rem 1rem; margin:0 0 1rem; background:#eff9f5; border-radius:.8rem; color:#205747; word-break:keep-all}
+.report [role=alert] {color:#922746}
+.controls button:disabled {opacity:.7; cursor:wait}
+.breakdown summary {font-size:1rem; margin:1rem 0 .7rem}
