@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {ImageStats} from "./image-stats";
 import styles from "./usage.module.css";
 
 type Row = {
@@ -99,15 +100,16 @@ export function Usage({token}:{token:string}){
   const units=Array.from(new Set(rows.map(r=>r.currency).filter(Boolean))).sort();
   return <details className={styles.report} open>
     <summary>가챠팝 이용 통계</summary>
+    <ImageStats token={token}/>
     <div className={styles.search}>
-      <h3>이모티콘 검색 기록</h3>
+      <h3>이모티콘 검색 기록 · 동의 기기</h3>
       <div className={styles.links}>
         <a href={searchReport} target="_blank" rel="noopener noreferrer">전체 검색 기록 ↗</a>
         <a href={missedSearches} target="_blank" rel="noopener noreferrer">결과 없는 검색 ↗</a>
       </div>
       <p>Supabase 관리자 계정으로 열려요. 등록된 표현은 검색어별로, 미등록 표현은 원문 없이 건수만 집계해요.</p>
     </div>
-    <h3>게임 이용 기록</h3>
+    <h3>게임 이용 기록 · 동의 기기</h3>
     <p>한국 시간 기준 · 통계 공유에 동의한 기기만 포함해요. 기간과 필터는 게임 이용 기록에만 적용돼요.</p>
     <div className={styles.controls}>
       <select aria-label="기간" value={days} onChange={e=>period(+e.target.value)}>{[1,7,30,90].map(n=><option key={n} value={n}>{n===1?"오늘":"최근 "+n+"일"}</option>)}</select>
@@ -119,7 +121,7 @@ export function Usage({token}:{token:string}){
     {result&&"error" in result?<p role="alert">{result.error}</p>:!result?<p role="status">통계를 불러오고 있어요.</p>:<>
       <p role="status" className={styles.status}>
         <strong>{since===today?today:since+" ~ "+today}</strong> · {result.checked} 조회 완료<br/>
-        {rows.length?<>마지막 기록은 <strong>{activeDays[0]}</strong>이에요. 이 기간에 뽑기 {fmt(sum("draw")+sum("dailyDraw"))}회, 이모티콘 저장 {fmt(sum("stickerSave"))}회, 공유 {fmt(sum("stickerShare"))}회가 기록됐어요.</>:
+        {rows.length?<>마지막 기록 <strong>{activeDays[0]}</strong> · 동의한 기기에서 뽑기 {fmt(sum("draw")+sum("dailyDraw"))}회, 저장 {fmt(sum("stickerSave"))}회, 공유 {fmt(sum("stickerShare"))}회가 기록됐어요.</>:
           <>이 조건에 맞는 기록이 없어요. 통계 공유를 켜지 않은 기기의 활동은 표시되지 않아요.</>}
       </p>
       {rows.length>0&&<>
