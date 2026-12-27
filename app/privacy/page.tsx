@@ -84,6 +84,14 @@ export default function PrivacyPage() {
         </p>
       </div>
 
+      <div className="content-card" id="color-meow-usage">
+        <h2>컬러냥 이용 통계와 오류 집계 · Color Meow Analytics and Error Reporting</h2>
+        <p><span className="lang-tag">KR</span> 컬러냥 iOS·Android는 게임을 개선하고 오류를 해결하기 위해 운영체제, 앱 실행, 화면·방 이용 횟수와 머문 시간, 재방문 집계, 퍼즐·주문 등 플레이 결과, 광고 표시, 게임 코인 사용, 확인된 상품별 구매 횟수와 사전에 정의된 오류 유형을 Supabase에서 처리합니다. 통계는 일별 합계로 보관합니다. 이전 버전에서 이용 통계 또는 오류 보고를 거절한 선택은 해당 항목에 유지됩니다.</p>
+        <p>이 집계에는 계정·기기 식별자, 닉네임, 복원 코드, 결제 정보나 영수증, 오류 원문을 포함하지 않습니다. 서비스 제공 과정에서 접속 IP와 같은 기술 로그는 별도로 처리될 수 있습니다. 이 집계는 맞춤 광고를 제공하는 데 사용하지 않습니다.</p>
+        <p><span className="lang-tag">EN</span> Color Meow for iOS and Android uses Supabase to process operating system, app launches, screen and room visits and time spent, return-visit counts, gameplay outcomes such as puzzles and orders, ad impressions, in-game coin spending, confirmed purchase counts by product, and predefined error categories. We use these daily totals to improve the game and resolve errors. Prior choices to turn off usage statistics or error reporting remain in effect for those respective categories.</p>
+        <p>These totals exclude account or device identifiers, nicknames, recovery codes, payment details or receipts, and raw error text. The infrastructure may process separate technical logs such as IP addresses while handling requests. We do not use these totals to personalize ads.</p>
+      </div>
+
       <div className="content-card" id="gachapop-ideas">
         <h2>가챠팝 함께 만들어요 · GachaPop Ideas</h2>
         <p><span className="lang-tag">KR</span> 선택 기능입니다. 기기에 무작위 게시판 키를 만들고 서버에는 그 해시와 제안 내용, 언어, 처리 상태, 시각, 하트·신고·차단 기록을 저장합니다. 게시판 운영과 중복 방지에 쓰이며 지갑과 연결하지 않습니다. 승인된 제안과 하트 수만 공개합니다. 연락처나 개인정보를 적지 마세요. 내 제안에서 글을 삭제할 수 있으며 중복 방지 기록은 남습니다. 앱 삭제 시 해당 기기의 관리 키를 잃을 수 있습니다. Supabase에서 처리하며 게시판 운영 기간 동안 보관합니다. 삭제 문의는 hello@letpang.com으로 보내 주세요.</p>
