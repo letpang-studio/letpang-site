@@ -61,10 +61,10 @@
         "storeUrl": "https://apps.apple.com/app/id6829125344"
       },
       "android": {
-        "latestVersion": "1.5.8",
-        "minimumVersion": "1.5.8",
+        "latestVersion": "1.5.9",
+        "minimumVersion": "1.5.9",
         "storeUrl": "https://play.google.com/store/apps/details?id=com.gachapop.app",
-        "latestBuild": 20
+        "latestBuild": 21
       }
     },
     "japanesepop": {
