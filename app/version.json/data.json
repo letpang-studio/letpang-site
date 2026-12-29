@@ -81,8 +81,8 @@
     },
     "colorsense": {
       "ios": {
-        "latestVersion": "3.2.0",
-        "minimumVersion": "3.2.0",
+        "latestVersion": "3.2.3",
+        "minimumVersion": "3.2.3",
         "storeUrl": "https://apps.apple.com/app/id6756197799"
       },
       "android": {
